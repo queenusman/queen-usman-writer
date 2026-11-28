@@ -193,17 +193,17 @@ html, body {
 }
 
 /* ==========================================================================
-   HOME SCREEN: FULL-BLEED COVER ARTWORK
+   HOME SCREEN: SPACED COVER ARTWORK (CLICKABLE ANYWHERE)
    ========================================================================== */
 .home-screen {
   position: relative;
   flex: 1;
   width: 100%;
   height: 100%;
-  padding: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + 52px) 44px calc(env(safe-area-inset-bottom, 0px) + 52px);
   display: flex;
-  align-items: stretch;
-  justify-content: stretch;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
@@ -211,21 +211,25 @@ html, body {
 }
 
 .home-screen:active {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .cover-artwork-frame {
   width: 100%;
+  max-width: 21rem;
   height: 100%;
-  max-width: none;
-  max-height: none;
+  max-height: 76dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
+  pointer-events: none;
 }
 
 .cover-artwork-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
   display: block;
 }
@@ -696,19 +700,16 @@ html, body {
    ========================================================================== */
 @media (min-width: 760px) {
   .home-screen {
-    padding: 28px 80px 32px;
+    padding: 36px 80px 40px;
     align-items: center;
     justify-content: center;
   }
 
   .cover-artwork-frame {
     width: 100%;
-    max-width: 30rem;
+    max-width: 26rem;
     height: 100%;
-  }
-
-  .cover-artwork-img {
-    object-fit: contain;
+    max-height: 82dvh;
   }
 
   .edge-arrow {
@@ -807,7 +808,7 @@ html, body {
 
     <!-- FRONT FACE: Apparently Cover Screen -->
     <main class="face face-front" id="frontFace">
-      <div class="home-screen" id="homeTrigger">
+      <div class="home-screen" id="homeTrigger" role="button" tabindex="0" aria-label="Enter novel pages">
         <div class="cover-artwork-frame">
           <img class="cover-artwork-img" src="Apparently (1).png" alt="Apparently — A Novel">
         </div>
@@ -1270,6 +1271,10 @@ function openScreen(name){
   }
 }
 
+function isOnFrontCover(){
+  return !cube.classList.contains('turned') && !cube.classList.contains('settled');
+}
+
 function handleTap(target){
   var navBtn = target.closest('[data-nav]');
   if(navBtn){
@@ -1318,6 +1323,10 @@ function handleTap(target){
     }
     return true;
   }
+  if(isOnFrontCover() && target.closest('#frontFace, #homeTrigger, #edgeEnter')){
+    turnToInner();
+    return true;
+  }
   return false;
 }
 
@@ -1336,23 +1345,13 @@ document.addEventListener('touchend', function(e){
   tapStart = null;
   if(dx < 10 && dy < 10){
     lastTouchTap = Date.now();
-    if(handleTap(target)){
-      return;
-    }
-    if(target.closest('#homeTrigger, #edgeEnter')){
-      turnToInner();
-    }
+    handleTap(target);
   }
 }, {passive: true});
 
 document.addEventListener('click', function(e){
   if(Date.now() - lastTouchTap < 850) return;
-  if(handleTap(e.target)){
-    return;
-  }
-  if(e.target.closest('#homeTrigger, #edgeEnter')){
-    turnToInner();
-  }
+  handleTap(e.target);
 });
 </script>
 </body>
