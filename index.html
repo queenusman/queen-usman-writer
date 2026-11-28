@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Or So She Thought — Queen Usman</title>
+<title>Apparently — Queen Usman</title>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400&family=Barlow+Condensed:wght@200;300;400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -193,18 +193,17 @@ html, body {
 }
 
 /* ==========================================================================
-   HOME SCREEN: OR SO SHE THOUGHT
+   HOME SCREEN: APPARENTLY COVER ARTWORK
    ========================================================================== */
 .home-screen {
   position: relative;
   flex: 1;
   width: 100%;
-  padding: calc(env(safe-area-inset-top, 0px) + 32px) 36px calc(env(safe-area-inset-bottom, 0px) + 36px);
+  height: 100%;
+  padding: calc(env(safe-area-inset-top, 0px) + 20px) 42px calc(env(safe-area-inset-bottom, 0px) + 20px);
   display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  text-align: center;
+  justify-content: center;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
@@ -212,69 +211,25 @@ html, body {
 }
 
 .home-screen:active {
-  opacity: 0.88;
+  opacity: 0.9;
 }
 
-.title-top {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
-  padding-top: 10px;
-}
-
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0;
-}
-
-.title-rule {
-  width: 44px;
-  height: 1px;
-  background: var(--accent);
-  margin-top: 8px;
-}
-
-.title-center {
-  flex: 1;
+.cover-artwork-frame {
+  width: 100%;
+  max-width: 26rem;
+  height: 100%;
+  max-height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
+}
+
+.cover-artwork-img {
   width: 100%;
-  padding: 20px 0;
-}
-
-.novel-title {
-  font-family: var(--font-serif);
-  font-size: clamp(3.4rem, 7.5vw, 5.4rem);
-  font-weight: 200;
-  letter-spacing: 0.08em;
-  line-height: 1.02;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin: 0;
-}
-
-.title-bottom {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-bottom: 8px;
-}
-
-.byline {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  font-weight: 400;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 /* ==========================================================================
@@ -743,20 +698,11 @@ html, body {
    ========================================================================== */
 @media (min-width: 760px) {
   .home-screen {
-    padding: 40px 64px 42px;
+    padding: 28px 80px 32px;
   }
 
-  .eyebrow,
-  .byline {
-    font-size: 0.625rem;
-  }
-
-  .title-rule {
-    width: 52px;
-  }
-
-  .novel-title {
-    font-size: clamp(2.9rem, 5.2vw, 4.3rem);
+  .cover-artwork-frame {
+    max-width: 30rem;
   }
 
   .edge-arrow {
@@ -853,20 +799,11 @@ html, body {
 <div class="stage" id="stage">
   <div class="cube" id="cube">
 
-    <!-- FRONT FACE: Or So She Thought Home Screen -->
+    <!-- FRONT FACE: Apparently Cover Screen -->
     <main class="face face-front" id="frontFace">
       <div class="home-screen" id="homeTrigger">
-        <div class="title-top">
-          <p class="eyebrow">A Royal Psychological Novel</p>
-          <span class="title-rule" aria-hidden="true"></span>
-        </div>
-
-        <div class="title-center">
-          <h1 class="novel-title">OR SO<br>SHE<br>THOUGHT</h1>
-        </div>
-
-        <div class="title-bottom">
-          <p class="byline">By Queen Usman</p>
+        <div class="cover-artwork-frame">
+          <img class="cover-artwork-img" src="Apparently (1).jpg" alt="Apparently — A Novel">
         </div>
       </div>
 
