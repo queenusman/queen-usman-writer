@@ -189,7 +189,7 @@ html, body {
 }
 
 /* ==========================================================================
-   HOME SCREEN: ALL-SIDES SEAMLESS BLEND ON MOBILE & DESKTOP
+   HOME SCREEN: FAST BLUR-TO-FOCUS ENTRANCE
    ========================================================================== */
 .home-screen {
   position: relative;
@@ -228,16 +228,36 @@ html, body {
   height: auto;
   max-width: 100%;
   max-height: 100%;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000000 18%, #000000 82%, rgba(0, 0, 0, 0.55) 94%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 5%, #000000 15%, #000000 85%, rgba(0, 0, 0, 0.65) 95%, transparent 100%),
-    radial-gradient(ellipse 76% 80% at 50% 50%, #000000 62%, rgba(0, 0, 0, 0.65) 84%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000000 18%, #000000 82%, rgba(0, 0, 0, 0.55) 94%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 5%, #000000 15%, #000000 85%, rgba(0, 0, 0, 0.65) 95%, transparent 100%),
-    radial-gradient(ellipse 76% 80% at 50% 50%, #000000 62%, rgba(0, 0, 0, 0.65) 84%, transparent 100%);
-  mask-composite: intersect;
+  border-radius: 4px;
+  will-change: filter, opacity, transform;
+  animation: coverBlurFocus 0.44s cubic-bezier(0.18, 0.88, 0.25, 1) both;
+}
+
+@keyframes coverBlurFocus {
+  0% {
+    filter: blur(11px);
+    opacity: 0.25;
+    transform: scale(1.03);
+  }
+  65% {
+    filter: blur(2px);
+    opacity: 0.92;
+    transform: scale(1.005);
+  }
+  100% {
+    filter: blur(0px);
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cover-artwork-img {
+    animation: none;
+    filter: none;
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ==========================================================================
@@ -267,7 +287,7 @@ html, body {
   flex: 1;
   width: 100%;
   min-height: 0;
-  padding: 12px 42px 20px;
+  padding: 0 42px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -277,10 +297,13 @@ html, body {
 .dedication-sheet {
   width: 100%;
   max-width: 34rem;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: center;
   gap: 14px;
+  text-align: center;
 }
 
 .dedication-heading {
@@ -293,7 +316,7 @@ html, body {
   text-transform: uppercase;
   color: var(--ink);
   margin: 0 0 4px;
-  text-align: left;
+  text-align: center;
 }
 
 .dedication-copy {
@@ -304,7 +327,7 @@ html, body {
   line-height: 1.78;
   color: var(--ink);
   margin: 0;
-  text-align: left;
+  text-align: center;
 }
 
 .notice-heading {
@@ -317,7 +340,7 @@ html, body {
   text-transform: uppercase;
   color: var(--ink);
   margin: 0 0 14px;
-  text-align: left;
+  text-align: center;
 }
 
 .dots {
@@ -344,14 +367,14 @@ html, body {
 }
 
 /* ==========================================================================
-   MIDDLE READING BAND (54dvh) — EDGE-ONLY DISSOLVE BEYOND / UNDER BOUNDARY
+   65% MIDDLE READING BAND — CENTERED ON MOBILE & DESKTOP, EDGE-ONLY DISSOLVE
    ========================================================================== */
 .inner-view {
   position: relative;
   flex: 1;
   width: 100%;
   height: 100%;
-  padding: 12px 42px 20px;
+  padding: 0 42px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -361,34 +384,39 @@ html, body {
 .inner-shell {
   width: 100%;
   max-width: 34rem;
-  margin: auto;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .prose-tri-band {
   width: 100%;
-  height: calc(100dvh - 32px);
+  height: 100%;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
 }
 
 .prose-band-outer {
   flex: 1 1 0;
-  min-height: 15dvh;
+  min-height: 11dvh;
   pointer-events: none;
 }
 
 .prose-band-middle {
   flex: 0 1 auto;
   width: 100%;
-  max-height: 54dvh;
+  max-height: 65dvh;
+  margin: auto 0;
   overflow-y: auto;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 100%);
   mask-image: linear-gradient(to bottom, #000000 0%, #000000 100%);
 }
 
-/* Fade occurs only at the outer top/bottom edges as text goes beyond or under */
 .prose-band-middle.has-scrolled-top.has-more-bottom {
   -webkit-mask-image: linear-gradient(
     to bottom,
@@ -449,16 +477,18 @@ html, body {
 }
 
 .prose-sheet {
+  width: 100%;
   font-family: var(--font-body);
   font-size: 0.96rem;
   font-weight: 300;
   line-height: 1.68;
   color: var(--ink);
+  text-align: center;
 }
 
 .prose-sheet p {
-  text-align: justify;
-  margin: 0 0 1.35rem;
+  text-align: center;
+  margin: 0 auto 1.35rem;
 }
 
 .prose-sheet p:last-child {
@@ -481,15 +511,16 @@ html, body {
   font-size: 2.35rem;
   font-weight: 500;
   line-height: 0.9;
-  float: left;
-  padding-top: 4px;
-  padding-right: 11px;
+  float: none;
+  padding-top: 0;
+  padding-right: 2px;
   color: var(--ink);
 }
 
 .ix {
+  width: 100%;
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
   border-top: 1px solid var(--border);
 }
@@ -532,7 +563,7 @@ html, body {
 }
 
 /* ==========================================================================
-   DESKTOP PROPORTIONS & SLIGHTLY SCALED-DOWN DESKTOP TYPE
+   DESKTOP PROPORTIONS & CENTERED ALIGNMENT
    ========================================================================== */
 @media (min-width: 760px) {
   .home-screen {
@@ -562,7 +593,7 @@ html, body {
 
   .page,
   .inner-view {
-    padding: 18px 80px 26px;
+    padding: 0 80px;
   }
 
   .dedication-sheet,
@@ -581,10 +612,6 @@ html, body {
 
   .notice-heading {
     font-size: clamp(1.08rem, 1.45vw, 1.28rem);
-  }
-
-  .prose-tri-band {
-    height: calc(100dvh - 44px);
   }
 
   .prose-sheet {
