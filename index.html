@@ -193,14 +193,14 @@ html, body {
 }
 
 /* ==========================================================================
-   HOME SCREEN: SEAMLESS EDGE-BLENDED COVER ARTWORK
+   HOME SCREEN: ALL-SIDES SEAMLESS BLEND ON MOBILE & DESKTOP
    ========================================================================== */
 .home-screen {
   position: relative;
   flex: 1;
   width: 100%;
   height: 100%;
-  padding: calc(env(safe-area-inset-top, 0px) + 14px) 32px calc(env(safe-area-inset-bottom, 0px) + 14px);
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) 28px calc(env(safe-area-inset-bottom, 0px) + 14px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -217,29 +217,31 @@ html, body {
 .cover-artwork-frame {
   position: relative;
   width: 100%;
-  max-width: 24.5rem;
   height: 100%;
+  max-width: min(88vw, 25rem);
   max-height: 90dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
   pointer-events: none;
 }
 
+/* Shrink-wrap img box to exact rendered pixels so masks dissolve all 4 edges on every screen */
 .cover-artwork-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
   display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 7%, #000000 18%, #000000 82%, rgba(0, 0, 0, 0.72) 93%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 6%, #000000 15%, #000000 85%, rgba(0, 0, 0, 0.78) 94%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000000 18%, #000000 82%, rgba(0, 0, 0, 0.55) 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 5%, #000000 15%, #000000 85%, rgba(0, 0, 0, 0.65) 95%, transparent 100%),
+    radial-gradient(ellipse 76% 80% at 50% 50%, #000000 62%, rgba(0, 0, 0, 0.65) 84%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 7%, #000000 18%, #000000 82%, rgba(0, 0, 0, 0.72) 93%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 6%, #000000 15%, #000000 85%, rgba(0, 0, 0, 0.78) 94%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 6%, #000000 18%, #000000 82%, rgba(0, 0, 0, 0.55) 94%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.65) 5%, #000000 15%, #000000 85%, rgba(0, 0, 0, 0.65) 95%, transparent 100%),
+    radial-gradient(ellipse 76% 80% at 50% 50%, #000000 62%, rgba(0, 0, 0, 0.65) 84%, transparent 100%);
   mask-composite: intersect;
 }
 
@@ -721,9 +723,7 @@ html, body {
   }
 
   .cover-artwork-frame {
-    width: 100%;
-    max-width: 28.5rem;
-    height: 100%;
+    max-width: min(70vw, 29rem);
     max-height: 90dvh;
   }
 
