@@ -241,7 +241,7 @@ html, body {
 }
 
 /* ==========================================================================
-   CUBE FACES: FIRST POST-TITLE NOTICE & DIRECTORY
+   CUBE FACES: COPYRIGHT, DEDICATION, CONFESSION & DIRECTORY
    ========================================================================== */
 .top-bar {
   display: flex;
@@ -271,52 +271,53 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow-y: auto;
-  scrollbar-width: none;
+  overflow: hidden;
 }
 
-.page::-webkit-scrollbar {
-  display: none;
-}
-
-.notice-sheet {
+.dedication-sheet {
   width: 100%;
   max-width: 34rem;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
+  gap: 14px;
+}
+
+.dedication-heading {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: clamp(1.18rem, 2.3vw, 1.45rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 4px;
+  text-align: left;
+}
+
+.dedication-copy {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.96rem;
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--ink);
+  margin: 0;
+  text-align: left;
 }
 
 .notice-heading {
   width: 100%;
   font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 4.6vw, 2.5rem);
+  font-size: clamp(1.15rem, 2.2vw, 1.4rem);
   font-weight: 400;
-  letter-spacing: 0.06em;
-  line-height: 1.18;
+  letter-spacing: 0.08em;
+  line-height: 1.25;
   text-transform: uppercase;
   color: var(--ink);
-  margin: 0 0 6px;
+  margin: 0 0 14px;
   text-align: left;
-}
-
-.notice-body {
-  width: 100%;
-  font-family: var(--font-body);
-  font-size: 0.96rem;
-  font-weight: 300;
-  line-height: 1.72;
-  color: var(--ink);
-}
-
-.notice-body p {
-  margin: 0 0 1.25rem;
-  text-align: justify;
-}
-
-.notice-body p:last-child {
-  margin-bottom: 0;
 }
 
 .nb-sheet {
@@ -325,7 +326,7 @@ html, body {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+  gap: 24px;
 }
 
 .nb-header {
@@ -338,21 +339,14 @@ html, body {
 .nb-display {
   width: 100%;
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 5.2vw, 2.95rem);
+  font-size: clamp(1.22rem, 2.4vw, 1.52rem);
   font-weight: 400;
-  letter-spacing: 0.06em;
-  line-height: 1.12;
+  letter-spacing: 0.08em;
+  line-height: 1.22;
   text-transform: uppercase;
   color: var(--ink);
-  margin: 0 0 18px;
+  margin: 0 0 14px;
   text-align: left;
-  white-space: nowrap;
-}
-
-@media (max-width: 440px) {
-  .nb-display {
-    white-space: normal;
-  }
 }
 
 .nb-copy {
@@ -374,7 +368,7 @@ html, body {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 4px;
 }
 
 .nb-links li {
@@ -387,7 +381,7 @@ html, body {
   border: 0;
   border-bottom: 1px solid var(--border);
   border-radius: 0;
-  padding: 15px 0;
+  padding: 13px 0;
   font-family: var(--font-sans);
   font-size: 0.72rem;
   font-weight: 400;
@@ -435,7 +429,7 @@ html, body {
 }
 
 /* ==========================================================================
-   INNER READING & ARCHIVE CUBE FACES (THREE-BAND FADE + EDGE CHEVRONS)
+   INNER READING & ARCHIVE CUBE FACES (MIDDLE READING BAND + EDGE CHEVRONS)
    ========================================================================== */
 .inner-view {
   position: relative;
@@ -472,7 +466,7 @@ html, body {
 .prose-band-middle {
   flex: 0 1 auto;
   width: 100%;
-  max-height: 52dvh;
+  max-height: 54dvh;
   overflow-y: auto;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 100%);
@@ -567,11 +561,22 @@ html, body {
   margin-bottom: 0;
 }
 
-.prose-sheet p:first-of-type::first-letter {
+.prose-sheet.no-dropcap p:first-of-type::first-letter {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  float: none;
+  padding-top: 0;
+  padding-right: 0;
+  color: inherit;
+}
+
+.prose-sheet:not(.no-dropcap) p:first-of-type::first-letter {
   font-family: var(--font-serif);
-  font-size: 2.65rem;
+  font-size: 2.35rem;
   font-weight: 500;
-  line-height: 0.88;
+  line-height: 0.9;
   float: left;
   padding-top: 4px;
   padding-right: 11px;
@@ -730,28 +735,32 @@ html, body {
     padding: 18px 80px 26px;
   }
 
-  .notice-sheet,
+  .dedication-sheet,
   .nb-sheet,
   .inner-shell {
     max-width: 36rem;
   }
 
-  .notice-heading {
-    font-size: clamp(1.65rem, 2.6vw, 2.3rem);
+  .dedication-heading {
+    font-size: clamp(1.1rem, 1.55vw, 1.32rem);
   }
 
-  .notice-body {
-    font-size: 0.92rem;
-    line-height: 1.74;
+  .dedication-copy {
+    font-size: 0.94rem;
+    line-height: 1.82;
+  }
+
+  .notice-heading {
+    font-size: clamp(1.08rem, 1.45vw, 1.28rem);
   }
 
   .nb-sheet {
-    gap: 26px;
+    gap: 22px;
   }
 
   .nb-display {
-    font-size: clamp(2rem, 3.1vw, 2.75rem);
-    margin-bottom: 16px;
+    font-size: clamp(1.14rem, 1.65vw, 1.42rem);
+    margin-bottom: 12px;
   }
 
   .nb-copy {
@@ -765,7 +774,7 @@ html, body {
   }
 
   .nb-text-link {
-    padding: 14px 0;
+    padding: 13px 0;
     text-align: left;
     font-size: 0.65rem;
     letter-spacing: 0.22em;
@@ -780,8 +789,8 @@ html, body {
     line-height: 1.72;
   }
 
-  .prose-sheet p:first-of-type::first-letter {
-    font-size: 2.5rem;
+  .prose-sheet:not(.no-dropcap) p:first-of-type::first-letter {
+    font-size: 2.2rem;
   }
 
   .ix li {
@@ -835,12 +844,35 @@ var COPYRIGHT_NOTICE = {
   ]
 };
 
+var DEDICATION_PAGE = {
+  heading: 'Dedication',
+  copy: 'For every woman who has everything she was told to want, and is grateful and tired all at once, and still wishes someone would ask what she wants.'
+};
+
+var OPENING_CONFESSION_PARAGRAPHS = [
+  'I was told who I would be before I was old enough to understand the sentence.',
+  'Nobody said it unkindly. It was said the way people mention that the tide comes in, gently and with complete confidence, usually over something delicious. You will be Queen one day, Elisabeta. I believed it, because everyone I loved believed it, and because Norwyn had arranged itself around that sentence long before I arrived.',
+  'I should say that I have nothing to complain about. I have said it to myself so often that it now sounds like a line I rehearsed.',
+  'I was born into a kingdom where the Crown passes from mother to daughter, into a house people travel far to look at, and into a family who loved me without conditions. I was never hungry, never unprotected, never refused anything that could be given. Anyone searching for a girl with a reason to be unhappy would have passed me over. I would have passed myself over.',
+  'That was the difficulty. It is hard to say something is missing when you are standing in a room with everything in it. I tried, privately, at night, and even in my own head it sounded ungrateful. So I stopped. I was good at stopping. I went to the dinners, kept my schedule, said the right things to the right people, and held my face exactly as I had been taught. I was very good at being what was expected of me. Everyone said so, and I took it as praise.',
+  'No one was cruel, which was the strange part. There was no one to blame and nothing to fix. Whatever walls there were had been built with love, and it is difficult to resent a wall when you can see who laid each stone and how hard they worked.',
+  'I did not wake one morning wanting to run away. Nothing dramatic happened at all. No one died, no crown fell, no door was thrown open. I only began, slowly, to look at the life I thought I knew, and to notice that no one had ever asked whether I wanted it. I had never offered an opinion either. We had all simply agreed that I would be happy.',
+  'The small things changed first, the sort you walk past a hundred times. A pause in a conversation. A silence that arrived a moment too early. People I had known all my life turned out to be harder to read than I had believed.',
+  'That is all. It was enough to keep me awake.',
+  'I thought I knew my life.',
+  'I thought I knew the people in it.',
+  'I thought I knew myself.',
+  'So apparently...'
+];
+
 /* View states:
-   { type: 'cover' } -> Title / Cover page
-   { type: 'slide', index: 0 } -> First page after title page: Copyright & Content Notice
-   { type: 'slide', index: 1 } -> Directory page: Before You Begin & Story & World of Norwyn
-   { type: 'section', name: string, fromSlide: 0 | 1 }
-   { type: 'chapter', era: string, index: number }
+   { type: 'cover' }            -> Page 1: Cover / Title page
+   { type: 'slide', index: 0 }    -> Page 2: Copyright & Content Notice
+   { type: 'slide', index: 1 }    -> Page 3: Dedication
+   { type: 'slide', index: 2 }    -> Page 4: Opening Confession (untitled, no read timer)
+   { type: 'slide', index: 3 }    -> Page 5: Story & World of Norwyn menu
+   { type: 'section', name, fromSlide }
+   { type: 'chapter', era, index }
 */
 var currentView = { type: 'cover' };
 
@@ -942,22 +974,26 @@ var LISTS = {
 };
 
 var PROSE = {
-  'Author Note': {
+  'Dedication': {
     fromSlide: 1,
+    paragraphs: [DEDICATION_PAGE.copy]
+  },
+  'Author Note': {
+    fromSlide: 3,
     paragraphs: [
       'I wrote Or So She Thought for women learning the difference between loving where they come from and surrendering who they are becoming.',
       'Set in the 1990s island kingdom of Norwyn, this story follows Princess Elisabeta as expectations tighten around her—and as she discovers how quiet a real choice can be.'
     ]
   },
   'Premise': {
-    fromSlide: 1,
+    fromSlide: 3,
     paragraphs: [
       'In 1990s Norwyn, duty is inherited long before a title is claimed. Princess Elisabeta has spent her life reading the room, keeping the peace, and fulfilling what others assume she wants.',
       'When an unexpected shift inside the court and her own inner life forces a reckoning, the story she believed about her future begins to unravel—one honest decision at a time.'
     ]
   },
   'Copyright Notice': {
-    fromSlide: 1,
+    fromSlide: 0,
     paragraphs: COPYRIGHT_NOTICE.paragraphs
   }
 };
@@ -1027,7 +1063,12 @@ function bindMiddleBandScroll(container){
   }, {passive: true});
 }
 
-function buildProseTriBandHtml(paragraphs){
+function buildProseTriBandHtml(paragraphs, opts){
+  var options = opts || {};
+  var extraClass = options.noDropcap ? ' no-dropcap' : '';
+  var headingHtml = options.heading
+    ? '<h2 class="notice-heading">' + esc(options.heading) + '</h2>'
+    : '';
   var bodyHtml = (paragraphs || []).map(function(p){
     return '<p>' + esc(p) + '</p>';
   }).join('');
@@ -1035,7 +1076,8 @@ function buildProseTriBandHtml(paragraphs){
     '<div class="prose-tri-band">' +
       '<div class="prose-band-outer" aria-hidden="true"></div>' +
       '<div class="prose-band-middle">' +
-        '<div class="prose-sheet">' + bodyHtml + '</div>' +
+        headingHtml +
+        '<div class="prose-sheet' + extraClass + '">' + bodyHtml + '</div>' +
       '</div>' +
       '<div class="prose-band-outer" aria-hidden="true"></div>' +
     '</div>'
@@ -1054,6 +1096,14 @@ function buildListTriBandHtml(innerListHtml){
   );
 }
 
+function renderDotsHtml(activeIndex, total){
+  var items = [];
+  for(var i = 0; i < total; i++){
+    items.push('<i' + (i === activeIndex ? ' class="on"' : '') + ' data-dot="' + i + '" aria-label="Page ' + (i + 1) + '"></i>');
+  }
+  return '<div class="dots" aria-label="Page indicators">' + items.join('') + '</div>';
+}
+
 function renderViewHtml(view){
   if(view.type === 'cover'){
     return (
@@ -1068,50 +1118,89 @@ function renderViewHtml(view){
 
   if(view.type === 'slide'){
     var idx = view.index || 0;
+
     if(idx === 0){
-      var noticeParas = COPYRIGHT_NOTICE.paragraphs.map(function(p){
-        return '<p>' + esc(p) + '</p>';
-      }).join('');
       return (
-        '<div class="top-bar"><span class="top-meta">01 / 02</span></div>' +
+        '<div class="top-bar"><span class="top-meta">01 / 04</span></div>' +
         '<div class="page">' +
-          '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Back to title page">‹</button>' +
-          '<article class="notice-sheet">' +
-            '<h2 class="notice-heading">' + esc(COPYRIGHT_NOTICE.heading) + '</h2>' +
-            '<div class="notice-body">' + noticeParas + '</div>' +
-          '</article>' +
+          '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Back to cover page">‹</button>' +
+          '<div class="inner-shell">' +
+            buildProseTriBandHtml(COPYRIGHT_NOTICE.paragraphs, {
+              heading: COPYRIGHT_NOTICE.heading,
+              noDropcap: true
+            }) +
+          '</div>' +
           '<button type="button" class="edge-arrow right" data-cube-next aria-label="Next page">›</button>' +
         '</div>' +
-        '<div class="dots" aria-label="Page indicators">' +
-          '<i class="on" data-dot="0" aria-label="Copyright and Content Notice"></i>' +
-          '<i data-dot="1" aria-label="Story and World of Norwyn"></i>' +
-        '</div>'
+        renderDotsHtml(0, 4)
+      );
+    }
+
+    if(idx === 1){
+      return (
+        '<div class="top-bar"><span class="top-meta">02 / 04</span></div>' +
+        '<div class="page">' +
+          '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Previous page">‹</button>' +
+          '<div class="inner-shell">' +
+            '<div class="prose-tri-band">' +
+              '<div class="prose-band-outer" aria-hidden="true"></div>' +
+              '<div class="prose-band-middle">' +
+                '<article class="dedication-sheet">' +
+                  '<h2 class="dedication-heading">' + esc(DEDICATION_PAGE.heading) + '</h2>' +
+                  '<p class="dedication-copy">' + esc(DEDICATION_PAGE.copy) + '</p>' +
+                '</article>' +
+              '</div>' +
+              '<div class="prose-band-outer" aria-hidden="true"></div>' +
+            '</div>' +
+          '</div>' +
+          '<button type="button" class="edge-arrow right" data-cube-next aria-label="Next page">›</button>' +
+        '</div>' +
+        renderDotsHtml(1, 4)
+      );
+    }
+
+    if(idx === 2){
+      return (
+        '<div class="top-bar"><span class="top-meta">03 / 04</span></div>' +
+        '<div class="page">' +
+          '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Previous page">‹</button>' +
+          '<div class="inner-shell">' +
+            buildProseTriBandHtml(OPENING_CONFESSION_PARAGRAPHS, { noDropcap: true }) +
+          '</div>' +
+          '<button type="button" class="edge-arrow right" data-cube-next aria-label="Next page">›</button>' +
+        '</div>' +
+        renderDotsHtml(2, 4)
       );
     }
 
     return (
-      '<div class="top-bar"><span class="top-meta">02 / 02</span></div>' +
+      '<div class="top-bar"><span class="top-meta">04 / 04</span></div>' +
       '<div class="page">' +
         '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Previous page">‹</button>' +
-        '<article class="nb-sheet">' +
-          '<div class="nb-header">' +
-            '<h2 class="nb-display">Story &amp; World of Norwyn</h2>' +
-            '<p class="nb-copy">Follow Elisabeta’s story chapter by chapter, and whenever curiosity leads you, explore the island kingdom of Norwyn, its characters, and the bound records in the archives.</p>' +
+        '<div class="inner-shell">' +
+          '<div class="prose-tri-band">' +
+            '<div class="prose-band-outer" aria-hidden="true"></div>' +
+            '<div class="prose-band-middle">' +
+              '<article class="nb-sheet">' +
+                '<div class="nb-header">' +
+                  '<h2 class="nb-display">Story &amp; World of Norwyn</h2>' +
+                  '<p class="nb-copy">Follow Elisabeta’s story chapter by chapter, and whenever curiosity leads you, explore the island kingdom of Norwyn, its characters, and the bound records in the archives.</p>' +
+                '</div>' +
+                '<ul class="nb-links">' +
+                  '<li><button type="button" class="nb-text-link" data-open="Chapters">Read the Chapters</button></li>' +
+                  '<li><button type="button" class="nb-text-link" data-open="Author Note">A Note From the Author</button></li>' +
+                  '<li><button type="button" class="nb-text-link" data-open="Premise">The Premise</button></li>' +
+                  '<li><button type="button" class="nb-text-link" data-open="World of Norwyn">The World of Norwyn</button></li>' +
+                  '<li><button type="button" class="nb-text-link" data-open="Characters">The Characters</button></li>' +
+                  '<li><button type="button" class="nb-text-link" data-open="Norwyn Archives">The Norwyn Archives</button></li>' +
+                '</ul>' +
+              '</article>' +
+            '</div>' +
+            '<div class="prose-band-outer" aria-hidden="true"></div>' +
           '</div>' +
-          '<ul class="nb-links">' +
-            '<li><button type="button" class="nb-text-link" data-open="Chapters">Read the Chapters</button></li>' +
-            '<li><button type="button" class="nb-text-link" data-open="Author Note">A Note From the Author</button></li>' +
-            '<li><button type="button" class="nb-text-link" data-open="Premise">The Premise</button></li>' +
-            '<li><button type="button" class="nb-text-link" data-open="World of Norwyn">The World of Norwyn</button></li>' +
-            '<li><button type="button" class="nb-text-link" data-open="Characters">The Characters</button></li>' +
-            '<li><button type="button" class="nb-text-link" data-open="Norwyn Archives">The Norwyn Archives</button></li>' +
-          '</ul>' +
-        '</article>' +
+        '</div>' +
       '</div>' +
-      '<div class="dots" aria-label="Page indicators">' +
-        '<i data-dot="0" aria-label="Copyright and Content Notice"></i>' +
-        '<i class="on" data-dot="1" aria-label="Story and World of Norwyn"></i>' +
-      '</div>'
+      renderDotsHtml(3, 4)
     );
   }
 
@@ -1120,7 +1209,7 @@ function renderViewHtml(view){
     var inner = '';
 
     if(PROSE[name]){
-      inner = buildProseTriBandHtml(PROSE[name].paragraphs);
+      inner = buildProseTriBandHtml(PROSE[name].paragraphs, { heading: name });
     } else if(name === 'Chapters'){
       var eraChapters = ERA_CHAPTERS[activeEra] || ERA_CHAPTERS.elisabeta;
       var chaptersListHtml =
@@ -1187,8 +1276,8 @@ function getNextView(view){
   if(view.type === 'cover'){
     return { type: 'slide', index: 0 };
   }
-  if(view.type === 'slide' && view.index === 0){
-    return { type: 'slide', index: 1 };
+  if(view.type === 'slide'){
+    if(view.index < 3) return { type: 'slide', index: view.index + 1 };
   }
   if(view.type === 'chapter'){
     var era = view.era || activeEra;
@@ -1202,15 +1291,15 @@ function getNextView(view){
 
 function getPrevView(view){
   if(view.type === 'slide'){
-    if(view.index === 1) return { type: 'slide', index: 0 };
+    if(view.index > 0) return { type: 'slide', index: view.index - 1 };
     return { type: 'cover' };
   }
   if(view.type === 'section'){
-    var slideIndex = typeof view.fromSlide === 'number' ? view.fromSlide : 1;
+    var slideIndex = typeof view.fromSlide === 'number' ? view.fromSlide : 3;
     return { type: 'slide', index: slideIndex };
   }
   if(view.type === 'chapter'){
-    return { type: 'section', name: 'Chapters', fromSlide: 1 };
+    return { type: 'section', name: 'Chapters', fromSlide: 3 };
   }
   return null;
 }
@@ -1291,7 +1380,7 @@ function handleTap(target){
   var openBtn = target.closest('[data-open]');
   if(openBtn){
     var sectionName = openBtn.getAttribute('data-open');
-    var fromSlide = currentView.type === 'slide' ? currentView.index : 1;
+    var fromSlide = currentView.type === 'slide' ? currentView.index : 3;
     cubeNavigate({ type: 'section', name: sectionName, fromSlide: fromSlide }, 'forward');
     return true;
   }
@@ -1354,10 +1443,10 @@ document.addEventListener('touchend', function(e){
   }
 
   if(absDx > 48 && absDx > absDy * 1.3 && currentView.type === 'slide'){
-    if(rawDx < 0 && currentView.index === 0){
-      cubeNavigate({ type: 'slide', index: 1 }, 'forward');
-    } else if(rawDx > 0 && currentView.index === 1){
-      cubeNavigate({ type: 'slide', index: 0 }, 'backward');
+    if(rawDx < 0 && currentView.index < 3){
+      cubeNavigate({ type: 'slide', index: currentView.index + 1 }, 'forward');
+    } else if(rawDx > 0 && currentView.index > 0){
+      cubeNavigate({ type: 'slide', index: currentView.index - 1 }, 'backward');
     }
   }
 }, {passive: true});
