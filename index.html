@@ -241,7 +241,7 @@ html, body {
 }
 
 /* ==========================================================================
-   CUBE FACES: COPYRIGHT, DEDICATION, CONFESSION & DIRECTORY
+   CUBE FACES: COPYRIGHT, DEDICATION, CONFESSION & CHAPTERS
    ========================================================================== */
 .top-bar {
   display: flex;
@@ -320,91 +320,6 @@ html, body {
   text-align: left;
 }
 
-.nb-sheet {
-  width: 100%;
-  max-width: 34rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.nb-header {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.nb-display {
-  width: 100%;
-  font-family: var(--font-serif);
-  font-size: clamp(1.22rem, 2.4vw, 1.52rem);
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  line-height: 1.22;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin: 0 0 14px;
-  text-align: left;
-}
-
-.nb-copy {
-  width: 100%;
-  max-width: none;
-  font-family: var(--font-body);
-  font-size: 0.96rem;
-  font-weight: 300;
-  line-height: 1.68;
-  color: var(--ink);
-  margin: 0;
-  text-align: justify;
-}
-
-.nb-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.nb-links li {
-  width: 100%;
-}
-
-.nb-text-link {
-  width: 100%;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  border-radius: 0;
-  padding: 13px 0;
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  text-align: left;
-  color: var(--ink);
-  display: block;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: color 0.2s ease, border-bottom-color 0.2s ease, background-color 0.2s ease;
-}
-
-.nb-links li:last-child .nb-text-link {
-  border-bottom: 0;
-}
-
-.nb-text-link:hover {
-  color: var(--ink);
-  border-bottom-color: var(--ink);
-  background-color: rgba(255, 255, 255, 0.06);
-}
-
 .dots {
   display: flex;
   justify-content: center;
@@ -429,7 +344,7 @@ html, body {
 }
 
 /* ==========================================================================
-   INNER READING & ARCHIVE CUBE FACES (MIDDLE READING BAND + EDGE CHEVRONS)
+   MIDDLE READING BAND & CHAPTER LIST / CHAPTER READER
    ========================================================================== */
 .inner-view {
   position: relative;
@@ -540,10 +455,6 @@ html, body {
   margin-top: 2px;
 }
 
-.prose-band-middle .add {
-  padding-bottom: 10px;
-}
-
 .prose-sheet {
   font-family: var(--font-body);
   font-size: 0.96rem;
@@ -607,15 +518,8 @@ html, body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.ix li em {
-  font-style: normal;
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0.08em;
-  color: var(--ink);
-  text-align: right;
-  flex-shrink: 0;
+.ix li:hover {
+  background: var(--sheet-hover);
 }
 
 .ix li .chapter-signet {
@@ -632,73 +536,6 @@ html, body {
 .ix li.is-read .chapter-signet {
   border-color: var(--ink);
   background-color: var(--ink);
-}
-
-.ix li.on {
-  background: var(--sheet-hover);
-  color: var(--ink);
-}
-
-.ix li.on em {
-  color: var(--ink);
-}
-
-.ix li.on .chapter-signet {
-  border-color: var(--ink);
-}
-
-.ix li.on.is-read .chapter-signet {
-  border-color: var(--ink);
-  background-color: var(--ink);
-}
-
-.add {
-  display: flex;
-  gap: 12px;
-  margin-top: 18px;
-}
-
-.add input {
-  flex: 1;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-body);
-  font-size: 0.96rem;
-  font-weight: 300;
-  padding: 8px 2px;
-  outline: 0;
-  color: var(--ink);
-}
-
-.add input::placeholder {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.add input:focus {
-  border-bottom-color: var(--ink);
-}
-
-.ui-btn {
-  background: var(--sheet);
-  color: var(--ink);
-  border: 1px solid var(--border);
-  padding: 0 18px;
-  height: 40px;
-  font-family: var(--font-sans);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  cursor: pointer;
-  touch-action: manipulation;
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
-}
-
-.ui-btn:hover {
-  border-color: var(--ink);
-  color: var(--ink);
-  background: var(--sheet-hover);
 }
 
 /* ==========================================================================
@@ -736,7 +573,6 @@ html, body {
   }
 
   .dedication-sheet,
-  .nb-sheet,
   .inner-shell {
     max-width: 36rem;
   }
@@ -752,32 +588,6 @@ html, body {
 
   .notice-heading {
     font-size: clamp(1.08rem, 1.45vw, 1.28rem);
-  }
-
-  .nb-sheet {
-    gap: 22px;
-  }
-
-  .nb-display {
-    font-size: clamp(1.14rem, 1.65vw, 1.42rem);
-    margin-bottom: 12px;
-  }
-
-  .nb-copy {
-    font-size: 0.92rem;
-    line-height: 1.72;
-    max-width: none;
-  }
-
-  .nb-links {
-    gap: 4px;
-  }
-
-  .nb-text-link {
-    padding: 13px 0;
-    text-align: left;
-    font-size: 0.65rem;
-    letter-spacing: 0.22em;
   }
 
   .prose-tri-band {
@@ -796,14 +606,6 @@ html, body {
   .ix li {
     font-size: 0.92rem;
     padding: 12px 8px;
-  }
-
-  .ix li em {
-    font-size: 0.65rem;
-  }
-
-  .add input {
-    font-size: 0.92rem;
   }
 }
 </style>
@@ -865,14 +667,13 @@ var OPENING_CONFESSION_PARAGRAPHS = [
   'So apparently...'
 ];
 
-/* View states:
-   { type: 'cover' }            -> Page 1: Cover / Title page
-   { type: 'slide', index: 0 }    -> Page 2: Copyright & Content Notice
-   { type: 'slide', index: 1 }    -> Page 3: Dedication
-   { type: 'slide', index: 2 }    -> Page 4: Opening Confession (untitled, no read timer)
-   { type: 'slide', index: 3 }    -> Page 5: Story & World of Norwyn menu
-   { type: 'section', name, fromSlide }
-   { type: 'chapter', era, index }
+/* Streamlined View States:
+   { type: 'cover' }            -> Cover / Title page
+   { type: 'slide', index: 0 }    -> 01 / 04: Copyright & Content Notice
+   { type: 'slide', index: 1 }    -> 02 / 04: Dedication
+   { type: 'slide', index: 2 }    -> 03 / 04: Opening Confession (untitled, no timer)
+   { type: 'slide', index: 3 }    -> 04 / 04: Chapter List
+   { type: 'chapter', era, index } -> Opened Chapter (flips forward from Chapter List, flips backward to Chapter List)
 */
 var currentView = { type: 'cover' };
 
@@ -948,54 +749,6 @@ var ERA_CHAPTERS = {
     { number: 'Chapter Twenty-Nine', paragraphs: ['Chapter Twenty-Nine text goes here.'] },
     { number: 'Chapter Thirty', paragraphs: ['Chapter Thirty text goes here.'] }
   ]
-};
-
-var LISTS = {
-  'World of Norwyn': [
-    ['The Island Kingdom (1990s)', 'Sovereign coastal state'],
-    ['The Harbour Capital', 'Mist, stone & late ferries'],
-    ['Royal Protocol & Press', 'Public grace vs. private weight'],
-    ['The Southern Cliffs', 'Where Elisabeta walks alone']
-  ],
-  'Characters': [
-    ['Princess Elisabeta', 'Learning to choose her own path'],
-    ['Queen Ecaterina', 'Guardian of crown and order'],
-    ['Ileana', 'Close confidante & quiet witness'],
-    ['Alexandru', 'Court counsel & old loyalties'],
-    ['Victoria', 'Sharp observer of shifting tides'],
-    ['Madeleine', 'Presence that tests old assumptions']
-  ],
-  'Norwyn Archives': [
-    ['Royal Gazettes & Dispatches', '1991–1996'],
-    ['Cartographic Plates', 'Coastal & inland surveys'],
-    ['Private Correspondence', 'Unpublished notes'],
-    ['Reader Reading Notes', 'Personal reflections']
-  ]
-};
-
-var PROSE = {
-  'Dedication': {
-    fromSlide: 1,
-    paragraphs: [DEDICATION_PAGE.copy]
-  },
-  'Author Note': {
-    fromSlide: 3,
-    paragraphs: [
-      'I wrote Or So She Thought for women learning the difference between loving where they come from and surrendering who they are becoming.',
-      'Set in the 1990s island kingdom of Norwyn, this story follows Princess Elisabeta as expectations tighten around her—and as she discovers how quiet a real choice can be.'
-    ]
-  },
-  'Premise': {
-    fromSlide: 3,
-    paragraphs: [
-      'In 1990s Norwyn, duty is inherited long before a title is claimed. Princess Elisabeta has spent her life reading the room, keeping the peace, and fulfilling what others assume she wants.',
-      'When an unexpected shift inside the court and her own inner life forces a reckoning, the story she believed about her future begins to unravel—one honest decision at a time.'
-    ]
-  },
-  'Copyright Notice': {
-    fromSlide: 0,
-    paragraphs: COPYRIGHT_NOTICE.paragraphs
-  }
 };
 
 function getReadChapters(){
@@ -1167,78 +920,34 @@ function renderViewHtml(view){
           '<div class="inner-shell">' +
             buildProseTriBandHtml(OPENING_CONFESSION_PARAGRAPHS, { noDropcap: true }) +
           '</div>' +
-          '<button type="button" class="edge-arrow right" data-cube-next aria-label="Next page">›</button>' +
+          '<button type="button" class="edge-arrow right" data-cube-next aria-label="Chapters">›</button>' +
         '</div>' +
         renderDotsHtml(2, 4)
       );
     }
+
+    var eraChapters = ERA_CHAPTERS[activeEra] || ERA_CHAPTERS.elisabeta;
+    var chaptersListHtml =
+      '<ul class="ix">' + eraChapters.map(function(ch, cIdx){
+        var chapterId = activeEra + ':' + ch.number;
+        var isRead = isChapterRead(chapterId);
+        return (
+          '<li class="' + (isRead ? 'is-read' : '') + '" data-chapter-index="' + cIdx + '" data-chapter-id="' + esc(chapterId) + '">' +
+            '<span>' + esc(ch.number) + '</span>' +
+            '<span class="chapter-signet" role="img" aria-label="' + (isRead ? 'Read' : 'Unread') + '"></span>' +
+          '</li>'
+        );
+      }).join('') + '</ul>';
 
     return (
       '<div class="top-bar"><span class="top-meta">04 / 04</span></div>' +
       '<div class="page">' +
         '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Previous page">‹</button>' +
         '<div class="inner-shell">' +
-          '<div class="prose-tri-band">' +
-            '<div class="prose-band-outer" aria-hidden="true"></div>' +
-            '<div class="prose-band-middle">' +
-              '<article class="nb-sheet">' +
-                '<div class="nb-header">' +
-                  '<h2 class="nb-display">Story &amp; World of Norwyn</h2>' +
-                  '<p class="nb-copy">Follow Elisabeta’s story chapter by chapter, and whenever curiosity leads you, explore the island kingdom of Norwyn, its characters, and the bound records in the archives.</p>' +
-                '</div>' +
-                '<ul class="nb-links">' +
-                  '<li><button type="button" class="nb-text-link" data-open="Chapters">Read the Chapters</button></li>' +
-                  '<li><button type="button" class="nb-text-link" data-open="Author Note">A Note From the Author</button></li>' +
-                  '<li><button type="button" class="nb-text-link" data-open="Premise">The Premise</button></li>' +
-                  '<li><button type="button" class="nb-text-link" data-open="World of Norwyn">The World of Norwyn</button></li>' +
-                  '<li><button type="button" class="nb-text-link" data-open="Characters">The Characters</button></li>' +
-                  '<li><button type="button" class="nb-text-link" data-open="Norwyn Archives">The Norwyn Archives</button></li>' +
-                '</ul>' +
-              '</article>' +
-            '</div>' +
-            '<div class="prose-band-outer" aria-hidden="true"></div>' +
-          '</div>' +
+          buildListTriBandHtml(chaptersListHtml) +
         '</div>' +
       '</div>' +
       renderDotsHtml(3, 4)
-    );
-  }
-
-  if(view.type === 'section'){
-    var name = view.name;
-    var inner = '';
-
-    if(PROSE[name]){
-      inner = buildProseTriBandHtml(PROSE[name].paragraphs, { heading: name });
-    } else if(name === 'Chapters'){
-      var eraChapters = ERA_CHAPTERS[activeEra] || ERA_CHAPTERS.elisabeta;
-      var chaptersListHtml =
-        '<ul class="ix">' + eraChapters.map(function(ch, idx){
-          var chapterId = activeEra + ':' + ch.number;
-          var isRead = isChapterRead(chapterId);
-          return (
-            '<li class="' + (isRead ? 'is-read' : '') + '" data-chapter-index="' + idx + '" data-chapter-id="' + esc(chapterId) + '">' +
-              '<span>' + esc(ch.number) + '</span>' +
-              '<span class="chapter-signet" role="img" aria-label="' + (isRead ? 'Read' : 'Unread') + '"></span>' +
-            '</li>'
-          );
-        }).join('') + '</ul>';
-      inner = buildListTriBandHtml(chaptersListHtml);
-    } else if(LISTS[name]){
-      var items = LISTS[name];
-      var extra = name === 'Norwyn Archives'
-        ? '<div class="add"><input placeholder="Add a personal note to the archive"><button type="button" class="ui-btn ad">Add</button></div>'
-        : '';
-      var listHtml =
-        '<ul class="ix">' + items.map(function(r){
-          return '<li><span>' + esc(r[0]) + '</span><em>' + esc(r[1]) + '</em></li>';
-        }).join('') + '</ul>' + extra;
-      inner = buildListTriBandHtml(listHtml);
-    }
-
-    return (
-      '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Back">‹</button>' +
-      '<div class="inner-view"><div class="inner-shell">' + inner + '</div></div>'
     );
   }
 
@@ -1294,12 +1003,8 @@ function getPrevView(view){
     if(view.index > 0) return { type: 'slide', index: view.index - 1 };
     return { type: 'cover' };
   }
-  if(view.type === 'section'){
-    var slideIndex = typeof view.fromSlide === 'number' ? view.fromSlide : 3;
-    return { type: 'slide', index: slideIndex };
-  }
   if(view.type === 'chapter'){
-    return { type: 'section', name: 'Chapters', fromSlide: 3 };
+    return { type: 'slide', index: 3 };
   }
   return null;
 }
@@ -1377,14 +1082,6 @@ function handleTap(target){
     return true;
   }
 
-  var openBtn = target.closest('[data-open]');
-  if(openBtn){
-    var sectionName = openBtn.getAttribute('data-open');
-    var fromSlide = currentView.type === 'slide' ? currentView.index : 3;
-    cubeNavigate({ type: 'section', name: sectionName, fromSlide: fromSlide }, 'forward');
-    return true;
-  }
-
   var listItem = target.closest('.ix li');
   if(listItem){
     var chapterIdxAttr = listItem.getAttribute('data-chapter-index');
@@ -1395,21 +1092,6 @@ function handleTap(target){
       );
       return true;
     }
-    listItem.classList.toggle('on');
-    return true;
-  }
-
-  if(target.closest('.ad')){
-    var input = faceCurrent.querySelector('.add input');
-    var val = input && input.value.trim();
-    if(val){
-      var li = document.createElement('li');
-      li.innerHTML = '<span>' + esc(val) + '</span><em>note</em>';
-      faceCurrent.querySelector('.ix').appendChild(li);
-      input.value = '';
-      updateMiddleBandFade(faceCurrent.querySelector('.prose-band-middle'));
-    }
-    return true;
   }
 
   if(currentView.type === 'cover' && target.closest('#homeTrigger')){
