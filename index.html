@@ -344,7 +344,7 @@ html, body {
 }
 
 /* ==========================================================================
-   65% MIDDLE READING BAND & CHAPTER LIST / CHAPTER READER
+   MIDDLE READING BAND (54dvh) — EDGE-ONLY DISSOLVE BEYOND / UNDER BOUNDARY
    ========================================================================== */
 .inner-view {
   position: relative;
@@ -374,37 +374,34 @@ html, body {
 
 .prose-band-outer {
   flex: 1 1 0;
-  min-height: 11dvh;
+  min-height: 15dvh;
   pointer-events: none;
 }
 
 .prose-band-middle {
   flex: 0 1 auto;
   width: 100%;
-  max-height: 65dvh;
+  max-height: 54dvh;
   overflow-y: auto;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 100%);
   mask-image: linear-gradient(to bottom, #000000 0%, #000000 100%);
 }
 
+/* Fade occurs only at the outer top/bottom edges as text goes beyond or under */
 .prose-band-middle.has-scrolled-top.has-more-bottom {
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.28) 9%,
-    #000000 20%,
-    #000000 80%,
-    rgba(0, 0, 0, 0.28) 91%,
+    #000000 5%,
+    #000000 95%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.28) 9%,
-    #000000 20%,
-    #000000 80%,
-    rgba(0, 0, 0, 0.28) 91%,
+    #000000 5%,
+    #000000 95%,
     transparent 100%
   );
 }
@@ -413,15 +410,13 @@ html, body {
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.28) 9%,
-    #000000 20%,
+    #000000 5%,
     #000000 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.28) 9%,
-    #000000 20%,
+    #000000 5%,
     #000000 100%
   );
 }
@@ -430,15 +425,13 @@ html, body {
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000000 0%,
-    #000000 80%,
-    rgba(0, 0, 0, 0.28) 91%,
+    #000000 95%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000000 0%,
-    #000000 80%,
-    rgba(0, 0, 0, 0.28) 91%,
+    #000000 95%,
     transparent 100%
   );
 }
