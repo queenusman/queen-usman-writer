@@ -74,6 +74,7 @@ html, body {
   width: var(--card-w);
   height: var(--card-h);
   perspective: 1900px;
+  touch-action: pan-y;
 }
 
 .stage.flat {
@@ -388,6 +389,7 @@ html, body {
   margin: auto 0;
   overflow-y: auto;
   scrollbar-width: none;
+  touch-action: pan-y;
   -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 100%);
   mask-image: linear-gradient(to bottom, #000000 0%, #000000 100%);
 }
@@ -631,7 +633,7 @@ var faceTop = document.getElementById('faceTop');
 
 var isTurning = false;
 var turnTimer = null;
-var lastTouchTap = 0;
+var lastPrimaryTapTime = 0;
 
 var activeEra = 'elisabeta';
 var THIRTY_SECONDS_MS = 30 * 1000;
@@ -1058,7 +1060,9 @@ function initCube(){
 }
 
 function handleTap(target, clientX){
-  if(isTurning) return false;
+  if(isTurning || !target) return false;
+  var elTarget = target.nodeType === 1 ? target : target.parentElement;
+  if(!elTarget) return false;
 
   if(currentView.type === 'cover'){
     cubeNavigate({ type: 'slide', index: 0 }, 'forward');
@@ -1071,7 +1075,7 @@ function handleTap(target, clientX){
   }
 
   if(currentView.type === 'slide' && currentView.index === 3){
-    var listItem = target.closest('.ix li');
+    var listItem = elTarget.closest('.ix li');
     if(listItem){
       var chapterIdxAttr = listItem.getAttribute('data-chapter-index');
       if(chapterIdxAttr !== null){
@@ -1083,18 +1087,15 @@ function handleTap(target, clientX){
       }
     }
 
-    if(typeof clientX === 'number'){
-      var edgeThreshold = Math.min(104, window.innerWidth * 0.25);
-      if(clientX <= edgeThreshold){
-        var prevListView = getPrevView(currentView);
-        if(prevListView) cubeNavigate(prevListView, 'backward');
-        return true;
-      }
+    if(typeof clientX === 'number' && clientX < window.innerWidth * 0.5){
+      var prevListView = getPrevView(currentView);
+      if(prevListView) cubeNavigate(prevListView, 'backward');
+      return true;
     }
     return false;
   }
 
-  var dotEl = target.closest('[data-dot]');
+  var dotEl = elTarget.closest('[data-dot]');
   if(dotEl && currentView.type === 'slide'){
     var targetIdx = parseInt(dotEl.getAttribute('data-dot'), 10);
     if(!isNaN(targetIdx) && targetIdx !== currentView.index){
@@ -1107,15 +1108,84 @@ function handleTap(target, clientX){
   }
 
   if(currentView.type === 'slide' && typeof clientX === 'number'){
-    var edgeThreshold = Math.min(104, window.innerWidth * 0.25);
-    if(clientX <= edgeThreshold){
+    if(clientX < window.innerWidth * 0.5){
       var prevV = getPrevView(currentView);
       if(prevV) cubeNavigate(prevV, 'backward');
       return true;
     }
-    if(clientX >= window.innerWidth - edgeThreshold){
+    var nextV = getNextView(currentView);
+    if(nextV) cubeNavigate(nextV, 'forward');
+    return true;
+  }
+
+  return false;
+}
+
+/* Unified pointer/touch/mouse gesture handling for desktop touchscreens, mobile & mouse */
+var activeGesture = null;
+
+function beginGesture(clientX, clientY, target){
+  var middleEl = getActiveMiddleBand();
+  activeGesture = {
+    startX: clientX,
+    startY: clientY,
+    target: target,
+    inMiddle: !!(middleEl && middleEl.contains(target)),
+    scrollTopAtStart: middleEl ? middleEl.scrollTop : 0
+  };
+}
+
+function endGesture(endX, endY, fromTouch){
+  if(!activeGesture) return false;
+  var g = activeGesture;
+  activeGesture = null;
+
+  var rawDx = endX - g.startX;
+  var rawDy = endY - g.startY;
+  var absDx = Math.abs(rawDx);
+  var absDy = Math.abs(rawDy);
+
+  if(absDx < 12 && absDy < 12){
+    if(fromTouch){
+      lastPrimaryTapTime = Date.now();
+    }
+    return handleTap(g.target, endX);
+  }
+
+  if(currentView.type === 'cover' && (absDx > 34 || absDy > 34)){
+    var coverDir = 'forward';
+    if(absDy > absDx){
+      coverDir = rawDy < 0 ? 'up' : 'down';
+    } else {
+      coverDir = rawDx < 0 ? 'forward' : 'backward';
+    }
+    if(fromTouch) lastPrimaryTapTime = Date.now();
+    cubeNavigate({ type: 'slide', index: 0 }, coverDir);
+    return true;
+  }
+
+  if(absDx > 44 && absDx > absDy * 1.2 && currentView.type === 'slide'){
+    if(rawDx < 0 && currentView.index < 3){
       var nextV = getNextView(currentView);
-      if(nextV) cubeNavigate(nextV, 'forward');
+      if(nextV){
+        if(fromTouch) lastPrimaryTapTime = Date.now();
+        cubeNavigate(nextV, 'forward');
+        return true;
+      }
+    } else if(rawDx > 0){
+      var prevV = getPrevView(currentView);
+      if(prevV){
+        if(fromTouch) lastPrimaryTapTime = Date.now();
+        cubeNavigate(prevV, 'backward');
+        return true;
+      }
+    }
+  }
+
+  if(rawDy > 56 && absDy > absDx * 1.3 && currentView.type === 'chapter'){
+    if(!g.inMiddle || g.scrollTopAtStart <= 2){
+      if(fromTouch) lastPrimaryTapTime = Date.now();
+      cubeNavigate({ type: 'slide', index: 3 }, 'down');
       return true;
     }
   }
@@ -1123,70 +1193,33 @@ function handleTap(target, clientX){
   return false;
 }
 
-var swipeStart = null;
-document.addEventListener('touchstart', function(e){
-  if(e.touches.length === 1){
-    var middleEl = getActiveMiddleBand();
-    swipeStart = {
-      x: e.touches[0].clientX,
-      y: e.touches[0].clientY,
-      target: e.target,
-      inMiddle: !!(middleEl && middleEl.contains(e.target)),
-      scrollTopAtStart: middleEl ? middleEl.scrollTop : 0
-    };
-  }
-}, {passive: true});
+if(window.PointerEvent){
+  document.addEventListener('pointerdown', function(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    beginGesture(e.clientX, e.clientY, e.target);
+  }, {passive: true});
 
-document.addEventListener('touchend', function(e){
-  if(!swipeStart || !e.changedTouches.length) return;
-  var endX = e.changedTouches[0].clientX;
-  var endY = e.changedTouches[0].clientY;
-  var rawDx = endX - swipeStart.x;
-  var rawDy = endY - swipeStart.y;
-  var absDx = Math.abs(rawDx);
-  var absDy = Math.abs(rawDy);
-  var target = swipeStart.target;
-  var inMiddle = swipeStart.inMiddle;
-  var scrollTopAtStart = swipeStart.scrollTopAtStart;
-  swipeStart = null;
-
-  if(absDx < 10 && absDy < 10){
-    lastTouchTap = Date.now();
-    handleTap(target, endX);
-    return;
-  }
-
-  if(currentView.type === 'cover' && (absDx > 36 || absDy > 36)){
-    var coverDir = 'forward';
-    if(absDy > absDx){
-      coverDir = rawDy < 0 ? 'up' : 'down';
-    } else {
-      coverDir = rawDx < 0 ? 'forward' : 'backward';
+  document.addEventListener('pointerup', function(e){
+    if(e.pointerType === 'mouse' && e.button !== 0) return;
+    var isTouchLike = e.pointerType === 'touch' || e.pointerType === 'pen';
+    endGesture(e.clientX, e.clientY, isTouchLike);
+  }, {passive: true});
+} else {
+  document.addEventListener('touchstart', function(e){
+    if(e.touches.length === 1){
+      beginGesture(e.touches[0].clientX, e.touches[0].clientY, e.target);
     }
-    cubeNavigate({ type: 'slide', index: 0 }, coverDir);
-    return;
-  }
+  }, {passive: true});
 
-  if(absDx > 48 && absDx > absDy * 1.25 && currentView.type === 'slide'){
-    if(rawDx < 0 && currentView.index < 3){
-      var nextV = getNextView(currentView);
-      if(nextV) cubeNavigate(nextV, 'forward');
-    } else if(rawDx > 0){
-      var prevV = getPrevView(currentView);
-      if(prevV) cubeNavigate(prevV, 'backward');
+  document.addEventListener('touchend', function(e){
+    if(e.changedTouches.length){
+      endGesture(e.changedTouches[0].clientX, e.changedTouches[0].clientY, true);
     }
-    return;
-  }
-
-  if(rawDy > 64 && absDy > absDx * 1.35 && currentView.type === 'chapter'){
-    if(!inMiddle || scrollTopAtStart <= 2){
-      cubeNavigate({ type: 'slide', index: 3 }, 'down');
-    }
-  }
-}, {passive: true});
+  }, {passive: true});
+}
 
 document.addEventListener('click', function(e){
-  if(Date.now() - lastTouchTap < 850) return;
+  if(Date.now() - lastPrimaryTapTime < 700) return;
   handleTap(e.target, e.clientX);
 });
 
