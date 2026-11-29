@@ -179,51 +179,6 @@ html, body {
 }
 
 /* ==========================================================================
-   EXTREME SIDE-EDGE TAILLESS ARROWHEADS (CENTERED)
-   ========================================================================== */
-.edge-arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 34px;
-  height: 64px;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: none;
-  color: var(--ink);
-  font-family: var(--font-sans);
-  font-size: 1.85rem;
-  font-weight: 300;
-  line-height: 1;
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  touch-action: manipulation;
-  z-index: 12;
-  transition: color 0.2s ease, transform 0.2s ease;
-}
-
-.edge-arrow.left {
-  left: 0;
-}
-
-.edge-arrow.right {
-  right: 0;
-}
-
-.edge-arrow.left:hover {
-  color: var(--ink);
-  transform: translate(-2px, -50%);
-}
-
-.edge-arrow.right:hover,
-.home-screen:hover + .edge-arrow.right {
-  color: var(--ink);
-  transform: translate(2px, -50%);
-}
-
-/* ==========================================================================
    HOME SCREEN: FAST BLUR-TO-FOCUS ENTRANCE
    ========================================================================== */
 .home-screen {
@@ -298,31 +253,12 @@ html, body {
 /* ==========================================================================
    CUBE FACES: COPYRIGHT, DEDICATION, CONFESSION & CHAPTERS
    ========================================================================== */
-.top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: calc(env(safe-area-inset-top, 0px) + 20px) 26px 4px;
-  position: relative;
-  z-index: 6;
-  flex-shrink: 0;
-}
-
-.top-meta {
-  font-family: var(--font-sans);
-  font-size: 0.625rem;
-  font-weight: 500;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 .page {
   position: relative;
   flex: 1;
   width: 100%;
   min-height: 0;
-  padding: 0 42px;
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 32px 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -409,11 +345,12 @@ html, body {
   flex: 1;
   width: 100%;
   height: 100%;
-  padding: 0 42px;
+  padding: 0 32px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .inner-shell {
@@ -438,7 +375,6 @@ html, body {
 .prose-band-outer {
   flex: 1 1 0;
   min-height: 11dvh;
-  pointer-events: none;
 }
 
 .prose-band-middle {
@@ -624,20 +560,6 @@ html, body {
   .cover-artwork-frame {
     max-width: min(70vw, 29rem);
     max-height: 90dvh;
-  }
-
-  .edge-arrow {
-    width: 44px;
-    height: 72px;
-    font-size: 1.9rem;
-  }
-
-  .top-bar {
-    padding: 22px 48px 6px;
-  }
-
-  .top-meta {
-    font-size: 0.5625rem;
   }
 
   .page,
@@ -931,8 +853,7 @@ function renderViewHtml(view){
         '<div class="cover-artwork-frame">' +
           '<img class="cover-artwork-img" src="Apparently (1).png" alt="So Apparently... A Confession — By Queen Usman">' +
         '</div>' +
-      '</div>' +
-      '<button type="button" class="edge-arrow right" data-cube-next aria-label="Enter novel pages">›</button>'
+      '</div>'
     );
   }
 
@@ -941,16 +862,13 @@ function renderViewHtml(view){
 
     if(idx === 0){
       return (
-        '<div class="top-bar"><span class="top-meta">01 / 04</span></div>' +
         '<div class="page">' +
-          '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Back to cover page">‹</button>' +
           '<div class="inner-shell">' +
             buildProseTriBandHtml(COPYRIGHT_NOTICE.paragraphs, {
               heading: COPYRIGHT_NOTICE.heading,
               noDropcap: true
             }) +
           '</div>' +
-          '<button type="button" class="edge-arrow right" data-cube-next aria-label="Next page">›</button>' +
         '</div>' +
         renderDotsHtml(0, 4)
       );
@@ -958,9 +876,7 @@ function renderViewHtml(view){
 
     if(idx === 1){
       return (
-        '<div class="top-bar"><span class="top-meta">02 / 04</span></div>' +
         '<div class="page">' +
-          '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Previous page">‹</button>' +
           '<div class="inner-shell">' +
             '<div class="prose-tri-band">' +
               '<div class="prose-band-outer" aria-hidden="true"></div>' +
@@ -973,7 +889,6 @@ function renderViewHtml(view){
               '<div class="prose-band-outer" aria-hidden="true"></div>' +
             '</div>' +
           '</div>' +
-          '<button type="button" class="edge-arrow right" data-cube-next aria-label="Next page">›</button>' +
         '</div>' +
         renderDotsHtml(1, 4)
       );
@@ -981,13 +896,10 @@ function renderViewHtml(view){
 
     if(idx === 2){
       return (
-        '<div class="top-bar"><span class="top-meta">03 / 04</span></div>' +
         '<div class="page">' +
-          '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Previous page">‹</button>' +
           '<div class="inner-shell">' +
             buildProseTriBandHtml(OPENING_CONFESSION_PARAGRAPHS, { noDropcap: true }) +
           '</div>' +
-          '<button type="button" class="edge-arrow right" data-cube-next aria-label="Chapters">›</button>' +
         '</div>' +
         renderDotsHtml(2, 4)
       );
@@ -1007,9 +919,7 @@ function renderViewHtml(view){
       }).join('') + '</ul>';
 
     return (
-      '<div class="top-bar"><span class="top-meta">04 / 04</span></div>' +
       '<div class="page">' +
-        '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Previous page">‹</button>' +
         '<div class="inner-shell">' +
           buildListTriBandHtml(chaptersListHtml) +
         '</div>' +
@@ -1024,8 +934,7 @@ function renderViewHtml(view){
     var clamped = Math.max(0, Math.min(list.length - 1, view.index || 0));
     var ch = list[clamped];
     return (
-      '<button type="button" class="edge-arrow left" data-chapter-back aria-label="Back to chapter list">‹</button>' +
-      '<div class="inner-view"><div class="inner-shell">' +
+      '<div class="inner-view" id="chapterSurface"><div class="inner-shell">' +
         buildProseTriBandHtml(ch.paragraphs, { isChapter: true }) +
       '</div></div>'
     );
@@ -1137,23 +1046,16 @@ function initCube(){
   onViewEntered(currentView);
 }
 
-function handleTap(target){
+function handleTap(target, clientX){
   if(isTurning) return false;
 
-  if(target.closest('[data-chapter-back]')){
+  if(currentView.type === 'cover'){
+    cubeNavigate({ type: 'slide', index: 0 }, 'forward');
+    return true;
+  }
+
+  if(currentView.type === 'chapter'){
     cubeNavigate({ type: 'slide', index: 3 }, 'down');
-    return true;
-  }
-
-  if(target.closest('[data-cube-next]')){
-    var nextV = getNextView(currentView);
-    if(nextV) cubeNavigate(nextV, 'forward');
-    return true;
-  }
-
-  if(target.closest('[data-cube-prev]')){
-    var prevV = getPrevView(currentView);
-    if(prevV) cubeNavigate(prevV, 'backward');
     return true;
   }
 
@@ -1181,9 +1083,18 @@ function handleTap(target){
     }
   }
 
-  if(currentView.type === 'cover' && target.closest('#homeTrigger')){
-    cubeNavigate({ type: 'slide', index: 0 }, 'forward');
-    return true;
+  if(currentView.type === 'slide' && typeof clientX === 'number'){
+    var edgeThreshold = Math.min(96, window.innerWidth * 0.24);
+    if(clientX <= edgeThreshold){
+      var prevV = getPrevView(currentView);
+      if(prevV) cubeNavigate(prevV, 'backward');
+      return true;
+    }
+    if(clientX >= window.innerWidth - edgeThreshold){
+      var nextV = getNextView(currentView);
+      if(nextV) cubeNavigate(nextV, 'forward');
+      return true;
+    }
   }
 
   return false;
@@ -1192,14 +1103,20 @@ function handleTap(target){
 var swipeStart = null;
 document.addEventListener('touchstart', function(e){
   if(e.touches.length === 1){
-    swipeStart = {x: e.touches[0].clientX, y: e.touches[0].clientY, target: e.target};
+    swipeStart = {
+      x: e.touches[0].clientX,
+      y: e.touches[0].clientY,
+      target: e.target
+    };
   }
 }, {passive: true});
 
 document.addEventListener('touchend', function(e){
   if(!swipeStart || !e.changedTouches.length) return;
-  var rawDx = e.changedTouches[0].clientX - swipeStart.x;
-  var rawDy = e.changedTouches[0].clientY - swipeStart.y;
+  var endX = e.changedTouches[0].clientX;
+  var endY = e.changedTouches[0].clientY;
+  var rawDx = endX - swipeStart.x;
+  var rawDy = endY - swipeStart.y;
   var absDx = Math.abs(rawDx);
   var absDy = Math.abs(rawDy);
   var target = swipeStart.target;
@@ -1207,22 +1124,23 @@ document.addEventListener('touchend', function(e){
 
   if(absDx < 10 && absDy < 10){
     lastTouchTap = Date.now();
-    handleTap(target);
+    handleTap(target, endX);
     return;
   }
 
   if(absDx > 48 && absDx > absDy * 1.3 && currentView.type === 'slide'){
     if(rawDx < 0 && currentView.index < 3){
       cubeNavigate({ type: 'slide', index: currentView.index + 1 }, 'forward');
-    } else if(rawDx > 0 && currentView.index > 0){
-      cubeNavigate({ type: 'slide', index: currentView.index - 1 }, 'backward');
+    } else if(rawDx > 0){
+      var prevV = getPrevView(currentView);
+      if(prevV) cubeNavigate(prevV, 'backward');
     }
   }
 }, {passive: true});
 
 document.addEventListener('click', function(e){
   if(Date.now() - lastTouchTap < 850) return;
-  handleTap(e.target);
+  handleTap(e.target, e.clientX);
 });
 
 initCube();
