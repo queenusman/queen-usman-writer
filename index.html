@@ -60,7 +60,7 @@ html, body {
 }
 
 /* ==========================================================================
-   UNIFIED 3D CUBE STAGE & FACES (ALL FORWARD & BACKWARD TRANSITIONS)
+   UNIFIED 3D CUBE STAGE & FACES (HORIZONTAL & VERTICAL CHAPTER AXIS)
    ========================================================================== */
 .stage {
   position: relative;
@@ -82,16 +82,34 @@ html, body {
   transform: translateZ(calc(var(--card-w) * -0.5)) rotateY(0deg);
 }
 
+.cube.axis-y {
+  transform: translateZ(calc(var(--card-w) * -0.5)) rotateY(0deg);
+}
+
+.cube.axis-x {
+  transform: translateZ(calc(var(--card-h) * -0.5)) rotateX(0deg);
+}
+
 .cube.animating {
   transition: transform 0.78s cubic-bezier(0.22, 0.82, 0.24, 1);
 }
 
-.cube.turn-forward {
+.cube.axis-y.turn-forward {
   transform: translateZ(calc(var(--card-w) * -0.5)) rotateY(-90deg);
 }
 
-.cube.turn-backward {
+.cube.axis-y.turn-backward {
   transform: translateZ(calc(var(--card-w) * -0.5)) rotateY(90deg);
+}
+
+/* Flip up from the bottom: cube rotates around X by +90deg so bottom face rises to front */
+.cube.axis-x.turn-up {
+  transform: translateZ(calc(var(--card-h) * -0.5)) rotateX(90deg);
+}
+
+/* Flip downward back to chapter list: cube rotates around X by -90deg */
+.cube.axis-x.turn-down {
+  transform: translateZ(calc(var(--card-h) * -0.5)) rotateX(-90deg);
 }
 
 .face {
@@ -108,18 +126,35 @@ html, body {
   flex-direction: column;
 }
 
-.face-current {
+.cube.axis-y .face-current {
   transform: rotateY(0deg) translateZ(calc(var(--card-w) * 0.5));
   z-index: 3;
 }
 
-.face-next {
+.cube.axis-y .face-next {
   transform: rotateY(90deg) translateZ(calc(var(--card-w) * 0.5));
   z-index: 2;
 }
 
-.face-prev {
+.cube.axis-y .face-prev {
   transform: rotateY(-90deg) translateZ(calc(var(--card-w) * 0.5));
+  z-index: 2;
+}
+
+.cube.axis-x .face-current {
+  transform: rotateX(0deg) translateZ(calc(var(--card-h) * 0.5));
+  z-index: 3;
+}
+
+/* Bottom face sits at rotateX(-90deg) so rotating cube by +90deg brings it up to front */
+.cube.axis-x .face-bottom {
+  transform: rotateX(-90deg) translateZ(calc(var(--card-h) * 0.5));
+  z-index: 2;
+}
+
+/* Top face sits at rotateX(90deg) so rotating cube by -90deg brings it down to front */
+.cube.axis-x .face-top {
+  transform: rotateX(90deg) translateZ(calc(var(--card-h) * 0.5));
   z-index: 2;
 }
 
@@ -367,7 +402,7 @@ html, body {
 }
 
 /* ==========================================================================
-   65% MIDDLE READING BAND — CENTERED ON MOBILE & DESKTOP, EDGE-ONLY DISSOLVE
+   65% MIDDLE READING BAND — EDGE-ONLY DISSOLVE BEYOND / UNDER BOUNDARY
    ========================================================================== */
 .inner-view {
   position: relative;
@@ -495,6 +530,20 @@ html, body {
   margin-bottom: 0;
 }
 
+/* Chapter pages: left-aligned prose and classic floating drop-cap */
+.prose-sheet.chapter-prose {
+  text-align: left;
+}
+
+.prose-sheet.chapter-prose p {
+  text-align: left;
+  margin: 0 0 1.35rem;
+}
+
+.prose-sheet.chapter-prose p:last-child {
+  margin-bottom: 0;
+}
+
 .prose-sheet.no-dropcap p:first-of-type::first-letter {
   font-family: inherit;
   font-size: inherit;
@@ -511,9 +560,9 @@ html, body {
   font-size: 2.35rem;
   font-weight: 500;
   line-height: 0.9;
-  float: none;
-  padding-top: 0;
-  padding-right: 2px;
+  float: left;
+  padding-top: 4px;
+  padding-right: 11px;
   color: var(--ink);
 }
 
@@ -563,7 +612,7 @@ html, body {
 }
 
 /* ==========================================================================
-   DESKTOP PROPORTIONS & CENTERED ALIGNMENT
+   DESKTOP PROPORTIONS & ALIGNMENT
    ========================================================================== */
 @media (min-width: 760px) {
   .home-screen {
@@ -633,10 +682,12 @@ html, body {
 <body>
 
 <div class="stage flat" id="stage">
-  <div class="cube settled" id="cube">
+  <div class="cube axis-y settled" id="cube">
     <section class="face face-current" id="faceCurrent" aria-live="polite"></section>
     <section class="face face-next face-hidden" id="faceNext" aria-hidden="true"></section>
     <section class="face face-prev face-hidden" id="facePrev" aria-hidden="true"></section>
+    <section class="face face-bottom face-hidden" id="faceBottom" aria-hidden="true"></section>
+    <section class="face face-top face-hidden" id="faceTop" aria-hidden="true"></section>
   </div>
 </div>
 
@@ -646,6 +697,8 @@ var cube = document.getElementById('cube');
 var faceCurrent = document.getElementById('faceCurrent');
 var faceNext = document.getElementById('faceNext');
 var facePrev = document.getElementById('facePrev');
+var faceBottom = document.getElementById('faceBottom');
+var faceTop = document.getElementById('faceTop');
 
 var isTurning = false;
 var turnTimer = null;
@@ -830,7 +883,9 @@ function bindMiddleBandScroll(container){
 
 function buildProseTriBandHtml(paragraphs, opts){
   var options = opts || {};
-  var extraClass = options.noDropcap ? ' no-dropcap' : '';
+  var classes = ['prose-sheet'];
+  if(options.noDropcap) classes.push('no-dropcap');
+  if(options.isChapter) classes.push('chapter-prose');
   var headingHtml = options.heading
     ? '<h2 class="notice-heading">' + esc(options.heading) + '</h2>'
     : '';
@@ -842,7 +897,7 @@ function buildProseTriBandHtml(paragraphs, opts){
       '<div class="prose-band-outer" aria-hidden="true"></div>' +
       '<div class="prose-band-middle">' +
         headingHtml +
-        '<div class="prose-sheet' + extraClass + '">' + bodyHtml + '</div>' +
+        '<div class="' + classes.join(' ') + '">' + bodyHtml + '</div>' +
       '</div>' +
       '<div class="prose-band-outer" aria-hidden="true"></div>' +
     '</div>'
@@ -968,11 +1023,11 @@ function renderViewHtml(view){
     var list = ERA_CHAPTERS[era] || ERA_CHAPTERS.elisabeta;
     var clamped = Math.max(0, Math.min(list.length - 1, view.index || 0));
     var ch = list[clamped];
-    var hasNextChapter = clamped < list.length - 1;
     return (
-      '<button type="button" class="edge-arrow left" data-cube-prev aria-label="Back to chapters">‹</button>' +
-      '<div class="inner-view"><div class="inner-shell">' + buildProseTriBandHtml(ch.paragraphs) + '</div></div>' +
-      (hasNextChapter ? '<button type="button" class="edge-arrow right" data-cube-next aria-label="Next chapter">›</button>' : '')
+      '<button type="button" class="edge-arrow left" data-chapter-back aria-label="Back to chapter list">‹</button>' +
+      '<div class="inner-view"><div class="inner-shell">' +
+        buildProseTriBandHtml(ch.paragraphs, { isChapter: true }) +
+      '</div></div>'
     );
   }
 
@@ -1000,13 +1055,6 @@ function getNextView(view){
   if(view.type === 'slide'){
     if(view.index < 3) return { type: 'slide', index: view.index + 1 };
   }
-  if(view.type === 'chapter'){
-    var era = view.era || activeEra;
-    var list = ERA_CHAPTERS[era] || ERA_CHAPTERS.elisabeta;
-    if((view.index || 0) < list.length - 1){
-      return { type: 'chapter', era: era, index: (view.index || 0) + 1 };
-    }
-  }
   return null;
 }
 
@@ -1015,10 +1063,14 @@ function getPrevView(view){
     if(view.index > 0) return { type: 'slide', index: view.index - 1 };
     return { type: 'cover' };
   }
-  if(view.type === 'chapter'){
-    return { type: 'slide', index: 3 };
-  }
   return null;
+}
+
+function hideAllAuxiliaryFaces(){
+  [faceNext, facePrev, faceBottom, faceTop].forEach(function(f){
+    f.classList.add('face-hidden');
+    f.innerHTML = '';
+  });
 }
 
 function cubeNavigate(targetView, direction){
@@ -1028,34 +1080,52 @@ function cubeNavigate(targetView, direction){
   clearTimeout(chapterReadTimer);
   chapterReadTimer = null;
 
-  var incomingFace = direction === 'forward' ? faceNext : facePrev;
-  var idleFace = direction === 'forward' ? facePrev : faceNext;
+  var isVertical = direction === 'up' || direction === 'down';
+  var incomingFace =
+    direction === 'forward' ? faceNext :
+    direction === 'backward' ? facePrev :
+    direction === 'up' ? faceBottom : faceTop;
 
-  idleFace.classList.add('face-hidden');
-  idleFace.innerHTML = '';
+  hideAllAuxiliaryFaces();
 
   incomingFace.innerHTML = renderViewHtml(targetView);
   incomingFace.classList.remove('face-hidden');
   bindMiddleBandScroll(incomingFace);
 
   stage.classList.remove('flat');
-  cube.classList.remove('settled', 'animating', 'turn-forward', 'turn-backward');
+  cube.classList.remove(
+    'axis-y',
+    'axis-x',
+    'settled',
+    'animating',
+    'turn-forward',
+    'turn-backward',
+    'turn-up',
+    'turn-down'
+  );
+  cube.classList.add(isVertical ? 'axis-x' : 'axis-y');
   void cube.offsetWidth;
 
   cube.classList.add('animating');
   requestAnimationFrame(function(){
-    cube.classList.add(direction === 'forward' ? 'turn-forward' : 'turn-backward');
+    cube.classList.add('turn-' + direction);
   });
 
   turnTimer = setTimeout(function(){
     currentView = targetView;
     faceCurrent.innerHTML = renderViewHtml(currentView);
-    cube.classList.remove('animating', 'turn-forward', 'turn-backward');
-    cube.classList.add('settled');
+    cube.classList.remove(
+      'animating',
+      'turn-forward',
+      'turn-backward',
+      'turn-up',
+      'turn-down',
+      'axis-x'
+    );
+    cube.classList.add('axis-y', 'settled');
     stage.classList.add('flat');
 
-    incomingFace.classList.add('face-hidden');
-    incomingFace.innerHTML = '';
+    hideAllAuxiliaryFaces();
     isTurning = false;
 
     onViewEntered(currentView);
@@ -1069,6 +1139,11 @@ function initCube(){
 
 function handleTap(target){
   if(isTurning) return false;
+
+  if(target.closest('[data-chapter-back]')){
+    cubeNavigate({ type: 'slide', index: 3 }, 'down');
+    return true;
+  }
 
   if(target.closest('[data-cube-next]')){
     var nextV = getNextView(currentView);
@@ -1100,7 +1175,7 @@ function handleTap(target){
     if(chapterIdxAttr !== null){
       cubeNavigate(
         { type: 'chapter', era: activeEra, index: parseInt(chapterIdxAttr, 10) || 0 },
-        'forward'
+        'up'
       );
       return true;
     }
