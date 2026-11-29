@@ -344,7 +344,7 @@ html, body {
 }
 
 /* ==========================================================================
-   MIDDLE READING BAND & CHAPTER LIST / CHAPTER READER
+   65% MIDDLE READING BAND & CHAPTER LIST / CHAPTER READER
    ========================================================================== */
 .inner-view {
   position: relative;
@@ -374,14 +374,14 @@ html, body {
 
 .prose-band-outer {
   flex: 1 1 0;
-  min-height: 15dvh;
+  min-height: 11dvh;
   pointer-events: none;
 }
 
 .prose-band-middle {
   flex: 0 1 auto;
   width: 100%;
-  max-height: 54dvh;
+  max-height: 65dvh;
   overflow-y: auto;
   scrollbar-width: none;
   -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 100%);
@@ -392,19 +392,19 @@ html, body {
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.28) 10%,
-    #000000 22%,
-    #000000 78%,
-    rgba(0, 0, 0, 0.28) 90%,
+    rgba(0, 0, 0, 0.28) 9%,
+    #000000 20%,
+    #000000 80%,
+    rgba(0, 0, 0, 0.28) 91%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.28) 10%,
-    #000000 22%,
-    #000000 78%,
-    rgba(0, 0, 0, 0.28) 90%,
+    rgba(0, 0, 0, 0.28) 9%,
+    #000000 20%,
+    #000000 80%,
+    rgba(0, 0, 0, 0.28) 91%,
     transparent 100%
   );
 }
@@ -413,15 +413,15 @@ html, body {
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.28) 10%,
-    #000000 22%,
+    rgba(0, 0, 0, 0.28) 9%,
+    #000000 20%,
     #000000 100%
   );
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(0, 0, 0, 0.28) 10%,
-    #000000 22%,
+    rgba(0, 0, 0, 0.28) 9%,
+    #000000 20%,
     #000000 100%
   );
 }
@@ -430,15 +430,15 @@ html, body {
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000000 0%,
-    #000000 78%,
-    rgba(0, 0, 0, 0.28) 90%,
+    #000000 80%,
+    rgba(0, 0, 0, 0.28) 91%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000000 0%,
-    #000000 78%,
-    rgba(0, 0, 0, 0.28) 90%,
+    #000000 80%,
+    rgba(0, 0, 0, 0.28) 91%,
     transparent 100%
   );
 }
@@ -667,14 +667,6 @@ var OPENING_CONFESSION_PARAGRAPHS = [
   'So apparently...'
 ];
 
-/* Streamlined View States:
-   { type: 'cover' }            -> Cover / Title page
-   { type: 'slide', index: 0 }    -> 01 / 04: Copyright & Content Notice
-   { type: 'slide', index: 1 }    -> 02 / 04: Dedication
-   { type: 'slide', index: 2 }    -> 03 / 04: Opening Confession (untitled, no timer)
-   { type: 'slide', index: 3 }    -> 04 / 04: Chapter List
-   { type: 'chapter', era, index } -> Opened Chapter (flips forward from Chapter List, flips backward to Chapter List)
-*/
 var currentView = { type: 'cover' };
 
 function esc(s){
