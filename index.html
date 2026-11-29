@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>So Apparently... A Confession — Queen Usman</title>
-<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400&family=Barlow+Condensed:wght@200;300;400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --font-serif: 'Antonio', 'Barlow Condensed', sans-serif;
+  --font-serif: 'Cinzel', Georgia, serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
@@ -16,14 +16,14 @@
   --sheet-hover: #876148;
   --border: #966E53;
   --border-subtle: #825D45;
-  --ink: #F2ECE2;
-  --charcoal: #EFE8DC;
-  --muted: #D4C2AF;
-  --accent: #D8A86C;
-  --accent-deep: #E7BC82;
-  --callout: rgba(242, 236, 226, 0.16);
-  --dot: #9A7459;
-  --dotOn: #F2ECE2;
+  --ink: #FFFFFF;
+  --charcoal: #FFFFFF;
+  --muted: #FFFFFF;
+  --accent: #FFFFFF;
+  --accent-deep: #FFFFFF;
+  --callout: rgba(255, 255, 255, 0.16);
+  --dot: rgba(255, 255, 255, 0.45);
+  --dotOn: #FFFFFF;
   --page-texture: radial-gradient(circle at 50% 0%, rgba(138, 94, 60, 0.36) 0%, rgba(106, 74, 53, 0) 74%);
 
   --card-w: 100vw;
@@ -182,25 +182,25 @@ html, body {
 }
 
 .edge-arrow.left:hover {
-  color: var(--accent-deep);
+  color: var(--ink);
   transform: translate(-2px, -50%);
 }
 
 .edge-arrow.right:hover,
 .home-screen:hover .edge-arrow.right {
-  color: var(--accent-deep);
+  color: var(--ink);
   transform: translate(2px, -50%);
 }
 
 /* ==========================================================================
-   HOME SCREEN: REDUCED TOP/BOTTOM MARGIN COVER ARTWORK
+   HOME SCREEN: SEAMLESS EDGE-BLENDED COVER ARTWORK
    ========================================================================== */
 .home-screen {
   position: relative;
   flex: 1;
   width: 100%;
   height: 100%;
-  padding: calc(env(safe-area-inset-top, 0px) + 18px) 36px calc(env(safe-area-inset-bottom, 0px) + 18px);
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) 32px calc(env(safe-area-inset-bottom, 0px) + 14px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -211,14 +211,15 @@ html, body {
 }
 
 .home-screen:active {
-  opacity: 0.9;
+  opacity: 0.92;
 }
 
 .cover-artwork-frame {
+  position: relative;
   width: 100%;
-  max-width: 24rem;
+  max-width: 24.5rem;
   height: 100%;
-  max-height: 88dvh;
+  max-height: 90dvh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -232,6 +233,14 @@ html, body {
   object-fit: contain;
   object-position: center;
   display: block;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 7%, #000000 18%, #000000 82%, rgba(0, 0, 0, 0.72) 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 6%, #000000 15%, #000000 85%, rgba(0, 0, 0, 0.78) 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 7%, #000000 18%, #000000 82%, rgba(0, 0, 0, 0.72) 93%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 6%, #000000 15%, #000000 85%, rgba(0, 0, 0, 0.78) 94%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* ==========================================================================
@@ -312,12 +321,12 @@ html, body {
 .nb-display {
   width: 100%;
   font-family: var(--font-serif);
-  font-size: clamp(2.35rem, 6.2vw, 3.5rem);
-  font-weight: 200;
-  letter-spacing: 0.04em;
-  line-height: 1.05;
+  font-size: clamp(2rem, 5.2vw, 2.95rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.12;
   text-transform: uppercase;
-  color: var(--accent-deep);
+  color: var(--ink);
   margin: 0 0 18px;
   text-align: left;
   white-space: nowrap;
@@ -336,7 +345,7 @@ html, body {
   font-size: 0.96rem;
   font-weight: 300;
   line-height: 1.68;
-  color: var(--charcoal);
+  color: var(--ink);
   margin: 0;
   text-align: justify;
 }
@@ -380,9 +389,9 @@ html, body {
 }
 
 .nb-text-link:hover {
-  color: var(--accent-deep);
+  color: var(--ink);
   border-bottom-color: var(--ink);
-  background-color: rgba(242, 236, 226, 0.06);
+  background-color: rgba(255, 255, 255, 0.06);
 }
 
 .dots {
@@ -448,6 +457,7 @@ html, body {
 
 .sc button {
   font-family: var(--font-sans);
+  color: var(--ink);
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -561,7 +571,7 @@ html, body {
   font-size: 0.96rem;
   font-weight: 300;
   line-height: 1.68;
-  color: var(--charcoal);
+  color: var(--ink);
 }
 
 .prose-sheet p {
@@ -575,9 +585,9 @@ html, body {
 
 .prose-sheet p:first-of-type::first-letter {
   font-family: var(--font-serif);
-  font-size: 2.95rem;
-  font-weight: 200;
-  line-height: 0.82;
+  font-size: 2.65rem;
+  font-weight: 500;
+  line-height: 0.88;
   float: left;
   padding-top: 4px;
   padding-right: 11px;
@@ -602,6 +612,7 @@ html, body {
   font-size: 0.96rem;
   font-weight: 300;
   line-height: 1.55;
+  color: var(--ink);
   cursor: pointer;
   touch-action: manipulation;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -613,7 +624,7 @@ html, body {
   font-size: 0.72rem;
   font-weight: 400;
   letter-spacing: 0.08em;
-  color: var(--muted);
+  color: var(--ink);
   text-align: right;
   flex-shrink: 0;
 }
@@ -622,7 +633,7 @@ html, body {
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  border: 1.35px solid var(--muted);
+  border: 1.35px solid var(--ink);
   background-color: transparent;
   display: inline-block;
   flex-shrink: 0;
@@ -630,26 +641,26 @@ html, body {
 }
 
 .ix li.is-read .chapter-signet {
-  border-color: var(--accent-deep);
-  background-color: var(--accent-deep);
+  border-color: var(--ink);
+  background-color: var(--ink);
 }
 
 .ix li.on {
-  background: var(--ink);
-  color: var(--bg);
+  background: var(--sheet-hover);
+  color: var(--ink);
 }
 
 .ix li.on em {
-  color: var(--accent-deep);
+  color: var(--ink);
 }
 
 .ix li.on .chapter-signet {
-  border-color: var(--bg);
+  border-color: var(--ink);
 }
 
 .ix li.on.is-read .chapter-signet {
-  border-color: var(--bg);
-  background-color: var(--bg);
+  border-color: var(--ink);
+  background-color: var(--ink);
 }
 
 .add {
@@ -669,6 +680,10 @@ html, body {
   padding: 8px 2px;
   outline: 0;
   color: var(--ink);
+}
+
+.add input::placeholder {
+  color: rgba(255, 255, 255, 0.72);
 }
 
 .add input:focus {
@@ -700,16 +715,16 @@ html, body {
    ========================================================================== */
 @media (min-width: 760px) {
   .home-screen {
-    padding: 24px 80px 28px;
+    padding: 20px 80px 24px;
     align-items: center;
     justify-content: center;
   }
 
   .cover-artwork-frame {
     width: 100%;
-    max-width: 28rem;
+    max-width: 28.5rem;
     height: 100%;
-    max-height: 88dvh;
+    max-height: 90dvh;
   }
 
   .edge-arrow {
@@ -748,7 +763,7 @@ html, body {
   }
 
   .nb-display {
-    font-size: clamp(2.4rem, 3.6vw, 3.2rem);
+    font-size: clamp(2rem, 3.1vw, 2.75rem);
     margin-bottom: 16px;
   }
 
@@ -783,7 +798,7 @@ html, body {
   }
 
   .prose-sheet p:first-of-type::first-letter {
-    font-size: 2.75rem;
+    font-size: 2.5rem;
   }
 
   .ix li {
