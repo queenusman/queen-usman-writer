@@ -186,7 +186,7 @@ html, body {
 }
 
 /* ==========================================================================
-   HOME SCREEN: ALL-SIDES EDGE BLEND & INSTANT SHARP APPEARANCE
+   HOME SCREEN: COLOR-HARMONIZED COVER IMAGE + ALL-SIDES EDGE BLEND
    ========================================================================== */
 .home-screen {
   position: relative;
@@ -212,26 +212,44 @@ html, body {
   align-items: center;
   justify-content: center;
   pointer-events: none;
+  isolation: isolate;
+}
+
+/* Soft ambient espresso-amber undertone behind cover so edges dissolve invisibly */
+.cover-artwork-frame::before {
+  content: '';
+  position: absolute;
+  inset: 4% 6%;
+  background: radial-gradient(
+    ellipse 62% 62% at 50% 50%,
+    rgba(92, 65, 48, 0.42) 0%,
+    rgba(74, 53, 40, 0) 76%
+  );
+  pointer-events: none;
+  z-index: 0;
 }
 
 .cover-artwork-img {
+  position: relative;
+  z-index: 1;
   display: block;
   width: auto;
   height: auto;
   max-width: 100%;
   max-height: 100%;
   opacity: 1;
-  filter: none;
   transform: none;
+  /* Color & luminance calibration to match #4A3528 warm espresso background */
+  filter: brightness(0.76) contrast(1.06) saturate(0.86) sepia(0.24) hue-rotate(-6deg);
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, #000000 10%, #000000 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000000 10%, #000000 90%, transparent 100%),
-    radial-gradient(ellipse 68% 68% at 50% 50%, #000000 66%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 84%, rgba(0, 0, 0, 0.85) 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 84%, rgba(0, 0, 0, 0.85) 92%, transparent 100%),
+    radial-gradient(ellipse 66% 66% at 50% 50%, #000000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, #000000 10%, #000000 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, #000000 10%, #000000 90%, transparent 100%),
-    radial-gradient(ellipse 68% 68% at 50% 50%, #000000 66%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 84%, rgba(0, 0, 0, 0.85) 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 84%, rgba(0, 0, 0, 0.85) 92%, transparent 100%),
+    radial-gradient(ellipse 66% 66% at 50% 50%, #000000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
   mask-composite: intersect;
 }
 
