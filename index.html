@@ -255,7 +255,7 @@ html, body {
 }
 
 /* ==========================================================================
-   CUBE FACES: COPYRIGHT, DEDICATION, CONFESSION & CHAPTERS
+   CUBE FACES: TITLE PAGE, COPYRIGHT, DEDICATION, CONFESSION & CHAPTERS
    ========================================================================== */
 .page {
   position: relative;
@@ -267,6 +267,69 @@ html, body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.title-sheet {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+}
+
+.title-main {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 12px;
+  text-align: left;
+}
+
+.title-subtitle {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.96875rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 28px;
+  text-align: left;
+}
+
+.title-by {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0 0 6px;
+  text-align: left;
+}
+
+.title-author {
+  width: 100%;
+  font-family: var(--font-serif);
+  font-size: clamp(1.06rem, 2vw, 1.3rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0;
+  text-align: left;
 }
 
 .dedication-sheet {
@@ -580,6 +643,7 @@ html, body {
     padding: 0 80px;
   }
 
+  .title-sheet,
   .dedication-sheet,
   .inner-shell {
     max-width: 35rem;
@@ -643,6 +707,16 @@ var activeEra = 'elisabeta';
 var THIRTY_SECONDS_MS = 30 * 1000;
 var chapterReadTimer = null;
 var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
+
+var SLIDE_COUNT = 5;
+var CHAPTER_LIST_SLIDE_INDEX = 4;
+
+var TITLE_PAGE = {
+  title: 'SO APPARENTLY...',
+  subtitle: 'A PERSONAL ACCOUNT',
+  byLabel: 'By',
+  author: 'ELIZABETA ECATERINA'
+};
 
 var COPYRIGHT_NOTICE = {
   heading: 'Copyright & Content Notice',
@@ -886,17 +960,39 @@ function renderViewHtml(view){
       return (
         '<div class="page">' +
           '<div class="inner-shell">' +
+            '<div class="prose-tri-band">' +
+              '<div class="prose-band-outer" aria-hidden="true"></div>' +
+              '<div class="prose-band-middle">' +
+                '<div class="title-sheet">' +
+                  '<h1 class="title-main">' + esc(TITLE_PAGE.title) + '</h1>' +
+                  '<p class="title-subtitle">' + esc(TITLE_PAGE.subtitle) + '</p>' +
+                  '<p class="title-by">' + esc(TITLE_PAGE.byLabel) + '</p>' +
+                  '<p class="title-author">' + esc(TITLE_PAGE.author) + '</p>' +
+                '</div>' +
+              '</div>' +
+              '<div class="prose-band-outer" aria-hidden="true"></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        renderDotsHtml(0, SLIDE_COUNT)
+      );
+    }
+
+    if(idx === 1){
+      return (
+        '<div class="page">' +
+          '<div class="inner-shell">' +
             buildProseTriBandHtml(COPYRIGHT_NOTICE.paragraphs, {
               heading: COPYRIGHT_NOTICE.heading,
               noDropcap: true
             }) +
           '</div>' +
         '</div>' +
-        renderDotsHtml(0, 4)
+        renderDotsHtml(1, SLIDE_COUNT)
       );
     }
 
-    if(idx === 1){
+    if(idx === 2){
       return (
         '<div class="page">' +
           '<div class="inner-shell">' +
@@ -912,18 +1008,18 @@ function renderViewHtml(view){
             '</div>' +
           '</div>' +
         '</div>' +
-        renderDotsHtml(1, 4)
+        renderDotsHtml(2, SLIDE_COUNT)
       );
     }
 
-    if(idx === 2){
+    if(idx === 3){
       return (
         '<div class="page">' +
           '<div class="inner-shell">' +
             buildProseTriBandHtml(OPENING_CONFESSION_PARAGRAPHS, { noDropcap: true }) +
           '</div>' +
         '</div>' +
-        renderDotsHtml(2, 4)
+        renderDotsHtml(3, SLIDE_COUNT)
       );
     }
 
@@ -946,7 +1042,7 @@ function renderViewHtml(view){
           buildListTriBandHtml(chaptersListHtml) +
         '</div>' +
       '</div>' +
-      renderDotsHtml(3, 4)
+      renderDotsHtml(4, SLIDE_COUNT)
     );
   }
 
@@ -984,7 +1080,7 @@ function getNextView(view){
     return { type: 'slide', index: 0 };
   }
   if(view.type === 'slide'){
-    if(view.index < 3) return { type: 'slide', index: view.index + 1 };
+    if(view.index < SLIDE_COUNT - 1) return { type: 'slide', index: view.index + 1 };
   }
   return null;
 }
@@ -995,13 +1091,6 @@ function getPrevView(view){
     return { type: 'cover' };
   }
   return null;
-}
-
-function getChapterExitDirection(rawDx, rawDy){
-  if(Math.abs(rawDy) >= Math.abs(rawDx)){
-    return rawDy < 0 ? 'up' : 'down';
-  }
-  return rawDx < 0 ? 'forward' : 'backward';
 }
 
 function hideAllAuxiliaryFaces(){
@@ -1086,11 +1175,11 @@ function handleTap(target, clientX){
   }
 
   if(currentView.type === 'chapter'){
-    cubeNavigate({ type: 'slide', index: 3 }, 'down');
+    cubeNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
     return true;
   }
 
-  if(currentView.type === 'slide' && currentView.index === 3){
+  if(currentView.type === 'slide' && currentView.index === CHAPTER_LIST_SLIDE_INDEX){
     var listItem = elTarget.closest('.ix li');
     if(listItem){
       var chapterIdxAttr = listItem.getAttribute('data-chapter-index');
@@ -1186,23 +1275,15 @@ function endGesture(endX, endY, fromTouch){
     return handleTap(g.target, endX);
   }
 
+  /* Inside a chapter: horizontal swipe (left or right) returns to chapter list; vertical drag scrolls text */
   if(currentView.type === 'chapter'){
-    var middleEl = getActiveMiddleBand();
-    var hasScrollableOverflow = !!(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2);
-
-    if(g.inMiddle && hasScrollableOverflow){
-      var scrolledAmount = Math.abs((middleEl.scrollTop || 0) - g.scrollTopAtStart);
-      if(scrolledAmount > 14){
-        if(fromTouch) lastPrimaryTapTime = Date.now();
-        return true;
-      }
-    }
-
-    if(absDx > 36 || absDy > 36){
+    if(absDx > 36 && absDx > absDy * 1.15){
+      var exitDir = rawDx < 0 ? 'forward' : 'backward';
       if(fromTouch) lastPrimaryTapTime = Date.now();
-      cubeNavigate({ type: 'slide', index: 3 }, getChapterExitDirection(rawDx, rawDy));
+      cubeNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, exitDir);
       return true;
     }
+    return false;
   }
 
   if(currentView.type === 'cover' && (absDx > 34 || absDy > 34)){
@@ -1218,7 +1299,7 @@ function endGesture(endX, endY, fromTouch){
   }
 
   if(absDx > 44 && absDx > absDy * 1.2 && currentView.type === 'slide'){
-    if(rawDx < 0 && currentView.index < 3){
+    if(rawDx < 0 && currentView.index < SLIDE_COUNT - 1){
       var nextV = getNextView(currentView);
       if(nextV){
         if(fromTouch) lastPrimaryTapTime = Date.now();
@@ -1304,6 +1385,15 @@ document.addEventListener('keydown', function(e){
     return;
   }
 
+  if(currentView.type === 'chapter'){
+    if(e.key === 'ArrowLeft'){
+      cubeNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'backward');
+    } else if(e.key === 'ArrowRight'){
+      cubeNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'forward');
+    }
+    return;
+  }
+
   if(currentView.type === 'cover'){
     if(e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'ArrowDown'){
       var keyDir = e.key === 'ArrowLeft' ? 'backward' : e.key === 'ArrowUp' ? 'up' : e.key === 'ArrowDown' ? 'down' : 'forward';
@@ -1313,7 +1403,7 @@ document.addEventListener('keydown', function(e){
   }
 
   if(currentView.type === 'slide'){
-    if(e.key === 'ArrowRight' && currentView.index < 3){
+    if(e.key === 'ArrowRight' && currentView.index < SLIDE_COUNT - 1){
       var nextV = getNextView(currentView);
       if(nextV) cubeNavigate(nextV, 'forward');
     } else if(e.key === 'ArrowLeft'){
