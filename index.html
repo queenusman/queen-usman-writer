@@ -18,7 +18,6 @@
   --bg-cover: #B5A28E;
   --text-ink: #231D19;
   --text-muted: #6D6256;
-  --archive-ink: #7D464E;
 
   --font-lock-clock: 'Barlow Condensed', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -220,7 +219,7 @@ html, body {
 }
 
 /* ==========================================================================
-   LOCK-SCREEN INSPIRED TYPOGRAPHY & WIDER MARGINS (INNER PAGES)
+   IPHONE LOCK-SCREEN INSPIRED TITLE PAGE & INNER PAGES
    ========================================================================== */
 .page {
   position: relative;
@@ -243,7 +242,7 @@ html, body {
   max-width: 36rem;
   height: 100%;
   margin: 0 auto;
-  padding: 18px 0;
+  padding: 16px 0;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -261,13 +260,13 @@ html, body {
 .title-main {
   width: 100%;
   font-family: var(--font-lock-clock);
-  font-size: clamp(2rem, 4.6vw, 2.85rem);
+  font-size: clamp(3.2rem, 11vw, 5.25rem);
   font-weight: 200;
-  letter-spacing: 0.03em;
-  line-height: 1.05;
+  letter-spacing: -0.015em;
+  line-height: 0.94;
   text-transform: uppercase;
   color: var(--text-ink);
-  margin: 0 0 12px;
+  margin: 0 0 18px;
   text-align: left;
   font-variant-numeric: tabular-nums;
 }
@@ -275,31 +274,14 @@ html, body {
 .title-subtitle {
   width: 100%;
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-size: clamp(0.95rem, 2.4vw, 1.125rem);
   font-weight: 400;
-  letter-spacing: 0.08em;
-  line-height: 1.45;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
   text-transform: uppercase;
-  color: var(--text-ink);
+  color: var(--text-muted);
   margin: 0;
   text-align: left;
-}
-
-.title-seal-wrap {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  margin: 18px 0;
-}
-
-.norwyn-archive-symbol {
-  width: 78px;
-  height: 104px;
-  display: block;
-  overflow: visible;
-  color: var(--archive-ink);
-  opacity: 0.88;
 }
 
 .title-bottom-group {
@@ -312,11 +294,11 @@ html, body {
 .title-by {
   width: 100%;
   font-family: var(--font-body);
-  font-size: 0.875rem;
+  font-size: 1rem;
   font-weight: 300;
-  letter-spacing: 0.02em;
-  line-height: 1.45;
-  color: var(--text-ink);
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+  color: var(--text-muted);
   margin: 0 0 6px;
   text-align: left;
 }
@@ -324,10 +306,10 @@ html, body {
 .title-author {
   width: 100%;
   font-family: var(--font-lock-clock);
-  font-size: clamp(0.825rem, 1.9vw, 1.175rem);
+  font-size: clamp(1.25rem, 3.6vw, 1.75rem);
   font-weight: 300;
-  letter-spacing: 0.05em;
-  line-height: 1.1;
+  letter-spacing: 0.06em;
+  line-height: 1.08;
   text-transform: uppercase;
   color: var(--text-ink);
   margin: 0;
@@ -676,7 +658,22 @@ html, body {
     max-width: 36rem;
   }
 
-  .title-main,
+  .title-main {
+    font-size: clamp(3.75rem, 6.2vw, 5.25rem);
+  }
+
+  .title-subtitle {
+    font-size: 1.125rem;
+  }
+
+  .title-by {
+    font-size: 1.0625rem;
+  }
+
+  .title-author {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  }
+
   .notice-heading {
     font-size: clamp(2.1rem, 3.4vw, 2.85rem);
   }
@@ -747,20 +744,6 @@ var TITLE_PAGE = {
   byLabel: 'By',
   author: 'ELIZABETA ECATERINA'
 };
-
-var NORWYN_ARCHIVE_SYMBOL_SVG =
-  '<svg class="norwyn-archive-symbol" viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ex Libris Norwyn Archive emblem">' +
-    '<circle cx="60" cy="54" r="42" />' +
-    '<path d="M22 46 Q60 20 98 46" stroke-width="0.9" fill="none" />' +
-    '<text x="60" y="34" text-anchor="middle" fill="currentColor" stroke="none" font-family="Barlow Condensed, sans-serif" font-size="11" letter-spacing="2.2">EX LIBRIS</text>' +
-    '<text x="60" y="54" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cinzel, serif" font-size="11.5" font-weight="500" letter-spacing="1.4">NORWYN</text>' +
-    '<text x="60" y="72" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cinzel, serif" font-size="10.5" font-weight="500" letter-spacing="1.6">ARCHIVE</text>' +
-    '<path d="M36 94 L24 126 L44 114 L60 96 L76 114 L96 126 L84 94" />' +
-    '<path d="M24 126 L20 154 M44 114 L42 154 M60 96 L60 154 M76 114 L78 154 M96 126 L100 154" />' +
-    '<circle cx="24" cy="124" r="2.2" fill="currentColor" stroke="none" />' +
-    '<circle cx="60" cy="94" r="2.5" fill="currentColor" stroke="none" />' +
-    '<circle cx="96" cy="124" r="2.2" fill="currentColor" stroke="none" />' +
-  '</svg>';
 
 var COPYRIGHT_NOTICE = {
   heading: '',
@@ -1103,9 +1086,6 @@ function renderViewHtml(view){
                   '<div class="title-top-group">' +
                     '<h1 class="title-main">' + esc(TITLE_PAGE.title) + '</h1>' +
                     '<p class="title-subtitle">' + esc(TITLE_PAGE.subtitle) + '</p>' +
-                  '</div>' +
-                  '<div class="title-seal-wrap">' +
-                    NORWYN_ARCHIVE_SYMBOL_SVG +
                   '</div>' +
                   '<div class="title-bottom-group">' +
                     '<p class="title-by">' + esc(TITLE_PAGE.byLabel) + '</p>' +
