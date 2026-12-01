@@ -160,7 +160,7 @@ html, body {
 }
 
 /* ==========================================================================
-   COVER-ONLY BACKGROUND & SINGLE UNIFORM EDGE BLEND
+   COVER-ONLY BACKGROUND & ALL-SIDES SEAMLESS EDGE BLEND
    ========================================================================== */
 .home-screen.cover-view {
   position: relative;
@@ -205,20 +205,14 @@ html, body {
   max-height: 100%;
   opacity: 1;
   filter: brightness(0.95) contrast(1.03) saturate(0.92) sepia(0.14);
-  -webkit-mask-image: radial-gradient(
-    ellipse 78% 78% at 50% 42%,
-    #000000 58%,
-    rgba(0, 0, 0, 0.72) 78%,
-    rgba(0, 0, 0, 0.25) 91%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    ellipse 78% 78% at 50% 42%,
-    #000000 58%,
-    rgba(0, 0, 0, 0.72) 78%,
-    rgba(0, 0, 0, 0.25) 91%,
-    transparent 100%
-  );
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 12%, #000000 24%, #000000 76%, rgba(0, 0, 0, 0.72) 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 12%, #000000 24%, #000000 76%, rgba(0, 0, 0, 0.72) 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 12%, #000000 24%, #000000 76%, rgba(0, 0, 0, 0.72) 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 12%, #000000 24%, #000000 76%, rgba(0, 0, 0, 0.72) 88%, transparent 100%);
+  mask-composite: intersect;
 }
 
 /* ==========================================================================
@@ -262,7 +256,7 @@ html, body {
 .title-main {
   width: 100%;
   font-family: var(--font-lock-clock);
-  font-size: clamp(2.8rem, 8.2vw, 4.4rem);
+  font-size: clamp(1.4rem, 4.1vw, 2.2rem);
   font-weight: 200;
   letter-spacing: 0.03em;
   line-height: 0.96;
@@ -307,7 +301,7 @@ html, body {
 .title-author {
   width: 100%;
   font-family: var(--font-lock-clock);
-  font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+  font-size: clamp(0.825rem, 1.9vw, 1.175rem);
   font-weight: 300;
   letter-spacing: 0.05em;
   line-height: 1.1;
@@ -507,6 +501,15 @@ html, body {
 
 .prose-sheet p:last-child {
   margin-bottom: 0;
+}
+
+.prose-sheet.dedication-prose p {
+  line-height: 1.85;
+}
+
+.prose-sheet.dedication-prose .dedication-sign {
+  margin-top: 1.65rem;
+  font-style: italic;
 }
 
 .prose-sheet.no-dropcap p:first-of-type::first-letter {
@@ -713,8 +716,8 @@ var chapterReadTimer = null;
 var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
 var memoryReadFallback = [];
 
-var SLIDE_COUNT = 4;
-var CHAPTER_LIST_SLIDE_INDEX = 3;
+var SLIDE_COUNT = 5;
+var CHAPTER_LIST_SLIDE_INDEX = 4;
 var DEFAULT_SHEET_MS = 440;
 
 var TITLE_PAGE = {
@@ -725,7 +728,7 @@ var TITLE_PAGE = {
 };
 
 var COPYRIGHT_NOTICE = {
-  heading: 'SO APPARENTLY...',
+  heading: '',
   paragraphs: [
     '<strong>Fictional author:</strong> Elizabeta Ecaterina',
     '<strong>Created and written by:</strong> Queen Usman',
@@ -736,6 +739,29 @@ var COPYRIGHT_NOTICE = {
     'First digital publication, 2026.',
     'Published independently by Queen Usman.'
   ]
+};
+
+var DEDICATION_PAGE = {
+  heading: 'Dedication',
+  stanzas: [
+    [
+      'For Lucian Fletcher,',
+      'who lent me the good pencil and the other one,',
+      'and let me think I could tell which was which.'
+    ],
+    [
+      'You mended a chair rail because it was in the way.',
+      'You told me I answered the question I preferred.',
+      'You were right, and you were not always fair, and you said so.',
+      'You asked me to be told things. I told you them in portions.'
+    ],
+    [
+      'I do not know whether your father has been paid.',
+      'Nor do I.',
+      'The column is still unruled.'
+    ]
+  ],
+  signature: 'Beth'
 };
 
 var CONFESSION_PAGE = {
@@ -917,6 +943,15 @@ function getActiveMiddleBand(){
   return faceCurrent.querySelector('.prose-band-middle');
 }
 
+function isScrollableView(view){
+  if(!view) return false;
+  if(view.type === 'chapter') return true;
+  if(view.type === 'slide'){
+    return view.index === 1 || view.index === 2 || view.index === 3 || view.index === CHAPTER_LIST_SLIDE_INDEX;
+  }
+  return false;
+}
+
 function buildProseTriBandHtml(paragraphs, opts){
   var options = opts || {};
   var classes = ['prose-sheet'];
@@ -934,6 +969,33 @@ function buildProseTriBandHtml(paragraphs, opts){
       '<div class="prose-band-middle">' +
         headingHtml +
         '<div class="' + classes.join(' ') + '">' + bodyHtml + '</div>' +
+      '</div>' +
+      '<div class="prose-band-outer" aria-hidden="true"></div>' +
+    '</div>'
+  );
+}
+
+function buildDedicationTriBandHtml(dedication){
+  var headingHtml = dedication.heading
+    ? '<h2 class="notice-heading">' + esc(dedication.heading) + '</h2>'
+    : '';
+  var stanzasHtml = (dedication.stanzas || []).map(function(lines){
+    return '<p>' + lines.map(function(line){
+      return formatProseHtml(line);
+    }).join('<br>') + '</p>';
+  }).join('');
+  var signatureHtml = dedication.signature
+    ? '<p class="dedication-sign">' + esc(dedication.signature) + '</p>'
+    : '';
+  return (
+    '<div class="prose-tri-band">' +
+      '<div class="prose-band-outer" aria-hidden="true"></div>' +
+      '<div class="prose-band-middle">' +
+        headingHtml +
+        '<div class="prose-sheet no-dropcap dedication-prose">' +
+          stanzasHtml +
+          signatureHtml +
+        '</div>' +
       '</div>' +
       '<div class="prose-band-outer" aria-hidden="true"></div>' +
     '</div>'
@@ -1018,13 +1080,24 @@ function renderViewHtml(view){
       return (
         '<div class="page">' +
           '<div class="inner-shell">' +
+            buildDedicationTriBandHtml(DEDICATION_PAGE) +
+          '</div>' +
+        '</div>' +
+        renderDotsHtml(2, SLIDE_COUNT)
+      );
+    }
+
+    if(idx === 3){
+      return (
+        '<div class="page">' +
+          '<div class="inner-shell">' +
             buildProseTriBandHtml(CONFESSION_PAGE.paragraphs, {
               heading: CONFESSION_PAGE.heading,
               noDropcap: false
             }) +
           '</div>' +
         '</div>' +
-        renderDotsHtml(2, SLIDE_COUNT)
+        renderDotsHtml(3, SLIDE_COUNT)
       );
     }
 
@@ -1047,7 +1120,7 @@ function renderViewHtml(view){
           buildListTriBandHtml(chaptersListHtml) +
         '</div>' +
       '</div>' +
-      renderDotsHtml(3, SLIDE_COUNT)
+      renderDotsHtml(4, SLIDE_COUNT)
     );
   }
 
@@ -1274,7 +1347,6 @@ var activeGesture = null;
 
 function beginGesture(clientX, clientY, target){
   if(isTurning) return;
-  var middleEl = getActiveMiddleBand();
   var now = performance.now();
   activeGesture = {
     startX: clientX,
@@ -1284,7 +1356,7 @@ function beginGesture(clientX, clientY, target){
     lastTime: now,
     vx: 0,
     target: target,
-    inMiddle: !!(middleEl && middleEl.contains(target)),
+    didVerticalScroll: false,
     previewTarget: null,
     previewDir: null
   };
@@ -1305,11 +1377,12 @@ function trackGestureMove(clientX, clientY){
   g.lastY = clientY;
   g.lastTime = now;
 
-  if(currentView.type === 'chapter' && g.inMiddle && Math.abs(dy) >= Math.abs(dx)){
+  if(isScrollableView(currentView) && Math.abs(dy) >= Math.abs(dx) && Math.abs(deltaFromLastY) > 0){
     var middleEl = getActiveMiddleBand();
     if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
       middleEl.scrollTop -= deltaFromLastY;
       updateMiddleBandFade(middleEl);
+      g.didVerticalScroll = true;
     }
     return;
   }
@@ -1400,6 +1473,11 @@ function endGesture(endX, endY, fromTouch){
   var absDx = Math.abs(rawDx);
   var absDy = Math.abs(rawDy);
   var speedPxPerMs = Math.abs(g.vx);
+
+  if(g.didVerticalScroll){
+    if(fromTouch) lastPrimaryTapTime = Date.now();
+    return true;
+  }
 
   if(absDx < 12 && absDy < 12 && !g.previewTarget){
     snapBackInteractiveDrag();
@@ -1497,6 +1575,17 @@ if(window.PointerEvent){
     }
   }, {passive: true});
 }
+
+document.addEventListener('wheel', function(e){
+  if(isTurning) return;
+  if(isScrollableView(currentView)){
+    var middleEl = getActiveMiddleBand();
+    if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
+      middleEl.scrollTop += e.deltaY;
+      updateMiddleBandFade(middleEl);
+    }
+  }
+}, {passive: true});
 
 document.addEventListener('click', function(e){
   if(Date.now() - lastPrimaryTapTime < 700) return;
