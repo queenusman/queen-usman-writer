@@ -716,8 +716,8 @@ var chapterReadTimer = null;
 var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
 var memoryReadFallback = [];
 
-var SLIDE_COUNT = 5;
-var CHAPTER_LIST_SLIDE_INDEX = 4;
+var SLIDE_COUNT = 4;
+var CHAPTER_LIST_SLIDE_INDEX = 3;
 var DEFAULT_SHEET_MS = 440;
 
 var TITLE_PAGE = {
@@ -764,20 +764,17 @@ var DEDICATION_PAGE = {
   signature: 'Beth'
 };
 
-var CONFESSION_PAGE = {
-  heading: 'A Rather Personal Matter',
-  paragraphs: [
-    'I am a person who cannot leave a room without going back for something. Gloves, usually. A pen, a book, once an entire sentence I had meant to say to someone and realised on the stairs I had left behind with them. I mention it first because it is the most reliable thing I know about myself, and I would like to begin with something I am sure of.',
-    'The next most reliable thing is that I always knew what I was going to be. Not in the way other girls know they will be a doctor or a sailor, with the freedom to change their minds. Mine arrived as a fact, around the age when I was still learning that fire was hot, and it was delivered kindly, usually over cake. <em>You will be Queen one day, Elisabeta.</em> Norwyn had arranged itself around that sentence long before I could spell my name, and because everyone I loved said it with such ease, I accepted it as naturally as I accepted my own name. It was simply what the day was like.',
-    'I was happy, and I want that written down before anything else is, because it is true and because I know how the rest will sound. I was loved by people who were good at it. I was protected, fed, taught, forgiven. If you were looking for a girl with grounds for complaint, you would have walked straight past me, and I would have walked past myself.',
-    'That was precisely the trouble. It is hard to say something is missing when you are standing in a room full of everything. I tried it privately a few times, and even in my own head it sounded like asking for a second dessert. So I stopped trying, and I became very good at the life I had been handed. I arrived on time. I remembered names. I learned to hold my face in a way people described as composed, and I accepted the word as a compliment, when I think now it was only an accurate description of someone who had stopped saying things.',
-    'I was not made to be silent. I want to be fair about that. Nobody sat me down and told me to keep quiet. I simply noticed, early, that agreeing was easier and that everyone seemed so pleased when I did. After a while there was nothing in particular I was holding back, because I had stopped being sure what it would be.',
-    'I am now twenty-eight, and I have only recently understood how much of what I believed about my life I never actually checked. I do not mean the large things. I mean the small, solid ones I stood on every day without looking down: what people meant, what they were not saying, what I myself wanted, as opposed to what I had agreed to want.',
-    'Nothing terrible happened to change that. I would almost prefer it had. A terrible thing at least has the decency to announce itself.',
-    'What happened was quieter, and I have not been able to say it aloud to anyone.',
-    'Apparently there was rather a lot I had left behind.'
-  ]
-};
+var MATTER_PARAGRAPHS = [
+  'I am a person who cannot leave a room without going back for something. Gloves, usually. A pen, a book, once an entire sentence I had meant to say to someone and realised on the stairs I had left behind with them. I mention it first because it is the most reliable thing I know about myself, and I would like to begin with something I am sure of.',
+  'The next most reliable thing is that I always knew what I was going to be. Not in the way other girls know they will be a doctor or a sailor, with the freedom to change their minds. Mine arrived as a fact, around the age when I was still learning that fire was hot, and it was delivered kindly, usually over cake. <em>You will be Queen one day, Elisabeta.</em> Norwyn had arranged itself around that sentence long before I could spell my name, and because everyone I loved said it with such ease, I accepted it as naturally as I accepted my own name. It was simply what the day was like.',
+  'I was happy, and I want that written down before anything else is, because it is true and because I know how the rest will sound. I was loved by people who were good at it. I was protected, fed, taught, forgiven. If you were looking for a girl with grounds for complaint, you would have walked straight past me, and I would have walked past myself.',
+  'That was precisely the trouble. It is hard to say something is missing when you are standing in a room full of everything. I tried it privately a few times, and even in my own head it sounded like asking for a second dessert. So I stopped trying, and I became very good at the life I had been handed. I arrived on time. I remembered names. I learned to hold my face in a way people described as composed, and I accepted the word as a compliment, when I think now it was only an accurate description of someone who had stopped saying things.',
+  'I was not made to be silent. I want to be fair about that. Nobody sat me down and told me to keep quiet. I simply noticed, early, that agreeing was easier and that everyone seemed so pleased when I did. After a while there was nothing in particular I was holding back, because I had stopped being sure what it would be.',
+  'I am now twenty-eight, and I have only recently understood how much of what I believed about my life I never actually checked. I do not mean the large things. I mean the small, solid ones I stood on every day without looking down: what people meant, what they were not saying, what I myself wanted, as opposed to what I had agreed to want.',
+  'Nothing terrible happened to change that. I would almost prefer it had. A terrible thing at least has the decency to announce itself.',
+  'What happened was quieter, and I have not been able to say it aloud to anyone.',
+  'Apparently there was rather a lot I had left behind.'
+];
 
 var currentView = { type: 'cover' };
 
@@ -803,6 +800,10 @@ function formatProseHtml(text){
 
 var ERA_CHAPTERS = {
   elisabeta: [
+    {
+      number: 'A Rather Personal Matter',
+      paragraphs: MATTER_PARAGRAPHS
+    },
     {
       number: 'Chapter One',
       paragraphs: [
@@ -947,7 +948,7 @@ function isScrollableView(view){
   if(!view) return false;
   if(view.type === 'chapter') return true;
   if(view.type === 'slide'){
-    return view.index === 1 || view.index === 2 || view.index === 3 || view.index === CHAPTER_LIST_SLIDE_INDEX;
+    return view.index === 1 || view.index === 2 || view.index === CHAPTER_LIST_SLIDE_INDEX;
   }
   return false;
 }
@@ -1087,20 +1088,6 @@ function renderViewHtml(view){
       );
     }
 
-    if(idx === 3){
-      return (
-        '<div class="page">' +
-          '<div class="inner-shell">' +
-            buildProseTriBandHtml(CONFESSION_PAGE.paragraphs, {
-              heading: CONFESSION_PAGE.heading,
-              noDropcap: false
-            }) +
-          '</div>' +
-        '</div>' +
-        renderDotsHtml(3, SLIDE_COUNT)
-      );
-    }
-
     var eraChapters = ERA_CHAPTERS[activeEra] || ERA_CHAPTERS.elisabeta;
     var chaptersListHtml =
       '<ul class="ix">' + eraChapters.map(function(ch, cIdx){
@@ -1120,7 +1107,7 @@ function renderViewHtml(view){
           buildListTriBandHtml(chaptersListHtml) +
         '</div>' +
       '</div>' +
-      renderDotsHtml(4, SLIDE_COUNT)
+      renderDotsHtml(3, SLIDE_COUNT)
     );
   }
 
@@ -1607,7 +1594,7 @@ document.addEventListener('keydown', function(e){
     return;
   }
 
-  if(e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)){
+  if(e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && !e.shiftKey ? false : e.shiftKey)){
     if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
       e.preventDefault();
       var deltaUp = e.key === 'PageUp' ? Math.round(middleEl.clientHeight * 0.82) : step;
