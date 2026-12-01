@@ -255,7 +255,7 @@ html, body {
 }
 
 /* ==========================================================================
-   CUBE FACES: TITLE PAGE, COPYRIGHT, DEDICATION, CONFESSION & CHAPTERS
+   CUBE FACES: TITLE PAGE, COPYRIGHT, CONFESSION & CHAPTERS
    ========================================================================== */
 .page {
   position: relative;
@@ -272,25 +272,32 @@ html, body {
 .title-sheet {
   width: 100%;
   max-width: 34rem;
-  margin: 0;
+  min-height: 44dvh;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  text-align: left;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+}
+
+.title-top-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .title-main {
   width: 100%;
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
+  font-size: clamp(1.52rem, 3.6vw, 2.2rem);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   line-height: 1.25;
   text-transform: uppercase;
   color: var(--ink);
   margin: 0 0 12px;
-  text-align: left;
+  text-align: center;
 }
 
 .title-subtitle {
@@ -298,12 +305,18 @@ html, body {
   font-family: var(--font-body);
   font-size: 0.96875rem;
   font-weight: 300;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   line-height: 1.5;
   text-transform: uppercase;
   color: var(--muted);
-  margin: 0 0 28px;
-  text-align: left;
+  margin: 0;
+  text-align: center;
+}
+
+.title-bottom-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .title-by {
@@ -312,61 +325,24 @@ html, body {
   font-size: 0.875rem;
   font-weight: 300;
   font-style: italic;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   line-height: 1.5;
   color: var(--muted);
   margin: 0 0 6px;
-  text-align: left;
+  text-align: center;
 }
 
 .title-author {
   width: 100%;
   font-family: var(--font-serif);
-  font-size: clamp(1.06rem, 2vw, 1.3rem);
+  font-size: clamp(1.06rem, 2vw, 1.32rem);
   font-weight: 400;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   line-height: 1.35;
   text-transform: uppercase;
   color: var(--ink);
   margin: 0;
-  text-align: left;
-}
-
-.dedication-sheet {
-  width: 100%;
-  max-width: 34rem;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 14px;
-  text-align: left;
-}
-
-.dedication-heading {
-  width: 100%;
-  font-family: var(--font-serif);
-  font-size: clamp(1.12rem, 2.2vw, 1.38rem);
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  line-height: 1.3;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin: 0 0 4px;
-  text-align: left;
-}
-
-.dedication-copy {
-  width: 100%;
-  font-family: var(--font-body);
-  font-size: 0.96875rem;
-  font-weight: 300;
-  letter-spacing: -0.006em;
-  line-height: 1.76;
-  color: var(--ink);
-  margin: 0;
-  text-align: left;
+  text-align: center;
 }
 
 .notice-heading {
@@ -649,18 +625,8 @@ html, body {
   }
 
   .title-sheet,
-  .dedication-sheet,
   .inner-shell {
     max-width: 35rem;
-  }
-
-  .dedication-heading {
-    font-size: clamp(1.06rem, 1.5vw, 1.28rem);
-  }
-
-  .dedication-copy {
-    font-size: 0.96875rem;
-    line-height: 1.8;
   }
 
   .notice-heading {
@@ -713,8 +679,8 @@ var THIRTY_SECONDS_MS = 30 * 1000;
 var chapterReadTimer = null;
 var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
 
-var SLIDE_COUNT = 5;
-var CHAPTER_LIST_SLIDE_INDEX = 4;
+var SLIDE_COUNT = 4;
+var CHAPTER_LIST_SLIDE_INDEX = 3;
 
 var TITLE_PAGE = {
   title: 'SO APPARENTLY...',
@@ -735,11 +701,6 @@ var COPYRIGHT_NOTICE = {
     'First digital publication, 2026.',
     'Published independently by Queen Usman.'
   ]
-};
-
-var DEDICATION_PAGE = {
-  heading: 'Dedication',
-  copy: 'For every woman who has everything she was told to want, and is grateful and tired all at once, and still wishes someone would ask what she wants.'
 };
 
 var CONFESSION_PAGE = {
@@ -975,10 +936,14 @@ function renderViewHtml(view){
               '<div class="prose-band-outer" aria-hidden="true"></div>' +
               '<div class="prose-band-middle">' +
                 '<div class="title-sheet">' +
-                  '<h1 class="title-main">' + esc(TITLE_PAGE.title) + '</h1>' +
-                  '<p class="title-subtitle">' + esc(TITLE_PAGE.subtitle) + '</p>' +
-                  '<p class="title-by">' + esc(TITLE_PAGE.byLabel) + '</p>' +
-                  '<p class="title-author">' + esc(TITLE_PAGE.author) + '</p>' +
+                  '<div class="title-top-group">' +
+                    '<h1 class="title-main">' + esc(TITLE_PAGE.title) + '</h1>' +
+                    '<p class="title-subtitle">' + esc(TITLE_PAGE.subtitle) + '</p>' +
+                  '</div>' +
+                  '<div class="title-bottom-group">' +
+                    '<p class="title-by">' + esc(TITLE_PAGE.byLabel) + '</p>' +
+                    '<p class="title-author">' + esc(TITLE_PAGE.author) + '</p>' +
+                  '</div>' +
                 '</div>' +
               '</div>' +
               '<div class="prose-band-outer" aria-hidden="true"></div>' +
@@ -1007,33 +972,13 @@ function renderViewHtml(view){
       return (
         '<div class="page">' +
           '<div class="inner-shell">' +
-            '<div class="prose-tri-band">' +
-              '<div class="prose-band-outer" aria-hidden="true"></div>' +
-              '<div class="prose-band-middle">' +
-                '<article class="dedication-sheet">' +
-                  '<h2 class="dedication-heading">' + esc(DEDICATION_PAGE.heading) + '</h2>' +
-                  '<p class="dedication-copy">' + esc(DEDICATION_PAGE.copy) + '</p>' +
-                '</article>' +
-              '</div>' +
-              '<div class="prose-band-outer" aria-hidden="true"></div>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        renderDotsHtml(2, SLIDE_COUNT)
-      );
-    }
-
-    if(idx === 3){
-      return (
-        '<div class="page">' +
-          '<div class="inner-shell">' +
             buildProseTriBandHtml(CONFESSION_PAGE.paragraphs, {
               heading: CONFESSION_PAGE.heading,
               noDropcap: true
             }) +
           '</div>' +
         '</div>' +
-        renderDotsHtml(3, SLIDE_COUNT)
+        renderDotsHtml(2, SLIDE_COUNT)
       );
     }
 
@@ -1056,7 +1001,7 @@ function renderViewHtml(view){
           buildListTriBandHtml(chaptersListHtml) +
         '</div>' +
       '</div>' +
-      renderDotsHtml(4, SLIDE_COUNT)
+      renderDotsHtml(3, SLIDE_COUNT)
     );
   }
 
