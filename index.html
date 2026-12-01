@@ -3,37 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#4A3528">
+<meta name="theme-color" content="#0E0B0C">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Or So She Thought">
 <meta name="description" content="Or So She Thought — So Apparently..., A Personal Account by Elizabeta Ecaterina. Set in the Kingdom of Norwyn, created and written by Queen Usman.">
 <link rel="apple-touch-icon" href="Apparently (1).png">
 <title>Or So She Thought — Queen Usman</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
+  --bg-gothic: #0E0B0C;
+  --text-bone: #E2DAC8;
+  --text-muted: #8C8275;
+  --accent-oxblood: #631D24;
+  --accent-gold: #9C7E4C;
+
   --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-display: 'Cinzel', Georgia, serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --bg: #4A3528;
-  --backdrop-dim: rgba(18, 11, 7, 0.44);
-  --sheet-hover: rgba(255, 255, 255, 0.065);
-  --sheet-active: rgba(255, 255, 255, 0.11);
-  --border: rgba(255, 255, 255, 0.15);
-  --border-subtle: rgba(255, 255, 255, 0.085);
-  --ink: #FFFFFF;
-  --muted: rgba(255, 255, 255, 0.68);
-  --callout: rgba(255, 255, 255, 0.16);
-  --dot: rgba(255, 255, 255, 0.24);
-  --dotOn: #FFFFFF;
+  --bg: var(--bg-gothic);
+  --backdrop-dim: rgba(6, 4, 5, 0.56);
+  --sheet-hover: rgba(226, 218, 200, 0.05);
+  --sheet-active: rgba(156, 126, 76, 0.14);
+  --border: rgba(156, 126, 76, 0.24);
+  --border-subtle: rgba(226, 218, 200, 0.1);
+  --ink: var(--text-bone);
+  --muted: var(--text-muted);
+  --callout: rgba(99, 29, 36, 0.45);
+  --dot: rgba(140, 130, 117, 0.36);
+  --dotOn: var(--accent-gold);
 
   --sheet-ease: cubic-bezier(0.22, 0.8, 0.36, 1);
   --sheet-duration: 0.44s;
 
   --page-texture:
-    radial-gradient(ellipse 92% 48% at 50% 0%, rgba(255, 244, 232, 0.065) 0%, rgba(74, 53, 40, 0) 76%),
-    linear-gradient(180deg, #503A2C 0%, #4A3528 52%, #422F23 100%);
+    radial-gradient(ellipse 85% 42% at 50% 0%, rgba(156, 126, 76, 0.05) 0%, rgba(14, 11, 12, 0) 75%),
+    linear-gradient(180deg, #130F10 0%, var(--bg-gothic) 55%, #090708 100%);
 
   --card-w: 100vw;
   --card-h: 100dvh;
@@ -52,9 +59,10 @@ html, body {
   min-height: 100dvh;
   margin: 0;
   padding: 0;
-  background: var(--bg);
+  background-color: var(--bg-gothic);
   background-image: var(--page-texture);
-  color: var(--ink);
+  color: var(--text-bone);
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.9);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -68,7 +76,7 @@ html, body {
 
 ::selection {
   background: var(--callout);
-  color: var(--ink);
+  color: var(--text-bone);
 }
 
 /* ==========================================================================
@@ -80,7 +88,7 @@ html, body {
   height: var(--card-h);
   overflow: hidden;
   touch-action: none;
-  background: #1B120C;
+  background: var(--bg-gothic);
 }
 
 .sheet-stack {
@@ -105,8 +113,9 @@ html, body {
   inset: 0;
   width: 100%;
   height: 100%;
-  background: var(--bg);
+  background-color: var(--bg-gothic);
   background-image: var(--page-texture);
+  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.9);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -183,7 +192,7 @@ html, body {
   max-width: 100%;
   max-height: 100%;
   opacity: 1;
-  filter: brightness(0.76) contrast(1.05) saturate(0.86) sepia(0.24) hue-rotate(-6deg);
+  filter: brightness(0.72) contrast(1.08) saturate(0.82) sepia(0.28) hue-rotate(-8deg);
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 8%, rgba(0, 0, 0, 0.92) 18%, #000000 28%, #000000 72%, rgba(0, 0, 0, 0.92) 82%, rgba(0, 0, 0, 0.55) 92%, transparent 100%),
     linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, rgba(0, 0, 0, 0.92) 18%, #000000 28%, #000000 72%, rgba(0, 0, 0, 0.92) 82%, rgba(0, 0, 0, 0.55) 92%, transparent 100%),
@@ -236,13 +245,13 @@ html, body {
 
 .title-main {
   width: 100%;
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 4.4vw, 2.75rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4.4vw, 2.65rem);
   font-weight: 400;
-  letter-spacing: 0.11em;
-  line-height: 1.18;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--text-bone);
   margin: 0 0 14px;
   text-align: center;
 }
@@ -255,7 +264,7 @@ html, body {
   letter-spacing: 0.2em;
   line-height: 1.5;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--text-muted);
   margin: 0;
   text-align: center;
 }
@@ -269,25 +278,25 @@ html, body {
 .title-by {
   width: 100%;
   font-family: var(--font-serif);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 400;
   font-style: italic;
   letter-spacing: 0.05em;
   line-height: 1.45;
-  color: var(--muted);
+  color: var(--text-muted);
   margin: 0 0 6px;
   text-align: center;
 }
 
 .title-author {
   width: 100%;
-  font-family: var(--font-serif);
-  font-size: clamp(1.22rem, 2.4vw, 1.56rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.18rem, 2.4vw, 1.5rem);
   font-weight: 400;
-  letter-spacing: 0.13em;
+  letter-spacing: 0.14em;
   line-height: 1.3;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--accent-gold);
   margin: 0;
   text-align: center;
 }
@@ -300,7 +309,7 @@ html, body {
   letter-spacing: 0.08em;
   line-height: 1.24;
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--text-bone);
   margin: 0 0 22px;
   text-align: left;
 }
@@ -324,7 +333,7 @@ html, body {
   border-radius: 999px;
   background: var(--dot);
   transition:
-    width 0.34s var(--spring-ease),
+    width 0.34s var(--spring-ease, cubic-bezier(0.22, 0.8, 0.36, 1)),
     background-color 0.28s ease;
   cursor: pointer;
   touch-action: manipulation;
@@ -459,14 +468,14 @@ html, body {
   font-weight: 300;
   letter-spacing: -0.006em;
   line-height: 1.8;
-  color: var(--ink);
+  color: var(--text-bone);
   text-align: left;
   font-variant-numeric: tabular-nums;
 }
 
 .prose-sheet strong {
   font-weight: 500;
-  color: var(--ink);
+  color: var(--text-bone);
 }
 
 .prose-sheet em {
@@ -482,19 +491,6 @@ html, body {
   margin-bottom: 0;
 }
 
-.prose-sheet.chapter-prose {
-  text-align: left;
-}
-
-.prose-sheet.chapter-prose p {
-  text-align: left;
-  margin: 0 0 1.48rem;
-}
-
-.prose-sheet.chapter-prose p:last-child {
-  margin-bottom: 0;
-}
-
 .prose-sheet.no-dropcap p:first-of-type::first-letter {
   font-family: inherit;
   font-size: inherit;
@@ -506,7 +502,7 @@ html, body {
   color: inherit;
 }
 
-.prose-sheet:not(.no-dropcap) p:first-of-type::first-letter {
+.prose-sheet:not(.no-dropcap):not(.chapter-prose) p:first-of-type::first-letter {
   font-family: var(--font-serif);
   font-size: 2.75rem;
   font-weight: 400;
@@ -514,7 +510,39 @@ html, body {
   float: left;
   padding-top: 5px;
   padding-right: 13px;
-  color: var(--ink);
+  color: var(--text-bone);
+}
+
+/* ==========================================================================
+   GOTHIC CHAPTER PROSE & GILDED DROP CAP
+   ========================================================================== */
+.prose-sheet.chapter-prose,
+.chapter-prose {
+  width: min(86vw, 55ch);
+  margin: 0 auto;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.85;
+  color: var(--text-bone);
+  text-align: left;
+}
+
+.chapter-prose p {
+  text-align: left;
+  margin: 0 0 1.48rem;
+}
+
+.chapter-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.chapter-prose p:first-of-type::first-letter {
+  font-family: 'Cinzel', serif;
+  float: left;
+  font-size: 3.1rem;
+  line-height: 0.85;
+  padding-right: 0.6rem;
+  color: var(--accent-gold);
 }
 
 /* ==========================================================================
@@ -542,7 +570,7 @@ html, body {
   font-weight: 300;
   letter-spacing: -0.004em;
   line-height: 1.5;
-  color: var(--ink);
+  color: var(--text-bone);
   cursor: pointer;
   touch-action: manipulation;
   border-radius: 6px;
@@ -566,9 +594,9 @@ html, body {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  border: 1.25px solid rgba(255, 255, 255, 0.72);
+  border: 1.25px solid var(--accent-gold);
   background-color: transparent;
-  opacity: 0.86;
+  opacity: 0.88;
   display: inline-block;
   flex-shrink: 0;
   transition:
@@ -579,8 +607,8 @@ html, body {
 }
 
 .ix li.is-read .chapter-signet {
-  border-color: var(--ink);
-  background-color: var(--ink);
+  border-color: var(--accent-gold);
+  background-color: var(--accent-gold);
   opacity: 1;
   transform: scale(1.06);
 }
@@ -624,7 +652,7 @@ html, body {
     line-height: 1.82;
   }
 
-  .prose-sheet:not(.no-dropcap) p:first-of-type::first-letter {
+  .prose-sheet:not(.no-dropcap):not(.chapter-prose) p:first-of-type::first-letter {
     font-size: 2.85rem;
   }
 
@@ -1211,9 +1239,6 @@ function handleTap(target, clientX){
   return false;
 }
 
-/* ==========================================================================
-   POINTER TRACKING & SHEET SLIDE/FADE OVER DIMMED BACKDROP
-   ========================================================================== */
 var activeGesture = null;
 
 function beginGesture(clientX, clientY, target){
