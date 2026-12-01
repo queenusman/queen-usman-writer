@@ -14,6 +14,7 @@
 <style>
 :root {
   --bg-screen: #DFD1C2;
+  --bg-cover: #B5A28E;
   --text-ink: #231D19;
   --text-muted: #6D6256;
   --accent-oxblood: #631D24;
@@ -42,6 +43,10 @@
   --page-texture:
     radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 248, 240, 0.42) 0%, rgba(223, 209, 194, 0) 76%),
     linear-gradient(180deg, #E5D8CA 0%, var(--bg-screen) 55%, #D5C5B4 100%);
+
+  --cover-texture:
+    radial-gradient(ellipse 84% 52% at 50% 34%, rgba(223, 209, 194, 0.22) 0%, rgba(181, 162, 142, 0) 76%),
+    linear-gradient(180deg, #C2B09C 0%, var(--bg-cover) 58%, #A3907C 100%);
 
   --card-w: 100vw;
   --card-h: 100dvh;
@@ -125,6 +130,12 @@ html, body {
   opacity: 1;
 }
 
+.face:has(.home-screen) {
+  background-color: var(--bg-cover);
+  background-image: var(--cover-texture);
+  box-shadow: inset 0 0 85px rgba(35, 29, 25, 0.24);
+}
+
 .face-hidden {
   display: none;
   pointer-events: none;
@@ -151,13 +162,15 @@ html, body {
 }
 
 /* ==========================================================================
-   COVER ARTWORK
+   COVER-ONLY BACKGROUND, GENERAL ARTWORK BLEND & FACE/HAIR PROTECTION
    ========================================================================== */
-.home-screen {
+.home-screen.cover-view {
   position: relative;
   flex: 1;
   width: 100%;
   height: 100%;
+  background-color: var(--bg-cover);
+  background-image: var(--cover-texture);
   padding:
     calc(env(safe-area-inset-top, 0px) + 28px)
     calc(env(safe-area-inset-right, 0px) + 36px)
@@ -171,7 +184,7 @@ html, body {
   touch-action: manipulation;
 }
 
-.cover-artwork-frame {
+.home-screen.cover-view .cover-artwork-frame {
   position: relative;
   width: 100%;
   height: 100%;
@@ -184,7 +197,8 @@ html, body {
   isolation: isolate;
 }
 
-.cover-artwork-img {
+/* General cover blend across the full image */
+.home-screen.cover-view .cover-artwork-img {
   position: relative;
   z-index: 1;
   display: block;
@@ -193,21 +207,129 @@ html, body {
   max-width: 100%;
   max-height: 100%;
   opacity: 1;
-  filter: brightness(0.92) contrast(1.03) saturate(0.9) sepia(0.14);
+  filter: brightness(0.92) contrast(1.04) saturate(0.88) sepia(0.18);
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 8%, rgba(0, 0, 0, 0.92) 18%, #000000 28%, #000000 72%, rgba(0, 0, 0, 0.92) 82%, rgba(0, 0, 0, 0.55) 92%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, rgba(0, 0, 0, 0.92) 18%, #000000 28%, #000000 72%, rgba(0, 0, 0, 0.92) 82%, rgba(0, 0, 0, 0.55) 92%, transparent 100%),
-    radial-gradient(ellipse 68% 68% at 50% 50%, #000000 48%, rgba(0, 0, 0, 0.58) 74%, transparent 98%);
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.52) 10%, #000000 22%, #000000 78%, rgba(0, 0, 0, 0.52) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 10%, #000000 22%, #000000 74%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 8%, rgba(0, 0, 0, 0.92) 18%, #000000 28%, #000000 72%, rgba(0, 0, 0, 0.92) 82%, rgba(0, 0, 0, 0.55) 92%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, rgba(0, 0, 0, 0.92) 18%, #000000 28%, #000000 72%, rgba(0, 0, 0, 0.92) 82%, rgba(0, 0, 0, 0.55) 92%, transparent 100%),
-    radial-gradient(ellipse 68% 68% at 50% 50%, #000000 48%, rgba(0, 0, 0, 0.58) 74%, transparent 98%);
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.52) 10%, #000000 22%, #000000 78%, rgba(0, 0, 0, 0.52) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 10%, #000000 22%, #000000 74%, rgba(0, 0, 0, 0.48) 90%, transparent 100%);
   mask-composite: intersect;
 }
 
+/* Unblended, clear cutout layer for her face and hair in the upper-center zone */
+.home-screen.cover-view .cover-face-hair-clear {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.home-screen.cover-view .cover-face-hair-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  opacity: 1;
+  filter: brightness(1) contrast(1.02) saturate(1) sepia(0);
+  -webkit-mask-image: radial-gradient(
+    ellipse 24% 28% at 50% 24%,
+    #000000 0%,
+    #000000 62%,
+    rgba(0, 0, 0, 0.45) 82%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 24% 28% at 50% 24%,
+    #000000 0%,
+    #000000 62%,
+    rgba(0, 0, 0, 0.45) 82%,
+    transparent 100%
+  );
+}
+
+/* Crisp, unmasked cover text overlay sitting cleanly above artwork */
+.home-screen.cover-view .cover-text-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 32px)
+    calc(env(safe-area-inset-right, 0px) + 40px)
+    calc(env(safe-area-inset-bottom, 0px) + 32px)
+    calc(env(safe-area-inset-left, 0px) + 40px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  pointer-events: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  filter: none;
+}
+
+.home-screen.cover-view .cover-top-group,
+.home-screen.cover-view .cover-bottom-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at center, rgba(181, 162, 142, 0.86) 0%, rgba(181, 162, 142, 0.56) 66%, rgba(181, 162, 142, 0) 100%);
+}
+
+.home-screen.cover-view .cover-title {
+  margin: 0 0 6px;
+  font-family: var(--font-lock-clock);
+  font-size: clamp(2.4rem, 7vw, 3.85rem);
+  font-weight: 200;
+  letter-spacing: 0.03em;
+  line-height: 0.98;
+  text-transform: uppercase;
+  color: var(--text-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.home-screen.cover-view .cover-subtitle {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--text-ink);
+  opacity: 0.78;
+}
+
+.home-screen.cover-view .cover-by {
+  margin: 0 0 2px;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 300;
+  color: var(--text-ink);
+  opacity: 0.78;
+}
+
+.home-screen.cover-view .cover-author {
+  margin: 0;
+  font-family: var(--font-lock-clock);
+  font-size: clamp(1.45rem, 3.4vw, 2.05rem);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+  line-height: 1.08;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+}
+
 /* ==========================================================================
-   LOCK-SCREEN INSPIRED TYPOGRAPHY & WIDER MARGINS
+   LOCK-SCREEN INSPIRED TYPOGRAPHY & WIDER MARGINS (INNER PAGES)
    ========================================================================== */
 .page {
   position: relative;
@@ -622,7 +744,7 @@ html, body {
    DESKTOP WIDER MARGINS & PROPORTIONS
    ========================================================================== */
 @media (min-width: 760px) {
-  .home-screen {
+  .home-screen.cover-view {
     padding:
       calc(env(safe-area-inset-top, 0px) + 32px)
       calc(env(safe-area-inset-right, 0px) + 96px)
@@ -632,9 +754,17 @@ html, body {
     justify-content: center;
   }
 
-  .cover-artwork-frame {
+  .home-screen.cover-view .cover-artwork-frame {
     max-width: min(68vw, 29rem);
     max-height: 86dvh;
+  }
+
+  .home-screen.cover-view .cover-text-overlay {
+    padding:
+      calc(env(safe-area-inset-top, 0px) + 36px)
+      calc(env(safe-area-inset-right, 0px) + 96px)
+      calc(env(safe-area-inset-bottom, 0px) + 36px)
+      calc(env(safe-area-inset-left, 0px) + 96px);
   }
 
   .page,
@@ -683,6 +813,7 @@ html, body {
 var faceCurrent = document.getElementById('faceCurrent');
 var faceIncoming = document.getElementById('faceIncoming');
 var dimScrim = document.getElementById('dimScrim');
+var themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
 var isTurning = false;
 var turnTimer = null;
@@ -735,6 +866,12 @@ var CONFESSION_PAGE = {
 };
 
 var currentView = { type: 'cover' };
+
+function syncViewChrome(view){
+  if(themeColorMeta){
+    themeColorMeta.setAttribute('content', (view && view.type === 'cover') ? '#B5A28E' : '#DFD1C2');
+  }
+}
 
 function esc(s){
   return String(s).replace(/[&<>"]/g, function(c){
@@ -938,9 +1075,22 @@ function renderDotsHtml(activeIndex, total){
 function renderViewHtml(view){
   if(view.type === 'cover'){
     return (
-      '<div class="home-screen" id="homeTrigger" role="button" tabindex="0" aria-label="Enter Or So She Thought">' +
+      '<div class="home-screen cover-view" id="homeTrigger" role="button" tabindex="0" aria-label="Enter Or So She Thought">' +
         '<div class="cover-artwork-frame">' +
           '<img class="cover-artwork-img" src="Apparently (1).png" alt="Or So She Thought — So Apparently... by Queen Usman">' +
+          '<div class="cover-face-hair-clear" aria-hidden="true">' +
+            '<img class="cover-face-hair-img" src="Apparently (1).png" alt="">' +
+          '</div>' +
+        '</div>' +
+        '<div class="cover-text-overlay" id="coverTextOverlay">' +
+          '<div class="cover-top-group">' +
+            '<h1 class="cover-title">' + esc(TITLE_PAGE.title) + '</h1>' +
+            '<p class="cover-subtitle">' + esc(TITLE_PAGE.subtitle) + '</p>' +
+          '</div>' +
+          '<div class="cover-bottom-group">' +
+            '<p class="cover-by">' + esc(TITLE_PAGE.byLabel) + '</p>' +
+            '<p class="cover-author">' + esc(TITLE_PAGE.author) + '</p>' +
+          '</div>' +
         '</div>' +
       '</div>'
     );
@@ -1044,6 +1194,7 @@ function renderViewHtml(view){
 function onViewEntered(view){
   clearTimeout(chapterReadTimer);
   chapterReadTimer = null;
+  syncViewChrome(view);
   bindMiddleBandScroll(faceCurrent);
 
   if(view.type === 'chapter'){
