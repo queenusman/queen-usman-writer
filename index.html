@@ -74,7 +74,7 @@ html, body {
   width: var(--card-w);
   height: var(--card-h);
   perspective: 1900px;
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 .stage.flat {
@@ -997,6 +997,13 @@ function getPrevView(view){
   return null;
 }
 
+function getChapterExitDirection(rawDx, rawDy){
+  if(Math.abs(rawDy) >= Math.abs(rawDx)){
+    return rawDy < 0 ? 'up' : 'down';
+  }
+  return rawDx < 0 ? 'forward' : 'backward';
+}
+
 function hideAllAuxiliaryFaces(){
   [faceNext, facePrev, faceBottom, faceTop].forEach(function(f){
     f.classList.add('face-hidden');
@@ -1130,7 +1137,7 @@ function handleTap(target, clientX){
   return false;
 }
 
-/* Unified pointer/touch/mouse gesture handling for desktop touchscreens, mobile & mouse */
+/* Unified pointer/touch/mouse gesture handling across all views */
 var activeGesture = null;
 
 function beginGesture(clientX, clientY, target){
@@ -1138,10 +1145,28 @@ function beginGesture(clientX, clientY, target){
   activeGesture = {
     startX: clientX,
     startY: clientY,
+    lastX: clientX,
+    lastY: clientY,
     target: target,
     inMiddle: !!(middleEl && middleEl.contains(target)),
     scrollTopAtStart: middleEl ? middleEl.scrollTop : 0
   };
+}
+
+function trackGestureMove(clientX, clientY){
+  if(!activeGesture) return;
+  var g = activeGesture;
+  var deltaFromLastY = clientY - g.lastY;
+  g.lastX = clientX;
+  g.lastY = clientY;
+
+  if(currentView.type === 'chapter' && g.inMiddle){
+    var middleEl = getActiveMiddleBand();
+    if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
+      middleEl.scrollTop -= deltaFromLastY;
+      updateMiddleBandFade(middleEl);
+    }
+  }
 }
 
 function endGesture(endX, endY, fromTouch){
@@ -1159,6 +1184,25 @@ function endGesture(endX, endY, fromTouch){
       lastPrimaryTapTime = Date.now();
     }
     return handleTap(g.target, endX);
+  }
+
+  if(currentView.type === 'chapter'){
+    var middleEl = getActiveMiddleBand();
+    var hasScrollableOverflow = !!(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2);
+
+    if(g.inMiddle && hasScrollableOverflow){
+      var scrolledAmount = Math.abs((middleEl.scrollTop || 0) - g.scrollTopAtStart);
+      if(scrolledAmount > 14){
+        if(fromTouch) lastPrimaryTapTime = Date.now();
+        return true;
+      }
+    }
+
+    if(absDx > 36 || absDy > 36){
+      if(fromTouch) lastPrimaryTapTime = Date.now();
+      cubeNavigate({ type: 'slide', index: 3 }, getChapterExitDirection(rawDx, rawDy));
+      return true;
+    }
   }
 
   if(currentView.type === 'cover' && (absDx > 34 || absDy > 34)){
@@ -1191,14 +1235,6 @@ function endGesture(endX, endY, fromTouch){
     }
   }
 
-  if(rawDy > 56 && absDy > absDx * 1.3 && currentView.type === 'chapter'){
-    if(!g.inMiddle || g.scrollTopAtStart <= 2){
-      if(fromTouch) lastPrimaryTapTime = Date.now();
-      cubeNavigate({ type: 'slide', index: 3 }, 'down');
-      return true;
-    }
-  }
-
   return false;
 }
 
@@ -1206,6 +1242,11 @@ if(window.PointerEvent){
   document.addEventListener('pointerdown', function(e){
     if(e.pointerType === 'mouse' && e.button !== 0) return;
     beginGesture(e.clientX, e.clientY, e.target);
+  }, {passive: true});
+
+  document.addEventListener('pointermove', function(e){
+    if(!activeGesture) return;
+    trackGestureMove(e.clientX, e.clientY);
   }, {passive: true});
 
   document.addEventListener('pointerup', function(e){
@@ -1217,6 +1258,12 @@ if(window.PointerEvent){
   document.addEventListener('touchstart', function(e){
     if(e.touches.length === 1){
       beginGesture(e.touches[0].clientX, e.touches[0].clientY, e.target);
+    }
+  }, {passive: true});
+
+  document.addEventListener('touchmove', function(e){
+    if(e.touches.length === 1){
+      trackGestureMove(e.touches[0].clientX, e.touches[0].clientY);
     }
   }, {passive: true});
 
