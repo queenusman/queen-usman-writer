@@ -6,30 +6,37 @@
 <meta name="theme-color" content="#4A3528">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>So Apparently... A Confession — Queen Usman</title>
+<meta name="apple-mobile-web-app-title" content="So Apparently...">
+<meta name="description" content="So Apparently... A Personal Account by Elizabeta Ecaterina — From the world of Norwyn, created and written by Queen Usman.">
+<link rel="apple-touch-icon" href="Apparently (1).png">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22So%20Apparently...%20%E2%80%94%20Queen%20Usman%22%2C%22short_name%22%3A%22So%20Apparently...%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%234A3528%22%2C%22theme_color%22%3A%22%234A3528%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22Apparently%20(1).png%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+<title>So Apparently... — Queen Usman</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
   --font-serif: 'Cinzel', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
 
   --bg: #4A3528;
-  --sheet: rgba(255, 255, 255, 0.05);
-  --sheet-hover: rgba(255, 255, 255, 0.09);
-  --border: rgba(255, 255, 255, 0.18);
-  --border-subtle: rgba(255, 255, 255, 0.11);
+  --sheet: rgba(255, 255, 255, 0.045);
+  --sheet-hover: rgba(255, 255, 255, 0.075);
+  --sheet-active: rgba(255, 255, 255, 0.11);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.09);
   --ink: #FFFFFF;
   --charcoal: #FFFFFF;
-  --muted: rgba(255, 255, 255, 0.72);
+  --muted: rgba(255, 255, 255, 0.68);
   --accent: #FFFFFF;
   --accent-deep: #FFFFFF;
-  --callout: rgba(255, 255, 255, 0.18);
-  --dot: rgba(255, 255, 255, 0.28);
+  --callout: rgba(255, 255, 255, 0.16);
+  --dot: rgba(255, 255, 255, 0.24);
   --dotOn: #FFFFFF;
+  --spring-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring-duration: 0.42s;
   --page-texture:
-    radial-gradient(ellipse 85% 42% at 50% 0%, rgba(255, 244, 232, 0.08) 0%, rgba(74, 53, 40, 0) 75%),
-    linear-gradient(180deg, #523B2D 0%, #4A3528 52%, #412E22 100%);
+    radial-gradient(ellipse 90% 46% at 50% 0%, rgba(255, 244, 232, 0.065) 0%, rgba(74, 53, 40, 0) 76%),
+    linear-gradient(180deg, #503A2C 0%, #4A3528 50%, #433024 100%);
 
   --card-w: 100vw;
   --card-h: 100dvh;
@@ -56,6 +63,7 @@ html, body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
   overflow: hidden;
+  overscroll-behavior: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -67,57 +75,21 @@ html, body {
 }
 
 /* ==========================================================================
-   UNIFIED 3D CUBE STAGE & FACES (HORIZONTAL & VERTICAL CHAPTER AXIS)
+   APPLE-CALIBRATED SPRING SHEET STAGE (REPLACES 3D CUBE)
    ========================================================================== */
 .stage {
   position: relative;
   width: var(--card-w);
   height: var(--card-h);
-  perspective: 1900px;
+  overflow: hidden;
   touch-action: none;
+  background: var(--bg);
 }
 
-.stage.flat {
-  perspective: none;
-}
-
-.cube {
+.sheet-stack {
   position: relative;
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transform: translateZ(calc(var(--card-w) * -0.5)) rotateY(0deg);
-}
-
-.cube.axis-y {
-  transform: translateZ(calc(var(--card-w) * -0.5)) rotateY(0deg);
-}
-
-.cube.axis-x {
-  transform: translateZ(calc(var(--card-h) * -0.5)) rotateX(0deg);
-}
-
-.cube.animating {
-  transition: transform 0.56s cubic-bezier(0.25, 0.85, 0.25, 1);
-}
-
-.cube.axis-y.turn-forward {
-  transform: translateZ(calc(var(--card-w) * -0.5)) rotateY(-90deg);
-}
-
-.cube.axis-y.turn-backward {
-  transform: translateZ(calc(var(--card-w) * -0.5)) rotateY(90deg);
-}
-
-/* Flip up from the bottom: cube rotates around X by +90deg so bottom face rises to front */
-.cube.axis-x.turn-up {
-  transform: translateZ(calc(var(--card-h) * -0.5)) rotateX(90deg);
-}
-
-/* Flip downward back to chapter list: cube rotates around X by -90deg */
-.cube.axis-x.turn-down {
-  transform: translateZ(calc(var(--card-h) * -0.5)) rotateX(-90deg);
 }
 
 .face {
@@ -127,43 +99,12 @@ html, body {
   height: 100%;
   background: var(--bg);
   background-image: var(--page-texture);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   overflow: hidden;
   display: flex;
   flex-direction: column;
-}
-
-.cube.axis-y .face-current {
-  transform: rotateY(0deg) translateZ(calc(var(--card-w) * 0.5));
-  z-index: 3;
-}
-
-.cube.axis-y .face-next {
-  transform: rotateY(90deg) translateZ(calc(var(--card-w) * 0.5));
-  z-index: 2;
-}
-
-.cube.axis-y .face-prev {
-  transform: rotateY(-90deg) translateZ(calc(var(--card-w) * 0.5));
-  z-index: 2;
-}
-
-.cube.axis-x .face-current {
-  transform: rotateX(0deg) translateZ(calc(var(--card-h) * 0.5));
-  z-index: 3;
-}
-
-/* Bottom face sits at rotateX(-90deg) so rotating cube by +90deg brings it up to front */
-.cube.axis-x .face-bottom {
-  transform: rotateX(-90deg) translateZ(calc(var(--card-h) * 0.5));
-  z-index: 2;
-}
-
-/* Top face sits at rotateX(90deg) so rotating cube by -90deg brings it down to front */
-.cube.axis-x .face-top {
-  transform: rotateX(90deg) translateZ(calc(var(--card-h) * 0.5));
-  z-index: 2;
+  will-change: transform, opacity;
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
 }
 
 .face-hidden {
@@ -171,36 +112,45 @@ html, body {
   pointer-events: none;
 }
 
-.cube.settled {
-  transform: none;
-  transform-style: flat;
+.face.settled {
   will-change: auto;
+  transform: none;
+  opacity: 1;
   transition: none;
 }
 
-.cube.settled .face-current {
-  position: relative;
-  transform: none;
-  backface-visibility: visible;
-  -webkit-backface-visibility: visible;
-  z-index: 4;
+.face.animating {
+  transition:
+    transform var(--spring-duration) var(--spring-ease),
+    opacity var(--spring-duration) var(--spring-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face.animating {
+    transition: opacity 0.18s ease !important;
+  }
 }
 
 /* ==========================================================================
-   HOME SCREEN: COLOR-HARMONIZED COVER IMAGE + ALL-SIDES EDGE BLEND
+   HOME SCREEN: SEAMLESS COLOR-HARMONIZED COVER ARTWORK
    ========================================================================== */
 .home-screen {
   position: relative;
   flex: 1;
   width: 100%;
   height: 100%;
-  padding: calc(env(safe-area-inset-top, 0px) + 16px) 28px calc(env(safe-area-inset-bottom, 0px) + 16px);
+  padding: calc(env(safe-area-inset-top, 0px) + 18px) 28px calc(env(safe-area-inset-bottom, 0px) + 18px);
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   user-select: none;
   touch-action: manipulation;
+  transition: transform 0.28s var(--spring-ease);
+}
+
+.home-screen:active {
+  transform: scale(0.992);
 }
 
 .cover-artwork-frame {
@@ -208,26 +158,12 @@ html, body {
   width: 100%;
   height: 100%;
   max-width: min(88vw, 25rem);
-  max-height: 90dvh;
+  max-height: 88dvh;
   display: flex;
   align-items: center;
   justify-content: center;
   pointer-events: none;
   isolation: isolate;
-}
-
-/* Soft ambient espresso-amber undertone behind cover so edges dissolve invisibly */
-.cover-artwork-frame::before {
-  content: '';
-  position: absolute;
-  inset: 4% 6%;
-  background: radial-gradient(
-    ellipse 62% 62% at 50% 50%,
-    rgba(92, 65, 48, 0.42) 0%,
-    rgba(74, 53, 40, 0) 76%
-  );
-  pointer-events: none;
-  z-index: 0;
 }
 
 .cover-artwork-img {
@@ -239,23 +175,21 @@ html, body {
   max-width: 100%;
   max-height: 100%;
   opacity: 1;
-  transform: none;
-  /* Color & luminance calibration to match #4A3528 warm espresso background */
-  filter: brightness(0.76) contrast(1.06) saturate(0.86) sepia(0.24) hue-rotate(-6deg);
+  filter: brightness(0.76) contrast(1.05) saturate(0.86) sepia(0.24) hue-rotate(-6deg);
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 84%, rgba(0, 0, 0, 0.85) 92%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 84%, rgba(0, 0, 0, 0.85) 92%, transparent 100%),
-    radial-gradient(ellipse 66% 66% at 50% 50%, #000000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 10%, #000000 22%, #000000 78%, rgba(0, 0, 0, 0.72) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 10%, #000000 22%, #000000 78%, rgba(0, 0, 0, 0.72) 90%, transparent 100%),
+    radial-gradient(ellipse 64% 64% at 50% 50%, #000000 54%, rgba(0, 0, 0, 0.64) 76%, transparent 98%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 84%, rgba(0, 0, 0, 0.85) 92%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 8%, #000000 16%, #000000 84%, rgba(0, 0, 0, 0.85) 92%, transparent 100%),
-    radial-gradient(ellipse 66% 66% at 50% 50%, #000000 58%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 10%, #000000 22%, #000000 78%, rgba(0, 0, 0, 0.72) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 10%, #000000 22%, #000000 78%, rgba(0, 0, 0, 0.72) 90%, transparent 100%),
+    radial-gradient(ellipse 64% 64% at 50% 50%, #000000 54%, rgba(0, 0, 0, 0.64) 76%, transparent 98%);
   mask-composite: intersect;
 }
 
 /* ==========================================================================
-   CUBE FACES: TITLE PAGE, COPYRIGHT, CONFESSION & CHAPTERS
+   SLIDE FACES: TITLE PAGE, COPYRIGHT, CONFESSION & CHAPTER LIST
    ========================================================================== */
 .page {
   position: relative;
@@ -274,7 +208,7 @@ html, body {
   max-width: 34rem;
   height: 100%;
   margin: 0 auto;
-  padding: 8px 0;
+  padding: 6px 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -291,10 +225,10 @@ html, body {
 .title-main {
   width: 100%;
   font-family: var(--font-serif);
-  font-size: clamp(1.52rem, 3.6vw, 2.2rem);
+  font-size: clamp(1.5rem, 3.6vw, 2.15rem);
   font-weight: 400;
   letter-spacing: 0.14em;
-  line-height: 1.25;
+  line-height: 1.24;
   text-transform: uppercase;
   color: var(--ink);
   margin: 0 0 12px;
@@ -304,9 +238,9 @@ html, body {
 .title-subtitle {
   width: 100%;
   font-family: var(--font-body);
-  font-size: 0.96875rem;
+  font-size: 0.9375rem;
   font-weight: 300;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.17em;
   line-height: 1.5;
   text-transform: uppercase;
   color: var(--muted);
@@ -326,7 +260,7 @@ html, body {
   font-size: 0.875rem;
   font-weight: 300;
   font-style: italic;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   line-height: 1.5;
   color: var(--muted);
   margin: 0 0 6px;
@@ -336,7 +270,7 @@ html, body {
 .title-author {
   width: 100%;
   font-family: var(--font-serif);
-  font-size: clamp(1.06rem, 2vw, 1.32rem);
+  font-size: clamp(1.04rem, 2vw, 1.3rem);
   font-weight: 400;
   letter-spacing: 0.14em;
   line-height: 1.35;
@@ -349,37 +283,41 @@ html, body {
 .notice-heading {
   width: 100%;
   font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 2.1vw, 1.34rem);
+  font-size: clamp(1.08rem, 2.1vw, 1.32rem);
   font-weight: 400;
   letter-spacing: 0.1em;
   line-height: 1.3;
   text-transform: uppercase;
   color: var(--ink);
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   text-align: left;
 }
 
 .dots {
   display: flex;
   justify-content: center;
-  gap: 9px;
-  padding: 8px 0 calc(env(safe-area-inset-bottom, 0px) + 22px);
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0 calc(env(safe-area-inset-bottom, 0px) + 22px);
   flex-shrink: 0;
 }
 
 .dots i {
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border-radius: 999px;
   background: var(--dot);
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  transition:
+    width 0.32s var(--spring-ease),
+    background-color 0.28s ease,
+    opacity 0.28s ease;
   cursor: pointer;
   touch-action: manipulation;
 }
 
 .dots i.on {
+  width: 16px;
   background: var(--dotOn);
-  transform: scale(1.2);
 }
 
 /* ==========================================================================
@@ -390,7 +328,7 @@ html, body {
   flex: 1;
   width: 100%;
   height: 100%;
-  padding: 0 32px;
+  padding: env(safe-area-inset-top, 0px) 32px env(safe-area-inset-bottom, 0px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -428,6 +366,8 @@ html, body {
   height: 52dvh;
   margin: auto 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   touch-action: pan-y;
   -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 100%);
@@ -498,10 +438,11 @@ html, body {
   font-family: var(--font-body);
   font-size: 0.96875rem;
   font-weight: 300;
-  letter-spacing: -0.006em;
-  line-height: 1.72;
+  letter-spacing: -0.008em;
+  line-height: 1.74;
   color: var(--ink);
   text-align: left;
+  font-variant-numeric: tabular-nums;
 }
 
 .prose-sheet strong {
@@ -515,21 +456,20 @@ html, body {
 
 .prose-sheet p {
   text-align: left;
-  margin: 0 0 1.3rem;
+  margin: 0 0 1.32rem;
 }
 
 .prose-sheet p:last-child {
   margin-bottom: 0;
 }
 
-/* Chapter pages: left-aligned prose and classic floating drop-cap */
 .prose-sheet.chapter-prose {
   text-align: left;
 }
 
 .prose-sheet.chapter-prose p {
   text-align: left;
-  margin: 0 0 1.3rem;
+  margin: 0 0 1.32rem;
 }
 
 .prose-sheet.chapter-prose p:last-child {
@@ -549,7 +489,7 @@ html, body {
 
 .prose-sheet:not(.no-dropcap) p:first-of-type::first-letter {
   font-family: var(--font-serif);
-  font-size: 2.3rem;
+  font-size: 2.28rem;
   font-weight: 500;
   line-height: 0.92;
   float: left;
@@ -558,12 +498,16 @@ html, body {
   color: var(--ink);
 }
 
+/* ==========================================================================
+   CHAPTER LIST: iOS HAIRLINE ROWS & CALIBRATED 48PX TOUCH TARGETS
+   ========================================================================== */
 .ix {
   width: 100%;
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--border);
+  border-top: 0.5px solid var(--border);
+  font-variant-numeric: tabular-nums;
 }
 
 .ix li {
@@ -571,38 +515,52 @@ html, body {
   justify-content: space-between;
   align-items: center;
   gap: 16px;
+  min-height: 48px;
   padding: 13px 10px;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 0.5px solid var(--border-subtle);
   font-family: var(--font-body);
   font-size: 0.96875rem;
   font-weight: 300;
-  letter-spacing: -0.005em;
-  line-height: 1.5;
+  letter-spacing: -0.006em;
+  line-height: 1.45;
   color: var(--ink);
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.18s ease, padding-left 0.18s ease;
+  border-radius: 6px;
+  transition:
+    background-color 0.16s ease,
+    transform 0.18s var(--spring-ease);
 }
 
-.ix li:hover {
-  background: var(--sheet-hover);
-  padding-left: 14px;
+@media (hover: hover) {
+  .ix li:hover {
+    background: var(--sheet-hover);
+  }
+}
+
+.ix li:active {
+  background: var(--sheet-active);
+  transform: scale(0.992);
 }
 
 .ix li .chapter-signet {
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  border: 1.25px solid rgba(255, 255, 255, 0.78);
+  border: 1.25px solid rgba(255, 255, 255, 0.72);
   background-color: transparent;
   display: inline-block;
   flex-shrink: 0;
-  transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.24s ease;
+  transition:
+    background-color 0.24s var(--spring-ease),
+    border-color 0.24s var(--spring-ease),
+    transform 0.24s var(--spring-ease);
 }
 
 .ix li.is-read .chapter-signet {
   border-color: var(--ink);
   background-color: var(--ink);
+  transform: scale(1.06);
 }
 
 /* ==========================================================================
@@ -610,19 +568,20 @@ html, body {
    ========================================================================== */
 @media (min-width: 760px) {
   .home-screen {
-    padding: 20px 80px 24px;
+    padding: 24px 80px;
     align-items: center;
     justify-content: center;
   }
 
   .cover-artwork-frame {
     max-width: min(70vw, 29rem);
-    max-height: 90dvh;
+    max-height: 88dvh;
   }
 
   .page,
   .inner-view {
-    padding: 0 80px;
+    padding-left: 80px;
+    padding-right: 80px;
   }
 
   .title-sheet,
@@ -631,12 +590,12 @@ html, body {
   }
 
   .notice-heading {
-    font-size: clamp(1.05rem, 1.42vw, 1.24rem);
+    font-size: clamp(1.04rem, 1.42vw, 1.22rem);
   }
 
   .prose-sheet {
     font-size: 0.96875rem;
-    line-height: 1.76;
+    line-height: 1.78;
   }
 
   .prose-sheet:not(.no-dropcap) p:first-of-type::first-letter {
@@ -645,6 +604,7 @@ html, body {
 
   .ix li {
     font-size: 0.96875rem;
+    min-height: 46px;
     padding: 12px 10px;
   }
 }
@@ -652,24 +612,17 @@ html, body {
 </head>
 <body>
 
-<div class="stage flat" id="stage">
-  <div class="cube axis-y settled" id="cube">
-    <section class="face face-current" id="faceCurrent" aria-live="polite"></section>
-    <section class="face face-next face-hidden" id="faceNext" aria-hidden="true"></section>
-    <section class="face face-prev face-hidden" id="facePrev" aria-hidden="true"></section>
-    <section class="face face-bottom face-hidden" id="faceBottom" aria-hidden="true"></section>
-    <section class="face face-top face-hidden" id="faceTop" aria-hidden="true"></section>
+<div class="stage" id="stage">
+  <div class="sheet-stack" id="sheetStack">
+    <section class="face face-current settled" id="faceCurrent" aria-live="polite"></section>
+    <section class="face face-incoming face-hidden" id="faceIncoming" aria-hidden="true"></section>
   </div>
 </div>
 
 <script>
 var stage = document.getElementById('stage');
-var cube = document.getElementById('cube');
 var faceCurrent = document.getElementById('faceCurrent');
-var faceNext = document.getElementById('faceNext');
-var facePrev = document.getElementById('facePrev');
-var faceBottom = document.getElementById('faceBottom');
-var faceTop = document.getElementById('faceTop');
+var faceIncoming = document.getElementById('faceIncoming');
 
 var isTurning = false;
 var turnTimer = null;
@@ -682,6 +635,7 @@ var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
 
 var SLIDE_COUNT = 4;
 var CHAPTER_LIST_SLIDE_INDEX = 3;
+var SPRING_MS = 420;
 
 var TITLE_PAGE = {
   title: 'SO APPARENTLY...',
@@ -920,7 +874,7 @@ function renderViewHtml(view){
     return (
       '<div class="home-screen" id="homeTrigger" role="button" tabindex="0" aria-label="Enter novel pages">' +
         '<div class="cover-artwork-frame">' +
-          '<img class="cover-artwork-img" src="Apparently (1).png" alt="So Apparently... A Confession — By Queen Usman">' +
+          '<img class="cover-artwork-img" src="Apparently (1).png" alt="So Apparently... — By Queen Usman">' +
         '</div>' +
       '</div>'
     );
@@ -1053,74 +1007,89 @@ function getPrevView(view){
   return null;
 }
 
-function hideAllAuxiliaryFaces(){
-  [faceNext, facePrev, faceBottom, faceTop].forEach(function(f){
-    f.classList.add('face-hidden');
-    f.innerHTML = '';
-  });
-}
-
-function cubeNavigate(targetView, direction){
+function springNavigate(targetView, direction){
   if(!targetView || isTurning) return;
   isTurning = true;
   clearTimeout(turnTimer);
   clearTimeout(chapterReadTimer);
   chapterReadTimer = null;
 
-  var isVertical = direction === 'up' || direction === 'down';
-  var incomingFace =
-    direction === 'forward' ? faceNext :
-    direction === 'backward' ? facePrev :
-    direction === 'up' ? faceBottom : faceTop;
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  hideAllAuxiliaryFaces();
+  faceIncoming.innerHTML = renderViewHtml(targetView);
+  faceIncoming.classList.remove('face-hidden', 'settled', 'animating');
+  faceCurrent.classList.remove('settled', 'animating');
+  bindMiddleBandScroll(faceIncoming);
 
-  incomingFace.innerHTML = renderViewHtml(targetView);
-  incomingFace.classList.remove('face-hidden');
-  bindMiddleBandScroll(incomingFace);
+  var startIncoming = 'translate3d(0, 0, 0)';
+  var endOutgoing = 'translate3d(0, 0, 0)';
+  var outOpacity = '1';
 
-  stage.classList.remove('flat');
-  cube.classList.remove(
-    'axis-y',
-    'axis-x',
-    'settled',
-    'animating',
-    'turn-forward',
-    'turn-backward',
-    'turn-up',
-    'turn-down'
-  );
-  cube.classList.add(isVertical ? 'axis-x' : 'axis-y');
-  void cube.offsetWidth;
+  if(!reduced){
+    if(direction === 'forward'){
+      startIncoming = 'translate3d(100%, 0, 0)';
+      endOutgoing = 'translate3d(-24%, 0, 0)';
+      outOpacity = '0.55';
+    } else if(direction === 'backward'){
+      startIncoming = 'translate3d(-100%, 0, 0)';
+      endOutgoing = 'translate3d(24%, 0, 0)';
+      outOpacity = '0.55';
+    } else if(direction === 'up'){
+      startIncoming = 'translate3d(0, 100%, 0)';
+      endOutgoing = 'translate3d(0, -10%, 0) scale(0.98)';
+      outOpacity = '0.45';
+    } else if(direction === 'down'){
+      startIncoming = 'translate3d(0, -100%, 0)';
+      endOutgoing = 'translate3d(0, 10%, 0) scale(0.98)';
+      outOpacity = '0.45';
+    }
+  } else {
+    outOpacity = '0';
+  }
 
-  cube.classList.add('animating');
+  faceCurrent.style.zIndex = '2';
+  faceIncoming.style.zIndex = '3';
+  faceIncoming.style.transform = startIncoming;
+  faceIncoming.style.opacity = reduced ? '0' : '1';
+  faceCurrent.style.transform = 'translate3d(0, 0, 0)';
+  faceCurrent.style.opacity = '1';
+
+  void faceIncoming.offsetWidth;
+
+  faceCurrent.classList.add('animating');
+  faceIncoming.classList.add('animating');
+
   requestAnimationFrame(function(){
-    cube.classList.add('turn-' + direction);
+    faceIncoming.style.transform = 'translate3d(0, 0, 0)';
+    faceIncoming.style.opacity = '1';
+    faceCurrent.style.transform = endOutgoing;
+    faceCurrent.style.opacity = outOpacity;
   });
 
   turnTimer = setTimeout(function(){
     currentView = targetView;
+    faceCurrent.classList.remove('animating');
+    faceCurrent.style.transform = '';
+    faceCurrent.style.opacity = '';
+    faceCurrent.style.zIndex = '';
     faceCurrent.innerHTML = renderViewHtml(currentView);
-    cube.classList.remove(
-      'animating',
-      'turn-forward',
-      'turn-backward',
-      'turn-up',
-      'turn-down',
-      'axis-x'
-    );
-    cube.classList.add('axis-y', 'settled');
-    stage.classList.add('flat');
+    faceCurrent.classList.add('settled');
 
-    hideAllAuxiliaryFaces();
+    faceIncoming.classList.remove('animating');
+    faceIncoming.classList.add('face-hidden');
+    faceIncoming.style.transform = '';
+    faceIncoming.style.opacity = '';
+    faceIncoming.style.zIndex = '';
+    faceIncoming.innerHTML = '';
+
     isTurning = false;
-
     onViewEntered(currentView);
-  }, 560);
+  }, reduced ? 190 : SPRING_MS);
 }
 
-function initCube(){
+function initReader(){
   faceCurrent.innerHTML = renderViewHtml(currentView);
+  faceCurrent.classList.add('settled');
   onViewEntered(currentView);
 }
 
@@ -1130,12 +1099,12 @@ function handleTap(target, clientX){
   if(!elTarget) return false;
 
   if(currentView.type === 'cover'){
-    cubeNavigate({ type: 'slide', index: 0 }, 'forward');
+    springNavigate({ type: 'slide', index: 0 }, 'forward');
     return true;
   }
 
   if(currentView.type === 'chapter'){
-    cubeNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
+    springNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
     return true;
   }
 
@@ -1144,7 +1113,7 @@ function handleTap(target, clientX){
     if(listItem){
       var chapterIdxAttr = listItem.getAttribute('data-chapter-index');
       if(chapterIdxAttr !== null){
-        cubeNavigate(
+        springNavigate(
           { type: 'chapter', era: activeEra, index: parseInt(chapterIdxAttr, 10) || 0 },
           'up'
         );
@@ -1154,7 +1123,7 @@ function handleTap(target, clientX){
 
     if(typeof clientX === 'number' && clientX < window.innerWidth * 0.5){
       var prevListView = getPrevView(currentView);
-      if(prevListView) cubeNavigate(prevListView, 'backward');
+      if(prevListView) springNavigate(prevListView, 'backward');
       return true;
     }
     return false;
@@ -1164,7 +1133,7 @@ function handleTap(target, clientX){
   if(dotEl && currentView.type === 'slide'){
     var targetIdx = parseInt(dotEl.getAttribute('data-dot'), 10);
     if(!isNaN(targetIdx) && targetIdx !== currentView.index){
-      cubeNavigate(
+      springNavigate(
         { type: 'slide', index: targetIdx },
         targetIdx > currentView.index ? 'forward' : 'backward'
       );
@@ -1175,21 +1144,22 @@ function handleTap(target, clientX){
   if(currentView.type === 'slide' && typeof clientX === 'number'){
     if(clientX < window.innerWidth * 0.5){
       var prevV = getPrevView(currentView);
-      if(prevV) cubeNavigate(prevV, 'backward');
+      if(prevV) springNavigate(prevV, 'backward');
       return true;
     }
     var nextV = getNextView(currentView);
-    if(nextV) cubeNavigate(nextV, 'forward');
+    if(nextV) springNavigate(nextV, 'forward');
     return true;
   }
 
   return false;
 }
 
-/* Unified pointer/touch/mouse gesture handling across all views */
+/* Unified pointer/touch/mouse gesture handling with live horizontal drag feedback */
 var activeGesture = null;
 
 function beginGesture(clientX, clientY, target){
+  if(isTurning) return;
   var middleEl = getActiveMiddleBand();
   activeGesture = {
     startX: clientX,
@@ -1198,23 +1168,48 @@ function beginGesture(clientX, clientY, target){
     lastY: clientY,
     target: target,
     inMiddle: !!(middleEl && middleEl.contains(target)),
-    scrollTopAtStart: middleEl ? middleEl.scrollTop : 0
+    isDraggingHorizontal: false
   };
 }
 
 function trackGestureMove(clientX, clientY){
-  if(!activeGesture) return;
+  if(!activeGesture || isTurning) return;
   var g = activeGesture;
+  var dx = clientX - g.startX;
+  var dy = clientY - g.startY;
   var deltaFromLastY = clientY - g.lastY;
   g.lastX = clientX;
   g.lastY = clientY;
 
-  if(currentView.type === 'chapter' && g.inMiddle){
+  if(currentView.type === 'chapter' && g.inMiddle && Math.abs(dy) > Math.abs(dx)){
     var middleEl = getActiveMiddleBand();
     if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
       middleEl.scrollTop -= deltaFromLastY;
       updateMiddleBandFade(middleEl);
     }
+    return;
+  }
+
+  if(currentView.type === 'slide' && Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.35){
+    g.isDraggingHorizontal = true;
+    var atEnd = (dx < 0 && currentView.index >= SLIDE_COUNT - 1);
+    var offset = atEnd ? dx * 0.18 : dx * 0.32;
+    faceCurrent.classList.remove('settled', 'animating');
+    faceCurrent.style.transform = 'translate3d(' + offset.toFixed(1) + 'px, 0, 0)';
+  }
+}
+
+function resetHorizontalDrag(){
+  if(faceCurrent.style.transform){
+    faceCurrent.classList.add('animating');
+    faceCurrent.style.transform = 'translate3d(0, 0, 0)';
+    setTimeout(function(){
+      if(!isTurning){
+        faceCurrent.classList.remove('animating');
+        faceCurrent.style.transform = '';
+        faceCurrent.classList.add('settled');
+      }
+    }, 260);
   }
 }
 
@@ -1229,18 +1224,19 @@ function endGesture(endX, endY, fromTouch){
   var absDy = Math.abs(rawDy);
 
   if(absDx < 12 && absDy < 12){
+    resetHorizontalDrag();
     if(fromTouch){
       lastPrimaryTapTime = Date.now();
     }
     return handleTap(g.target, endX);
   }
 
-  /* Inside a chapter: horizontal swipe (left or right) returns to chapter list; vertical drag scrolls text */
+  /* Inside a chapter: clear horizontal swipe returns to chapter list */
   if(currentView.type === 'chapter'){
-    if(absDx > 36 && absDx > absDy * 1.15){
+    if(absDx > 40 && absDx > absDy * 1.35){
       var exitDir = rawDx < 0 ? 'forward' : 'backward';
       if(fromTouch) lastPrimaryTapTime = Date.now();
-      cubeNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, exitDir);
+      springNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, exitDir);
       return true;
     }
     return false;
@@ -1254,28 +1250,29 @@ function endGesture(endX, endY, fromTouch){
       coverDir = rawDx < 0 ? 'forward' : 'backward';
     }
     if(fromTouch) lastPrimaryTapTime = Date.now();
-    cubeNavigate({ type: 'slide', index: 0 }, coverDir);
+    springNavigate({ type: 'slide', index: 0 }, coverDir);
     return true;
   }
 
-  if(absDx > 44 && absDx > absDy * 1.2 && currentView.type === 'slide'){
+  if(absDx > 44 && absDx > absDy * 1.25 && currentView.type === 'slide'){
     if(rawDx < 0 && currentView.index < SLIDE_COUNT - 1){
       var nextV = getNextView(currentView);
       if(nextV){
         if(fromTouch) lastPrimaryTapTime = Date.now();
-        cubeNavigate(nextV, 'forward');
+        springNavigate(nextV, 'forward');
         return true;
       }
     } else if(rawDx > 0){
       var prevV = getPrevView(currentView);
       if(prevV){
         if(fromTouch) lastPrimaryTapTime = Date.now();
-        cubeNavigate(prevV, 'backward');
+        springNavigate(prevV, 'backward');
         return true;
       }
     }
   }
 
+  resetHorizontalDrag();
   return false;
 }
 
@@ -1294,6 +1291,11 @@ if(window.PointerEvent){
     if(e.pointerType === 'mouse' && e.button !== 0) return;
     var isTouchLike = e.pointerType === 'touch' || e.pointerType === 'pen';
     endGesture(e.clientX, e.clientY, isTouchLike);
+  }, {passive: true});
+
+  document.addEventListener('pointercancel', function(){
+    activeGesture = null;
+    resetHorizontalDrag();
   }, {passive: true});
 } else {
   document.addEventListener('touchstart', function(e){
@@ -1347,17 +1349,19 @@ document.addEventListener('keydown', function(e){
 
   if(currentView.type === 'chapter'){
     if(e.key === 'ArrowLeft'){
-      cubeNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'backward');
+      springNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'backward');
     } else if(e.key === 'ArrowRight'){
-      cubeNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'forward');
+      springNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'forward');
+    } else if(e.key === 'Escape'){
+      springNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
     }
     return;
   }
 
   if(currentView.type === 'cover'){
-    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'ArrowDown'){
+    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'Enter'){
       var keyDir = e.key === 'ArrowLeft' ? 'backward' : e.key === 'ArrowUp' ? 'up' : e.key === 'ArrowDown' ? 'down' : 'forward';
-      cubeNavigate({ type: 'slide', index: 0 }, keyDir);
+      springNavigate({ type: 'slide', index: 0 }, keyDir);
     }
     return;
   }
@@ -1365,15 +1369,15 @@ document.addEventListener('keydown', function(e){
   if(currentView.type === 'slide'){
     if(e.key === 'ArrowRight' && currentView.index < SLIDE_COUNT - 1){
       var nextV = getNextView(currentView);
-      if(nextV) cubeNavigate(nextV, 'forward');
+      if(nextV) springNavigate(nextV, 'forward');
     } else if(e.key === 'ArrowLeft'){
       var prevV = getPrevView(currentView);
-      if(prevV) cubeNavigate(prevV, 'backward');
+      if(prevV) springNavigate(prevV, 'backward');
     }
   }
 });
 
-initCube();
+initReader();
 </script>
 </body>
 </html>
