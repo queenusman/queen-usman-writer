@@ -18,6 +18,7 @@
   --bg-cover: #B5A28E;
   --text-ink: #231D19;
   --text-muted: #6D6256;
+  --archive-ink: #7D464E;
 
   --font-lock-clock: 'Barlow Condensed', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
@@ -245,15 +246,16 @@ html, body {
   padding: 18px 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  text-align: center;
+  text-align: left;
 }
 
 .title-top-group {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .title-main {
@@ -266,7 +268,7 @@ html, body {
   text-transform: uppercase;
   color: var(--text-ink);
   margin: 0 0 12px;
-  text-align: center;
+  text-align: left;
   font-variant-numeric: tabular-nums;
 }
 
@@ -280,13 +282,31 @@ html, body {
   text-transform: uppercase;
   color: var(--text-ink);
   margin: 0;
-  text-align: center;
+  text-align: left;
+}
+
+.title-seal-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  margin: 18px 0;
+}
+
+.norwyn-archive-symbol {
+  width: 78px;
+  height: 104px;
+  display: block;
+  overflow: visible;
+  color: var(--archive-ink);
+  opacity: 0.88;
 }
 
 .title-bottom-group {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .title-by {
@@ -298,7 +318,7 @@ html, body {
   line-height: 1.45;
   color: var(--text-ink);
   margin: 0 0 6px;
-  text-align: center;
+  text-align: left;
 }
 
 .title-author {
@@ -311,7 +331,7 @@ html, body {
   text-transform: uppercase;
   color: var(--text-ink);
   margin: 0;
-  text-align: center;
+  text-align: left;
 }
 
 .notice-heading {
@@ -509,26 +529,33 @@ html, body {
 }
 
 /* ==========================================================================
-   CHAPTER PROSE & LOCK-SCREEN CONDENSED DROP CAP
+   CHAPTER PROSE (TWO-FINGER PINCH-ZOOMABLE) & LOCK-SCREEN DROP CAP
    ========================================================================== */
+.prose-band-middle.is-chapter-band {
+  overflow: auto;
+  touch-action: pan-x pan-y;
+}
+
 .prose-sheet.chapter-prose,
 .chapter-prose {
+  --chapter-zoom: 1;
   width: 100%;
   max-width: 100%;
   margin: 0;
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: calc(1rem * var(--chapter-zoom));
   font-weight: 300;
   letter-spacing: -0.01em;
   line-height: 1.82;
   color: var(--text-muted);
   text-align: left;
+  font-variant-numeric: tabular-nums;
 }
 
 .chapter-prose p {
   width: 100%;
   text-align: left;
-  margin: 0 0 1.45rem;
+  margin: 0 0 calc(1.45rem * var(--chapter-zoom));
   color: var(--text-muted);
 }
 
@@ -539,16 +566,16 @@ html, body {
 .chapter-prose p:first-of-type::first-letter {
   font-family: var(--font-lock-clock);
   float: left;
-  font-size: 3.6rem;
+  font-size: calc(3.6rem * var(--chapter-zoom));
   font-weight: 200;
   line-height: 0.82;
-  padding-right: 0.55rem;
+  padding-right: calc(0.55rem * var(--chapter-zoom));
   padding-top: 3px;
   color: var(--text-muted);
 }
 
 /* ==========================================================================
-   CHAPTER LIST
+   CHAPTER LIST (MATCHED TO SITE BODY FONT & WEIGHT)
    ========================================================================== */
 .ix {
   width: 100%;
@@ -556,6 +583,7 @@ html, body {
   margin: 0;
   padding: 0;
   border-top: 0.5px solid var(--border);
+  font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
 }
 
@@ -565,30 +593,33 @@ html, body {
   align-items: center;
   gap: 18px;
   min-height: 50px;
-  padding: 14px 12px;
+  padding: 13px 12px;
   border-bottom: 0.5px solid var(--border-subtle);
   font-family: var(--font-body);
   font-size: 0.96875rem;
-  font-weight: 400;
-  letter-spacing: -0.008em;
-  line-height: 1.45;
-  color: var(--text-ink);
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.78;
+  color: var(--text-muted);
   cursor: pointer;
   touch-action: manipulation;
   border-radius: 6px;
   transition:
     background-color 0.16s ease,
+    color 0.16s ease,
     transform 0.18s var(--sheet-ease);
 }
 
 @media (hover: hover) {
   .ix li:hover {
     background: var(--sheet-hover);
+    color: var(--text-ink);
   }
 }
 
 .ix li:active {
   background: var(--sheet-active);
+  color: var(--text-ink);
   transform: scale(0.992);
 }
 
@@ -660,9 +691,10 @@ html, body {
   }
 
   .ix li {
-    font-size: 0.96875rem;
+    font-size: 0.98rem;
+    line-height: 1.8;
     min-height: 48px;
-    padding: 13px 12px;
+    padding: 12px 12px;
   }
 }
 </style>
@@ -694,6 +726,11 @@ var turnTimer = null;
 var snapBackTimer = null;
 var lastPrimaryTapTime = 0;
 
+var chapterZoomScale = 1;
+var MIN_CHAPTER_ZOOM = 0.85;
+var MAX_CHAPTER_ZOOM = 2.2;
+var pinchState = null;
+
 var activeEra = 'elisabeta';
 var THIRTY_SECONDS_MS = 30 * 1000;
 var chapterReadTimer = null;
@@ -710,6 +747,20 @@ var TITLE_PAGE = {
   byLabel: 'By',
   author: 'ELIZABETA ECATERINA'
 };
+
+var NORWYN_ARCHIVE_SYMBOL_SVG =
+  '<svg class="norwyn-archive-symbol" viewBox="0 0 120 160" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ex Libris Norwyn Archive emblem">' +
+    '<circle cx="60" cy="54" r="42" />' +
+    '<path d="M22 46 Q60 20 98 46" stroke-width="0.9" fill="none" />' +
+    '<text x="60" y="34" text-anchor="middle" fill="currentColor" stroke="none" font-family="Barlow Condensed, sans-serif" font-size="11" letter-spacing="2.2">EX LIBRIS</text>' +
+    '<text x="60" y="54" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cinzel, serif" font-size="11.5" font-weight="500" letter-spacing="1.4">NORWYN</text>' +
+    '<text x="60" y="72" text-anchor="middle" fill="currentColor" stroke="none" font-family="Cinzel, serif" font-size="10.5" font-weight="500" letter-spacing="1.6">ARCHIVE</text>' +
+    '<path d="M36 94 L24 126 L44 114 L60 96 L76 114 L96 126 L84 94" />' +
+    '<path d="M24 126 L20 154 M44 114 L42 154 M60 96 L60 154 M76 114 L78 154 M96 126 L100 154" />' +
+    '<circle cx="24" cy="124" r="2.2" fill="currentColor" stroke="none" />' +
+    '<circle cx="60" cy="94" r="2.5" fill="currentColor" stroke="none" />' +
+    '<circle cx="96" cy="124" r="2.2" fill="currentColor" stroke="none" />' +
+  '</svg>';
 
 var COPYRIGHT_NOTICE = {
   heading: '',
@@ -742,7 +793,8 @@ var DEDICATION_PAGE = {
     [
       'I do not know whether your father has been paid.',
       'Nor do I.',
-      'The column is still unruled.'
+      'The column is still unruled.',
+      'I kept one of the pencils. I will not say which.'
     ]
   ],
   signature: 'Beth'
@@ -761,6 +813,22 @@ var MATTER_PARAGRAPHS = [
 ];
 
 var currentView = { type: 'cover' };
+
+function applyChapterZoom(scale, container){
+  var clamped = Math.max(MIN_CHAPTER_ZOOM, Math.min(MAX_CHAPTER_ZOOM, scale));
+  chapterZoomScale = clamped;
+  var root = container || faceCurrent;
+  var proseEl = root ? root.querySelector('.chapter-prose') : null;
+  if(proseEl){
+    proseEl.style.setProperty('--chapter-zoom', clamped.toFixed(3));
+  }
+}
+
+function getTouchDistance(t1, t2){
+  var dx = t1.clientX - t2.clientX;
+  var dy = t1.clientY - t2.clientY;
+  return Math.sqrt(dx * dx + dy * dy);
+}
 
 function syncViewChrome(view){
   var bgHex = (view && view.type === 'cover') ? '#B5A28E' : '#DFD1C2';
@@ -944,6 +1012,7 @@ function buildProseTriBandHtml(paragraphs, opts){
   var classes = ['prose-sheet'];
   if(options.noDropcap) classes.push('no-dropcap');
   if(options.isChapter) classes.push('chapter-prose');
+  var middleClass = options.isChapter ? 'prose-band-middle is-chapter-band' : 'prose-band-middle';
   var headingHtml = options.heading
     ? '<h2 class="notice-heading">' + esc(options.heading) + '</h2>'
     : '';
@@ -953,7 +1022,7 @@ function buildProseTriBandHtml(paragraphs, opts){
   return (
     '<div class="prose-tri-band">' +
       '<div class="prose-band-outer" aria-hidden="true"></div>' +
-      '<div class="prose-band-middle">' +
+      '<div class="' + middleClass + '">' +
         headingHtml +
         '<div class="' + classes.join(' ') + '">' + bodyHtml + '</div>' +
       '</div>' +
@@ -1035,6 +1104,9 @@ function renderViewHtml(view){
                     '<h1 class="title-main">' + esc(TITLE_PAGE.title) + '</h1>' +
                     '<p class="title-subtitle">' + esc(TITLE_PAGE.subtitle) + '</p>' +
                   '</div>' +
+                  '<div class="title-seal-wrap">' +
+                    NORWYN_ARCHIVE_SYMBOL_SVG +
+                  '</div>' +
                   '<div class="title-bottom-group">' +
                     '<p class="title-by">' + esc(TITLE_PAGE.byLabel) + '</p>' +
                     '<p class="title-author">' + esc(TITLE_PAGE.author) + '</p>' +
@@ -1115,15 +1187,19 @@ function renderViewHtml(view){
 function onViewEntered(view){
   clearTimeout(chapterReadTimer);
   chapterReadTimer = null;
+  pinchState = null;
   syncViewChrome(view);
   bindMiddleBandScroll(faceCurrent);
 
   if(view.type === 'chapter'){
+    applyChapterZoom(1, faceCurrent);
     var era = view.era || activeEra;
     var list = ERA_CHAPTERS[era] || ERA_CHAPTERS.elisabeta;
     var clamped = Math.max(0, Math.min(list.length - 1, view.index || 0));
     var ch = list[clamped];
     startThirtySecondReadTimer(era + ':' + ch.number);
+  } else {
+    chapterZoomScale = 1;
   }
 }
 
@@ -1168,6 +1244,7 @@ function sheetNavigate(targetView, direction, opts){
   var options = opts || {};
   isTurning = true;
   activeGesture = null;
+  pinchState = null;
   clearTimeout(turnTimer);
   clearTimeout(snapBackTimer);
   snapBackTimer = null;
@@ -1280,7 +1357,7 @@ function initReader(){
 }
 
 function handleTap(target, clientX){
-  if(isTurning || !target) return false;
+  if(isTurning || pinchState || !target) return false;
   var elTarget = target.nodeType === 1 ? target : target.parentElement;
   if(!elTarget) return false;
 
@@ -1344,7 +1421,7 @@ function handleTap(target, clientX){
 var activeGesture = null;
 
 function beginGesture(clientX, clientY, target){
-  if(isTurning) return;
+  if(isTurning || pinchState) return;
   if(snapBackTimer){
     clearTimeout(snapBackTimer);
     snapBackTimer = null;
@@ -1369,7 +1446,7 @@ function beginGesture(clientX, clientY, target){
 }
 
 function trackGestureMove(clientX, clientY){
-  if(!activeGesture || isTurning) return;
+  if(!activeGesture || isTurning || pinchState) return;
   var g = activeGesture;
   var now = performance.now();
   var dt = Math.max(8, now - g.lastTime);
@@ -1548,18 +1625,58 @@ function endGesture(endX, endY, fromTouch){
   return false;
 }
 
+/* Two-finger pinch-to-zoom for open chapter prose */
+document.addEventListener('touchstart', function(e){
+  if(currentView.type === 'chapter' && e.touches.length === 2){
+    activeGesture = null;
+    pinchState = {
+      startDist: Math.max(10, getTouchDistance(e.touches[0], e.touches[1])),
+      startScale: chapterZoomScale
+    };
+    lastPrimaryTapTime = Date.now();
+  }
+}, {passive: true});
+
+document.addEventListener('touchmove', function(e){
+  if(pinchState && currentView.type === 'chapter' && e.touches.length === 2){
+    e.preventDefault();
+    var dist = getTouchDistance(e.touches[0], e.touches[1]);
+    var nextScale = pinchState.startScale * (dist / pinchState.startDist);
+    applyChapterZoom(nextScale, faceCurrent);
+  }
+}, {passive: false});
+
+document.addEventListener('touchend', function(e){
+  if(pinchState && e.touches.length < 2){
+    pinchState = null;
+    lastPrimaryTapTime = Date.now();
+  }
+}, {passive: true});
+
+document.addEventListener('touchcancel', function(){
+  if(pinchState){
+    pinchState = null;
+    lastPrimaryTapTime = Date.now();
+  }
+}, {passive: true});
+
 if(window.PointerEvent){
   document.addEventListener('pointerdown', function(e){
+    if(pinchState) return;
     if(e.pointerType === 'mouse' && e.button !== 0) return;
     beginGesture(e.clientX, e.clientY, e.target);
   }, {passive: true});
 
   document.addEventListener('pointermove', function(e){
-    if(!activeGesture) return;
+    if(!activeGesture || pinchState) return;
     trackGestureMove(e.clientX, e.clientY);
   }, {passive: true});
 
   document.addEventListener('pointerup', function(e){
+    if(pinchState){
+      activeGesture = null;
+      return;
+    }
     if(e.pointerType === 'mouse' && e.button !== 0) return;
     var isTouchLike = e.pointerType === 'touch' || e.pointerType === 'pen';
     endGesture(e.clientX, e.clientY, isTouchLike);
@@ -1571,19 +1688,19 @@ if(window.PointerEvent){
   }, {passive: true});
 } else {
   document.addEventListener('touchstart', function(e){
-    if(e.touches.length === 1){
+    if(e.touches.length === 1 && !pinchState){
       beginGesture(e.touches[0].clientX, e.touches[0].clientY, e.target);
     }
   }, {passive: true});
 
   document.addEventListener('touchmove', function(e){
-    if(e.touches.length === 1){
+    if(e.touches.length === 1 && !pinchState){
       trackGestureMove(e.touches[0].clientX, e.touches[0].clientY);
     }
   }, {passive: true});
 
   document.addEventListener('touchend', function(e){
-    if(e.changedTouches.length){
+    if(e.changedTouches.length && !pinchState){
       endGesture(e.changedTouches[0].clientX, e.changedTouches[0].clientY, true);
     }
   }, {passive: true});
@@ -1591,6 +1708,12 @@ if(window.PointerEvent){
 
 document.addEventListener('wheel', function(e){
   if(isTurning) return;
+  if(currentView.type === 'chapter' && (e.ctrlKey || e.metaKey)){
+    e.preventDefault();
+    var factor = e.deltaY < 0 ? 1.08 : 0.92;
+    applyChapterZoom(chapterZoomScale * factor, faceCurrent);
+    return;
+  }
   if(isScrollableView(currentView)){
     var middleEl = getActiveMiddleBand();
     if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
@@ -1598,10 +1721,10 @@ document.addEventListener('wheel', function(e){
       updateMiddleBandFade(middleEl);
     }
   }
-}, {passive: true});
+}, {passive: false});
 
 document.addEventListener('click', function(e){
-  if(Date.now() - lastPrimaryTapTime < 700) return;
+  if(Date.now() - lastPrimaryTapTime < 700 || pinchState) return;
   handleTap(e.target, e.clientX);
 });
 
