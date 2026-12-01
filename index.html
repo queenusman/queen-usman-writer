@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0E0B0C">
+<meta name="theme-color" content="#1A1516">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Or So She Thought">
@@ -13,9 +13,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-gothic: #0E0B0C;
+  --bg-gothic: #1A1516;
   --text-bone: #E2DAC8;
-  --text-muted: #8C8275;
+  --text-muted: #9C9184;
   --accent-oxblood: #631D24;
   --accent-gold: #9C7E4C;
 
@@ -24,23 +24,23 @@
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 
   --bg: var(--bg-gothic);
-  --backdrop-dim: rgba(6, 4, 5, 0.56);
-  --sheet-hover: rgba(226, 218, 200, 0.05);
-  --sheet-active: rgba(156, 126, 76, 0.14);
-  --border: rgba(156, 126, 76, 0.24);
+  --backdrop-dim: rgba(10, 7, 8, 0.42);
+  --sheet-hover: rgba(226, 218, 200, 0.055);
+  --sheet-active: rgba(156, 126, 76, 0.15);
+  --border: rgba(156, 126, 76, 0.25);
   --border-subtle: rgba(226, 218, 200, 0.1);
   --ink: var(--text-bone);
   --muted: var(--text-muted);
   --callout: rgba(99, 29, 36, 0.45);
-  --dot: rgba(140, 130, 117, 0.36);
+  --dot: rgba(156, 145, 132, 0.38);
   --dotOn: var(--accent-gold);
 
   --sheet-ease: cubic-bezier(0.22, 0.8, 0.36, 1);
   --sheet-duration: 0.44s;
 
   --page-texture:
-    radial-gradient(ellipse 85% 42% at 50% 0%, rgba(156, 126, 76, 0.05) 0%, rgba(14, 11, 12, 0) 75%),
-    linear-gradient(180deg, #130F10 0%, var(--bg-gothic) 55%, #090708 100%);
+    radial-gradient(ellipse 88% 45% at 50% 0%, rgba(156, 126, 76, 0.065) 0%, rgba(26, 21, 22, 0) 76%),
+    linear-gradient(180deg, #211B1C 0%, var(--bg-gothic) 55%, #141011 100%);
 
   --card-w: 100vw;
   --card-h: 100dvh;
@@ -62,7 +62,7 @@ html, body {
   background-color: var(--bg-gothic);
   background-image: var(--page-texture);
   color: var(--text-bone);
-  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.9);
+  box-shadow: inset 0 0 85px rgba(0, 0, 0, 0.58);
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -115,7 +115,7 @@ html, body {
   height: 100%;
   background-color: var(--bg-gothic);
   background-image: var(--page-texture);
-  box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.9);
+  box-shadow: inset 0 0 85px rgba(0, 0, 0, 0.58);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -192,7 +192,7 @@ html, body {
   max-width: 100%;
   max-height: 100%;
   opacity: 1;
-  filter: brightness(0.72) contrast(1.08) saturate(0.82) sepia(0.28) hue-rotate(-8deg);
+  filter: brightness(0.75) contrast(1.06) saturate(0.84) sepia(0.26) hue-rotate(-7deg);
   -webkit-mask-image:
     linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.55) 8%, rgba(0, 0, 0, 0.92) 18%, #000000 28%, #000000 72%, rgba(0, 0, 0, 0.92) 82%, rgba(0, 0, 0, 0.55) 92%, transparent 100%),
     linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 8%, rgba(0, 0, 0, 0.92) 18%, #000000 28%, #000000 72%, rgba(0, 0, 0, 0.92) 82%, rgba(0, 0, 0, 0.55) 92%, transparent 100%),
@@ -333,7 +333,7 @@ html, body {
   border-radius: 999px;
   background: var(--dot);
   transition:
-    width 0.34s var(--spring-ease, cubic-bezier(0.22, 0.8, 0.36, 1)),
+    width 0.34s var(--sheet-ease),
     background-color 0.28s ease;
   cursor: pointer;
   touch-action: manipulation;
