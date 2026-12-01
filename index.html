@@ -464,6 +464,10 @@ html, body {
   text-align: left;
 }
 
+.prose-sheet em {
+  font-style: italic;
+}
+
 .prose-sheet p {
   text-align: left;
   margin: 0 0 1.3rem;
@@ -660,14 +664,14 @@ var DEDICATION_PAGE = {
 
 var OPENING_CONFESSION_PARAGRAPHS = [
   'I am a person who cannot leave a room without going back for something. Gloves, usually. A pen, a book, once an entire sentence I had meant to say to someone and realised on the stairs I had left behind with them. I mention it first because it is the most reliable thing I know about myself, and I would like to begin with something I am sure of.',
-  'The next most reliable thing is that I always knew what I was going to be. Not in the way other girls know they will be a doctor or a sailor, with the freedom to change their minds. Mine arrived as a fact, around the age when I was still learning that fire was hot, and it was delivered kindly, usually over cake. You will be Queen one day, Elisabeta. Norwyn had arranged itself around that sentence long before I could spell my name, and because everyone I loved said it with such ease, I took it the way you take the weather. It was simply what the day was like.',
+  'The next most reliable thing is that I always knew what I was going to be. Not in the way other girls know they will be a doctor or a sailor, with the freedom to change their minds. Mine arrived as a fact, around the age when I was still learning that fire was hot, and it was delivered kindly, usually over cake. <em>You will be Queen one day, Elisabeta.</em> Norwyn had arranged itself around that sentence long before I could spell my name, and because everyone I loved said it with such ease, I accepted it as naturally as I accepted my own name. It was simply what the day was like.',
   'I was happy, and I want that written down before anything else is, because it is true and because I know how the rest will sound. I was loved by people who were good at it. I was protected, fed, taught, forgiven. If you were looking for a girl with grounds for complaint, you would have walked straight past me, and I would have walked past myself.',
   'That was precisely the trouble. It is hard to say something is missing when you are standing in a room full of everything. I tried it privately a few times, and even in my own head it sounded like asking for a second dessert. So I stopped trying, and I became very good at the life I had been handed. I arrived on time. I remembered names. I learned to hold my face in a way people described as composed, and I accepted the word as a compliment, when I think now it was only an accurate description of someone who had stopped saying things.',
   'I was not made to be silent. I want to be fair about that. Nobody sat me down and told me to keep quiet. I simply noticed, early, that agreeing was easier and that everyone seemed so pleased when I did. After a while there was nothing in particular I was holding back, because I had stopped being sure what it would be.',
   'I am now twenty-eight, and I have only recently understood how much of what I believed about my life I never actually checked. I do not mean the large things. I mean the small, solid ones I stood on every day without looking down: what people meant, what they were not saying, what I myself wanted, as opposed to what I had agreed to want.',
-  'Nothing terrible happened to teach me this. I would almost prefer it had. A terrible thing at least has the decency to announce itself.',
-  'What happened instead was quieter, and I have not been able to say it aloud to anyone, which is why I am writing it down. Here, at least, I can go back for what I left behind.',
-  'Apparently there was rather a lot of it.'
+  'Nothing terrible happened to change that. I would almost prefer it had. A terrible thing at least has the decency to announce itself.',
+  'What happened was quieter, and I have not been able to say it aloud to anyone.',
+  'Apparently there was rather a lot I had left behind.'
 ];
 
 var currentView = { type: 'cover' };
@@ -676,6 +680,12 @@ function esc(s){
   return String(s).replace(/[&<>"]/g, function(c){
     return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
   });
+}
+
+function formatProseHtml(text){
+  return esc(text)
+    .replace(/&lt;em&gt;/g, '<em>')
+    .replace(/&lt;\/em&gt;/g, '</em>');
 }
 
 var ERA_CHAPTERS = {
@@ -824,7 +834,7 @@ function buildProseTriBandHtml(paragraphs, opts){
     ? '<h2 class="notice-heading">' + esc(options.heading) + '</h2>'
     : '';
   var bodyHtml = (paragraphs || []).map(function(p){
-    return '<p>' + esc(p) + '</p>';
+    return '<p>' + formatProseHtml(p) + '</p>';
   }).join('');
   return (
     '<div class="prose-tri-band">' +
