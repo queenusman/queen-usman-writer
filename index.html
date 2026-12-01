@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Or So She Thought">
 <meta name="description" content="Or So She Thought — So Apparently..., A Personal Account by Elizabeta Ecaterina. Set in the Kingdom of Norwyn, created and written by Queen Usman.">
-<link rel="preload" as="image" href="Apparently (1).png">
+<link rel="preload" as="image" href="Apparently (1).png" fetchpriority="high">
 <link rel="apple-touch-icon" href="Apparently (1).png">
 <title>Or So She Thought — Queen Usman</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -358,7 +358,7 @@ html, body {
 }
 
 /* ==========================================================================
-   52DVH READING BAND WITH WIDER SPACING & CLEAR EDGE FADE
+   52DVH READING BAND — FULL COLUMN WIDTH & SOLID VISIBLE TEXT
    ========================================================================== */
 .inner-view {
   position: relative;
@@ -392,7 +392,7 @@ html, body {
   height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   justify-content: center;
 }
 
@@ -404,62 +404,29 @@ html, body {
 .prose-band-middle {
   flex: 0 0 52dvh;
   width: 100%;
+  max-width: 100%;
   height: 52dvh;
   margin: auto 0;
+  padding-top: 2px;
+  padding-right: 2px;
   overflow-y: auto;
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
   touch-action: pan-y;
-  -webkit-mask-image: linear-gradient(to bottom, #000000 0%, #000000 100%);
-  mask-image: linear-gradient(to bottom, #000000 0%, #000000 100%);
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 1;
 }
 
-.prose-band-middle.has-scrolled-top.has-more-bottom {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000000 7%,
-    #000000 93%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000000 7%,
-    #000000 93%,
-    transparent 100%
-  );
-}
-
-.prose-band-middle.has-scrolled-top:not(.has-more-bottom) {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000000 7%,
-    #000000 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    #000000 7%,
-    #000000 100%
-  );
-}
-
+.prose-band-middle.has-scrolled-top,
+.prose-band-middle.has-more-bottom,
+.prose-band-middle.has-scrolled-top.has-more-bottom,
+.prose-band-middle.has-scrolled-top:not(.has-more-bottom),
 .prose-band-middle:not(.has-scrolled-top).has-more-bottom {
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000000 0%,
-    #000000 93%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    #000000 0%,
-    #000000 93%,
-    transparent 100%
-  );
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 1;
 }
 
 .prose-band-middle::-webkit-scrollbar {
@@ -467,7 +434,9 @@ html, body {
 }
 
 .prose-band-middle .prose-sheet {
-  padding: 4px 0 18px;
+  width: 100%;
+  max-width: 100%;
+  padding: 2px 0 18px;
 }
 
 .prose-band-middle .ix {
@@ -476,6 +445,7 @@ html, body {
 
 .prose-sheet {
   width: 100%;
+  max-width: 100%;
   font-family: var(--font-body);
   font-size: 0.96875rem;
   font-weight: 300;
@@ -497,6 +467,7 @@ html, body {
 }
 
 .prose-sheet p {
+  width: 100%;
   text-align: left;
   margin: 0 0 1.45rem;
   color: var(--text-muted);
@@ -542,8 +513,9 @@ html, body {
    ========================================================================== */
 .prose-sheet.chapter-prose,
 .chapter-prose {
-  width: min(86vw, 55ch);
-  margin: 0 auto;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 300;
@@ -554,6 +526,7 @@ html, body {
 }
 
 .chapter-prose p {
+  width: 100%;
   text-align: left;
   margin: 0 0 1.45rem;
   color: var(--text-muted);
@@ -938,10 +911,9 @@ function startThirtySecondReadTimer(chapterId){
 
 function updateMiddleBandFade(middleEl){
   if(!middleEl) return;
-  var scrolledTop = middleEl.scrollTop > 6;
-  var moreBottom = (middleEl.scrollHeight - middleEl.clientHeight - middleEl.scrollTop) > 6;
-  middleEl.classList.toggle('has-scrolled-top', scrolledTop);
-  middleEl.classList.toggle('has-more-bottom', moreBottom);
+  middleEl.style.opacity = '1';
+  middleEl.style.webkitMaskImage = 'none';
+  middleEl.style.maskImage = 'none';
 }
 
 function bindMiddleBandScroll(container){
@@ -1648,7 +1620,7 @@ document.addEventListener('keydown', function(e){
     return;
   }
 
-  if(e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)){
+  if(e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && !e.shiftKey ? false : e.shiftKey)){
     if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
       e.preventDefault();
       var deltaUp = e.key === 'PageUp' ? Math.round(middleEl.clientHeight * 0.82) : step;
