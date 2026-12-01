@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#DFD1C2">
+<meta name="theme-color" content="#B5A28E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Or So She Thought">
 <meta name="description" content="Or So She Thought — So Apparently..., A Personal Account by Elizabeta Ecaterina. Set in the Kingdom of Norwyn, created and written by Queen Usman.">
+<link rel="preload" as="image" href="Apparently (1).png">
 <link rel="apple-touch-icon" href="Apparently (1).png">
 <title>Or So She Thought — Queen Usman</title>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
@@ -63,8 +64,8 @@ html, body {
   min-height: 100dvh;
   margin: 0;
   padding: 0;
-  background-color: var(--bg-screen);
-  background-image: var(--page-texture);
+  background-color: var(--bg-cover);
+  background-image: var(--cover-texture);
   color: var(--text-ink);
   box-shadow: inset 0 0 70px rgba(35, 29, 25, 0.14);
   font-family: var(--font-body);
@@ -92,7 +93,7 @@ html, body {
   height: var(--card-h);
   overflow: hidden;
   touch-action: none;
-  background: var(--bg-screen);
+  background: var(--bg-cover);
 }
 
 .sheet-stack {
@@ -123,6 +124,8 @@ html, body {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   will-change: transform, opacity;
   transform: translate3d(0, 0, 0);
   opacity: 1;
@@ -141,7 +144,7 @@ html, body {
 
 .face.settled {
   will-change: auto;
-  transform: none;
+  transform: translate3d(0, 0, 0);
   opacity: 1;
   transition: none;
 }
@@ -256,10 +259,10 @@ html, body {
 .title-main {
   width: 100%;
   font-family: var(--font-lock-clock);
-  font-size: clamp(1.4rem, 4.1vw, 2.2rem);
+  font-size: clamp(2rem, 4.6vw, 2.85rem);
   font-weight: 200;
   letter-spacing: 0.03em;
-  line-height: 0.96;
+  line-height: 1.05;
   text-transform: uppercase;
   color: var(--text-ink);
   margin: 0 0 12px;
@@ -669,6 +672,7 @@ html, body {
     max-width: 36rem;
   }
 
+  .title-main,
   .notice-heading {
     font-size: clamp(2.1rem, 3.4vw, 2.85rem);
   }
@@ -694,7 +698,13 @@ html, body {
 
 <div class="stage" id="stage">
   <div class="sheet-stack" id="sheetStack">
-    <section class="face face-current settled" id="faceCurrent" aria-live="polite"></section>
+    <section class="face face-current settled" id="faceCurrent" aria-live="polite">
+      <div class="home-screen cover-view" id="homeTrigger" role="button" tabindex="0" aria-label="Enter Or So She Thought">
+        <div class="cover-artwork-frame">
+          <img class="cover-artwork-img" src="Apparently (1).png" alt="Or So She Thought — So Apparently... by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
+        </div>
+      </div>
+    </section>
     <div class="dim-scrim" id="dimScrim" aria-hidden="true"></div>
     <section class="face face-incoming face-hidden" id="faceIncoming" aria-hidden="true"></section>
   </div>
@@ -708,6 +718,7 @@ var themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
 var isTurning = false;
 var turnTimer = null;
+var snapBackTimer = null;
 var lastPrimaryTapTime = 0;
 
 var activeEra = 'elisabeta';
@@ -779,9 +790,12 @@ var MATTER_PARAGRAPHS = [
 var currentView = { type: 'cover' };
 
 function syncViewChrome(view){
+  var bgHex = (view && view.type === 'cover') ? '#B5A28E' : '#DFD1C2';
   if(themeColorMeta){
-    themeColorMeta.setAttribute('content', (view && view.type === 'cover') ? '#B5A28E' : '#DFD1C2');
+    themeColorMeta.setAttribute('content', bgHex);
   }
+  document.documentElement.style.backgroundColor = bgHex;
+  document.body.style.backgroundColor = bgHex;
 }
 
 function esc(s){
@@ -1028,7 +1042,7 @@ function renderViewHtml(view){
     return (
       '<div class="home-screen cover-view" id="homeTrigger" role="button" tabindex="0" aria-label="Enter Or So She Thought">' +
         '<div class="cover-artwork-frame">' +
-          '<img class="cover-artwork-img" src="Apparently (1).png" alt="Or So She Thought — So Apparently... by Queen Usman">' +
+          '<img class="cover-artwork-img" src="Apparently (1).png" alt="Or So She Thought — So Apparently... by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">' +
         '</div>' +
       '</div>'
     );
@@ -1159,15 +1173,21 @@ function getPrevView(view){
   return null;
 }
 
+function resetFaceStyles(el){
+  el.classList.remove('animating');
+  el.style.transitionDuration = '';
+  el.style.transform = '';
+  el.style.opacity = '';
+  el.style.zIndex = '';
+}
+
 function cleanPreviewFace(){
-  dimScrim.style.transitionDuration = '';
+  clearTimeout(snapBackTimer);
+  snapBackTimer = null;
+  dimScrim.style.transitionDuration = '0ms';
   dimScrim.style.opacity = '0';
-  if(faceIncoming.classList.contains('face-hidden')) return;
-  faceIncoming.classList.remove('animating');
+  resetFaceStyles(faceIncoming);
   faceIncoming.classList.add('face-hidden');
-  faceIncoming.style.transform = '';
-  faceIncoming.style.opacity = '';
-  faceIncoming.style.zIndex = '';
   faceIncoming.innerHTML = '';
 }
 
@@ -1175,17 +1195,22 @@ function sheetNavigate(targetView, direction, opts){
   if(!targetView || isTurning) return;
   var options = opts || {};
   isTurning = true;
+  activeGesture = null;
   clearTimeout(turnTimer);
+  clearTimeout(snapBackTimer);
+  snapBackTimer = null;
   clearTimeout(chapterReadTimer);
   chapterReadTimer = null;
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var durationMs = reduced ? 180 : (options.durationMs || DEFAULT_SHEET_MS);
+  var durationMs = reduced ? 180 : Math.max(220, Math.min(DEFAULT_SHEET_MS, options.durationMs || DEFAULT_SHEET_MS));
 
   if(!options.fromInteractiveDrag){
     faceIncoming.innerHTML = renderViewHtml(targetView);
-    faceIncoming.classList.remove('face-hidden', 'settled', 'animating');
-    faceCurrent.classList.remove('settled', 'animating');
+    resetFaceStyles(faceIncoming);
+    faceIncoming.classList.remove('face-hidden', 'settled');
+    resetFaceStyles(faceCurrent);
+    faceCurrent.classList.remove('settled');
     bindMiddleBandScroll(faceIncoming);
 
     var startIncoming = 'translate3d(0, 0, 0)';
@@ -1206,6 +1231,10 @@ function sheetNavigate(targetView, direction, opts){
     faceCurrent.style.transform = 'translate3d(0, 0, 0)';
     faceCurrent.style.opacity = '1';
 
+    void faceIncoming.offsetWidth;
+  } else {
+    faceCurrent.classList.remove('settled', 'animating');
+    faceIncoming.classList.remove('settled', 'animating');
     void faceIncoming.offsetWidth;
   }
 
@@ -1230,13 +1259,13 @@ function sheetNavigate(targetView, direction, opts){
     outOpacity = '0.35';
   }
 
-  dimScrim.style.transitionDuration = durationMs + 'ms';
-  faceCurrent.style.transitionDuration = durationMs + 'ms';
-  faceIncoming.style.transitionDuration = durationMs + 'ms';
-  faceCurrent.classList.add('animating');
-  faceIncoming.classList.add('animating');
-
   requestAnimationFrame(function(){
+    dimScrim.style.transitionDuration = durationMs + 'ms';
+    faceCurrent.style.transitionDuration = durationMs + 'ms';
+    faceIncoming.style.transitionDuration = durationMs + 'ms';
+    faceCurrent.classList.add('animating');
+    faceIncoming.classList.add('animating');
+
     dimScrim.style.opacity = '1';
     faceIncoming.style.transform = 'translate3d(0, 0, 0)';
     faceIncoming.style.opacity = '1';
@@ -1246,25 +1275,35 @@ function sheetNavigate(targetView, direction, opts){
 
   turnTimer = setTimeout(function(){
     currentView = targetView;
-    faceCurrent.classList.remove('animating');
-    faceCurrent.style.transitionDuration = '';
-    faceCurrent.style.transform = '';
-    faceCurrent.style.opacity = '';
-    faceCurrent.style.zIndex = '';
-    faceCurrent.innerHTML = renderViewHtml(currentView);
-    faceCurrent.classList.add('settled');
 
-    faceIncoming.style.transitionDuration = '';
-    cleanPreviewFace();
+    var oldCurrent = faceCurrent;
+    var promoted = faceIncoming;
+
+    resetFaceStyles(promoted);
+    promoted.classList.remove('face-hidden');
+    promoted.classList.add('settled');
+    promoted.setAttribute('aria-live', 'polite');
+    promoted.removeAttribute('aria-hidden');
+
+    resetFaceStyles(oldCurrent);
+    oldCurrent.classList.remove('settled');
+    oldCurrent.classList.add('face-hidden');
+    oldCurrent.removeAttribute('aria-live');
+    oldCurrent.setAttribute('aria-hidden', 'true');
+    oldCurrent.innerHTML = '';
+
+    faceCurrent = promoted;
+    faceIncoming = oldCurrent;
+
+    dimScrim.style.transitionDuration = '0ms';
+    dimScrim.style.opacity = '0';
 
     isTurning = false;
     onViewEntered(currentView);
-  }, durationMs);
+  }, durationMs + 16);
 }
 
 function initReader(){
-  faceCurrent.innerHTML = renderViewHtml(currentView);
-  faceCurrent.classList.add('settled');
   onViewEntered(currentView);
 }
 
@@ -1334,6 +1373,13 @@ var activeGesture = null;
 
 function beginGesture(clientX, clientY, target){
   if(isTurning) return;
+  if(snapBackTimer){
+    clearTimeout(snapBackTimer);
+    snapBackTimer = null;
+    resetFaceStyles(faceCurrent);
+    faceCurrent.classList.add('settled');
+    cleanPreviewFace();
+  }
   var now = performance.now();
   activeGesture = {
     startX: clientX,
@@ -1343,6 +1389,7 @@ function beginGesture(clientX, clientY, target){
     lastTime: now,
     vx: 0,
     target: target,
+    axisLock: null,
     didVerticalScroll: false,
     previewTarget: null,
     previewDir: null
@@ -1364,7 +1411,15 @@ function trackGestureMove(clientX, clientY){
   g.lastY = clientY;
   g.lastTime = now;
 
-  if(isScrollableView(currentView) && Math.abs(dy) >= Math.abs(dx) && Math.abs(deltaFromLastY) > 0){
+  if(!g.axisLock && (Math.abs(dx) > 8 || Math.abs(dy) > 8)){
+    if(Math.abs(dx) > Math.abs(dy) * 1.25){
+      g.axisLock = 'x';
+    } else if(Math.abs(dy) >= Math.abs(dx)){
+      g.axisLock = 'y';
+    }
+  }
+
+  if(g.axisLock === 'y' && isScrollableView(currentView) && Math.abs(deltaFromLastY) > 0){
     var middleEl = getActiveMiddleBand();
     if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
       middleEl.scrollTop -= deltaFromLastY;
@@ -1374,7 +1429,7 @@ function trackGestureMove(clientX, clientY){
     return;
   }
 
-  if(currentView.type === 'slide' && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.35){
+  if(g.axisLock === 'x' && currentView.type === 'slide' && Math.abs(dx) > 10){
     var w = Math.max(320, window.innerWidth);
     var dir = dx < 0 ? 'forward' : 'backward';
     var targetV = dir === 'forward' ? getNextView(currentView) : getPrevView(currentView);
@@ -1394,7 +1449,8 @@ function trackGestureMove(clientX, clientY){
       g.previewTarget = targetV;
       g.previewDir = dir;
       faceIncoming.innerHTML = renderViewHtml(targetV);
-      faceIncoming.classList.remove('face-hidden', 'settled', 'animating');
+      resetFaceStyles(faceIncoming);
+      faceIncoming.classList.remove('face-hidden', 'settled');
       bindMiddleBandScroll(faceIncoming);
     }
 
@@ -1415,38 +1471,35 @@ function trackGestureMove(clientX, clientY){
 }
 
 function snapBackInteractiveDrag(){
+  if(isTurning) return;
+  clearTimeout(snapBackTimer);
   var hasPreview = !faceIncoming.classList.contains('face-hidden');
   var w = window.innerWidth;
 
   if(faceCurrent.style.transform || hasPreview){
-    dimScrim.style.transitionDuration = '280ms';
+    dimScrim.style.transitionDuration = '240ms';
     dimScrim.style.opacity = '0';
-    faceCurrent.style.transitionDuration = '280ms';
+    faceCurrent.style.transitionDuration = '240ms';
     faceCurrent.classList.add('animating');
     faceCurrent.style.transform = 'translate3d(0, 0, 0)';
     faceCurrent.style.opacity = '1';
 
     if(hasPreview){
       var wasForward = faceIncoming.style.transform.indexOf('-') !== 0;
-      faceIncoming.style.transitionDuration = '280ms';
+      faceIncoming.style.transitionDuration = '240ms';
       faceIncoming.classList.add('animating');
       faceIncoming.style.transform = 'translate3d(' + (wasForward ? w : -w) + 'px, 0, 0)';
       faceIncoming.style.opacity = '0.25';
     }
 
-    setTimeout(function(){
+    snapBackTimer = setTimeout(function(){
+      snapBackTimer = null;
       if(!isTurning){
-        faceCurrent.classList.remove('animating');
-        faceCurrent.style.transitionDuration = '';
-        faceCurrent.style.transform = '';
-        faceCurrent.style.opacity = '';
-        faceCurrent.style.zIndex = '';
+        resetFaceStyles(faceCurrent);
         faceCurrent.classList.add('settled');
-
-        faceIncoming.style.transitionDuration = '';
         cleanPreviewFace();
       }
-    }, 280);
+    }, 250);
   }
 }
 
@@ -1463,6 +1516,7 @@ function endGesture(endX, endY, fromTouch){
 
   if(g.didVerticalScroll){
     if(fromTouch) lastPrimaryTapTime = Date.now();
+    snapBackInteractiveDrag();
     return true;
   }
 
@@ -1510,7 +1564,7 @@ function endGesture(endX, endY, fromTouch){
         var velocityAdjustedMs = Math.max(240, Math.min(440, Math.round(remainingRatio * 440 - speedPxPerMs * 95)));
         if(fromTouch) lastPrimaryTapTime = Date.now();
         sheetNavigate(targetV, dir, {
-          fromInteractiveDrag: !!g.previewTarget,
+          fromInteractiveDrag: !!g.previewTarget && g.previewDir === dir,
           durationMs: velocityAdjustedMs
         });
         return true;
@@ -1594,7 +1648,7 @@ document.addEventListener('keydown', function(e){
     return;
   }
 
-  if(e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && !e.shiftKey ? false : e.shiftKey)){
+  if(e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && e.shiftKey)){
     if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
       e.preventDefault();
       var deltaUp = e.key === 'PageUp' ? Math.round(middleEl.clientHeight * 0.82) : step;
