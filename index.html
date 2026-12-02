@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#B5A28E">
+<meta name="theme-color" content="#C7B8A8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Or So She Thought">
@@ -15,7 +15,7 @@
 <style>
 :root {
   --bg-screen: #DFD1C2;
-  --bg-cover: #B5A28E;
+  --bg-cover: #C7B8A8;
   --text-ink: #231D19;
   --text-muted: #6D6256;
 
@@ -44,8 +44,7 @@
     linear-gradient(180deg, #E5D8CA 0%, var(--bg-screen) 55%, #D5C5B4 100%);
 
   --cover-texture:
-    radial-gradient(ellipse 84% 52% at 50% 34%, rgba(223, 209, 194, 0.22) 0%, rgba(181, 162, 142, 0) 76%),
-    linear-gradient(180deg, #C2B09C 0%, var(--bg-cover) 58%, #A3907C 100%);
+    linear-gradient(180deg, #D1C3B4 0%, var(--bg-cover) 55%, #B9A998 100%);
 
   --card-w: 100vw;
   --card-h: 100dvh;
@@ -134,7 +133,7 @@ html, body {
 .face:has(.home-screen) {
   background-color: var(--bg-cover);
   background-image: var(--cover-texture);
-  box-shadow: inset 0 0 85px rgba(35, 29, 25, 0.24);
+  box-shadow: inset 0 0 75px rgba(35, 29, 25, 0.16);
 }
 
 .face-hidden {
@@ -207,14 +206,14 @@ html, body {
   max-width: 100%;
   max-height: 100%;
   opacity: 1;
-  filter: brightness(0.95) contrast(1.03) saturate(0.92) sepia(0.14);
+  filter: none;
   -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 12%, #000000 24%, #000000 76%, rgba(0, 0, 0, 0.72) 88%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 12%, #000000 24%, #000000 76%, rgba(0, 0, 0, 0.72) 88%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%);
   -webkit-mask-composite: source-in;
   mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.72) 12%, #000000 24%, #000000 76%, rgba(0, 0, 0, 0.72) 88%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.72) 12%, #000000 24%, #000000 76%, rgba(0, 0, 0, 0.72) 88%, transparent 100%);
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%);
   mask-composite: intersect;
 }
 
@@ -703,7 +702,7 @@ html, body {
     <section class="face face-current settled" id="faceCurrent" aria-live="polite">
       <div class="home-screen cover-view" id="homeTrigger" role="button" tabindex="0" aria-label="Enter Or So She Thought">
         <div class="cover-artwork-frame">
-          <img class="cover-artwork-img" src="Apparently (1).png" alt="Or So She Thought — So Apparently... by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
+          <img class="cover-artwork-img" id="coverArtworkImg" src="Apparently (1).png" alt="Or So She Thought — So Apparently... by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
         </div>
       </div>
     </section>
@@ -738,6 +737,91 @@ var SLIDE_COUNT = 4;
 var CHAPTER_LIST_SLIDE_INDEX = 3;
 var DEFAULT_SHEET_MS = 440;
 
+var matchedCoverHex = null;
+
+function clampByte(n){
+  return Math.max(0, Math.min(255, Math.round(n)));
+}
+
+function rgbToHex(r, g, b){
+  return '#' + [r, g, b].map(function(v){
+    var h = clampByte(v).toString(16);
+    return h.length === 1 ? '0' + h : h;
+  }).join('').toUpperCase();
+}
+
+function shiftHexTone(r, g, b, delta){
+  return rgbToHex(r + delta, g + delta, b + delta);
+}
+
+function applyCoverTone(hex, r, g, b){
+  matchedCoverHex = hex;
+  document.documentElement.style.setProperty('--bg-cover', hex);
+  if(typeof r === 'number' && typeof g === 'number' && typeof b === 'number'){
+    var topHex = shiftHexTone(r, g, b, 9);
+    var botHex = shiftHexTone(r, g, b, -12);
+    document.documentElement.style.setProperty(
+      '--cover-texture',
+      'linear-gradient(180deg, ' + topHex + ' 0%, ' + hex + ' 55%, ' + botHex + ' 100%)'
+    );
+  } else {
+    document.documentElement.style.setProperty('--cover-texture', 'none');
+  }
+  if(currentView && currentView.type === 'cover'){
+    syncViewChrome(currentView);
+  }
+}
+
+function sampleCoverImageTone(imgEl){
+  if(!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+  try {
+    var canvas = document.createElement('canvas');
+    var w = Math.min(64, imgEl.naturalWidth);
+    var h = Math.min(64, imgEl.naturalHeight);
+    canvas.width = w;
+    canvas.height = h;
+    var ctx = canvas.getContext('2d');
+    if(!ctx) return;
+    ctx.drawImage(imgEl, 0, 0, w, h);
+    var data = ctx.getImageData(0, 0, w, h).data;
+    var sumR = 0, sumG = 0, sumB = 0, count = 0;
+
+    for(var y = 0; y < h; y++){
+      for(var x = 0; x < w; x++){
+        var onBorder = (x < 3 || x >= w - 3 || y < 3 || y >= h - 3);
+        if(!onBorder) continue;
+        var idx = (y * w + x) * 4;
+        var a = data[idx + 3];
+        if(a < 20) continue;
+        sumR += data[idx];
+        sumG += data[idx + 1];
+        sumB += data[idx + 2];
+        count++;
+      }
+    }
+
+    if(count > 0){
+      var avgR = sumR / count;
+      var avgG = sumG / count;
+      var avgB = sumB / count;
+      applyCoverTone(rgbToHex(avgR, avgG, avgB), avgR, avgG, avgB);
+    }
+  } catch(e){}
+}
+
+function bindCoverToneSampler(root){
+  var scope = root || faceCurrent;
+  var img = scope ? scope.querySelector('.cover-artwork-img') : null;
+  if(!img) return;
+  if(img.complete && img.naturalWidth > 0){
+    sampleCoverImageTone(img);
+  } else {
+    img.addEventListener('load', function(){
+      sampleCoverImageTone(img);
+    }, { once: true });
+  }
+}
+
 var TITLE_PAGE = {
   title: 'SO APPARENTLY...',
   subtitle: 'A PERSONAL ACCOUNT',
@@ -760,27 +844,40 @@ var COPYRIGHT_NOTICE = {
 };
 
 var DEDICATION_PAGE = {
-  heading: 'Dedication',
+  heading: '',
   stanzas: [
     [
-      'For Lucian Fletcher,',
-      'who lent me the good pencil and the other one,',
-      'and let me think I could tell which was which.'
+      'For Lucian F....'
     ],
     [
-      'You mended a chair rail because it was in the way.',
-      'You told me I answered the question I preferred.',
-      'You were right, and you were not always fair, and you said so.',
-      'You asked me to be told things. I told you them in portions.'
+      'You said once that I never just say it. You had been listening for a month.'
     ],
     [
-      'I do not know whether your father has been paid.',
-      'Nor do I.',
-      'The column is still unruled.',
-      'I kept one of the pencils. I will not say which.'
+      'I\'m saying it here, the only way I know how, which is sideways, with the door left open.'
+    ],
+    [
+      'There is a pencil in my pocket, worn down to a stub. It\'s the good one. I have never told anyone how I came by it and I never will, because it is the one thing I own that was given to me without a single question attached.'
+    ],
+    [
+      'I think about your hands more than I should. The knuckles, the plaster across two of them that you wouldn\'t explain, the way they went careful around anything that mattered. I have watched hands do a great many things in my life, and none of them ever made me forget to breathe over a footnote.'
+    ],
+    [
+      'A chair mended so cleanly that only the colour showed. A stove lit while I looked the other way. A frame built to the height of my elbow, for someone shorter than you, by someone who never asked me to notice. I noticed. I have noticed everything since. You taught me to look at the back of a thing, where the holding is done, and now I can\'t stop, and I find it everywhere, and every time it is you.'
+    ],
+    [
+      'You asked what I would do with a day entirely my own. I gave you a well-shaped answer and you were kind enough not to catch me out. Here is the true one. I would spend it badly, laughing at a lump of wool, with you beside me pretending to be wounded by it. I wouldn\'t call it anything.'
+    ],
+    [
+      'I told you I didn\'t know, and you said that was good, because it was true. So let this be true too. I didn\'t know what it was. I know now.'
+    ],
+    [
+      'The wall hasn\'t leaned. Neither have I, not anymore. I stand the way I was taught to carry weight, low, against the hip, and the hip does the work.'
+    ],
+    [
+      'For the one who lit the stove and never turned round.'
     ]
   ],
-  signature: 'Beth'
+  signature: 'Elisabeta...'
 };
 
 var MATTER_PARAGRAPHS = [
@@ -814,7 +911,8 @@ function getTouchDistance(t1, t2){
 }
 
 function syncViewChrome(view){
-  var bgHex = (view && view.type === 'cover') ? '#B5A28E' : '#DFD1C2';
+  var coverTone = matchedCoverHex || getComputedStyle(document.documentElement).getPropertyValue('--bg-cover').trim() || '#C7B8A8';
+  var bgHex = (view && view.type === 'cover') ? coverTone : '#DFD1C2';
   if(themeColorMeta){
     themeColorMeta.setAttribute('content', bgHex);
   }
@@ -1170,6 +1268,10 @@ function onViewEntered(view){
   pinchState = null;
   syncViewChrome(view);
   bindMiddleBandScroll(faceCurrent);
+
+  if(view.type === 'cover'){
+    bindCoverToneSampler(faceCurrent);
+  }
 
   if(view.type === 'chapter'){
     applyChapterZoom(1, faceCurrent);
