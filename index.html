@@ -3,1871 +3,571 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#C7B8A8">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Or So She Thought">
-<meta name="description" content="Or So She Thought — So Apparently..., A Personal Account by Elizabeta Ecaterina. Set in the Kingdom of Norwyn, created and written by Queen Usman.">
-<link rel="preload" as="image" href="Apparently (1).png" fetchpriority="high">
-<link rel="apple-touch-icon" href="Apparently (1).png">
-<title>Or So She Thought — Queen Usman</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#141619">
+<title>Or So She Thought — The Norwyn Archive</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-screen: #DFD1C2;
-  --bg-cover: #C7B8A8;
-  --text-ink: #231D19;
-  --text-muted: #6D6256;
+  --bg-sanctuary: #141619;
+  --bg-surface: #1B1E23;
+  --ink-primary: #E2DAC8;
+  --ink-muted: #A79E90;
+  --accent-oxblood: #631D24;
+  --accent-gold: #9C7E4C;
+  --rule: rgba(226, 218, 200, 0.14);
 
-  --font-lock-clock: 'Barlow Condensed', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-display: 'Cinzel', Georgia, serif;
-  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
-
-  --bg: var(--bg-screen);
-  --backdrop-dim: rgba(58, 46, 36, 0.28);
-  --sheet-hover: rgba(35, 29, 25, 0.045);
-  --sheet-active: rgba(35, 29, 25, 0.09);
-  --border: rgba(35, 29, 25, 0.18);
-  --border-subtle: rgba(35, 29, 25, 0.09);
-  --ink: var(--text-ink);
-  --muted: var(--text-muted);
-  --callout: rgba(109, 98, 86, 0.22);
-  --dot: rgba(35, 29, 25, 0.22);
-  --dotOn: var(--text-ink);
-
-  --sheet-ease: cubic-bezier(0.22, 0.8, 0.36, 1);
-  --sheet-duration: 0.44s;
-
-  --page-texture:
-    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 248, 240, 0.42) 0%, rgba(223, 209, 194, 0) 76%),
-    linear-gradient(180deg, #E5D8CA 0%, var(--bg-screen) 55%, #D5C5B4 100%);
-
-  --cover-texture:
-    linear-gradient(180deg, #D1C3B4 0%, var(--bg-cover) 55%, #B9A998 100%);
-
-  --card-w: 100vw;
-  --card-h: 100dvh;
-
-  box-sizing: border-box;
-  color-scheme: light;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-*, *::before, *::after {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
+*, *::before, *::after { box-sizing: border-box; }
 
 html, body {
-  height: 100%;
+  margin: 0;
+  padding: 0;
   min-height: 100dvh;
-  margin: 0;
-  padding: 0;
-  background-color: var(--bg-cover);
-  background-image: var(--cover-texture);
-  color: var(--text-ink);
-  box-shadow: inset 0 0 70px rgba(35, 29, 25, 0.14);
+  background: var(--bg-sanctuary);
+  color: var(--ink-primary);
   font-family: var(--font-body);
+  line-height: 1.75;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  overflow: hidden;
-  overscroll-behavior: none;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* Minimal Top Bar */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-::selection {
-  background: var(--callout);
-  color: var(--text-ink);
-}
-
-/* ==========================================================================
-   SHEET STAGE, SOFT DIMMED BACKDROP & SLIDE/FADE TRANSITION
-   ========================================================================== */
-.stage {
-  position: relative;
-  width: var(--card-w);
-  height: var(--card-h);
-  overflow: hidden;
-  touch-action: none;
-  background: var(--bg-cover);
-}
-
-.sheet-stack {
-  position: relative;
-  width: 100%;
-  height: 100%;
-}
-
-.dim-scrim {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  background: var(--backdrop-dim);
-  opacity: 0;
-  pointer-events: none;
-  will-change: opacity;
-  transition: opacity var(--sheet-duration) var(--sheet-ease);
-}
-
-.face {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background-color: var(--bg-screen);
-  background-image: var(--page-texture);
-  box-shadow: inset 0 0 70px rgba(35, 29, 25, 0.14);
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  will-change: transform, opacity;
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
-}
-
-.face:has(.home-screen) {
-  background-color: var(--bg-cover);
-  background-image: var(--cover-texture);
-  box-shadow: inset 0 0 75px rgba(35, 29, 25, 0.16);
-}
-
-.face-hidden {
-  display: none;
-  pointer-events: none;
-}
-
-.face.settled {
-  will-change: auto;
-  transform: translate3d(0, 0, 0);
-  opacity: 1;
-  transition: none;
-}
-
-.face.animating {
-  transition:
-    transform var(--sheet-duration) var(--sheet-ease),
-    opacity var(--sheet-duration) var(--sheet-ease);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .face.animating,
-  .dim-scrim {
-    transition: opacity 0.18s ease !important;
-  }
-}
-
-/* ==========================================================================
-   COVER-ONLY BACKGROUND & ALL-SIDES SEAMLESS EDGE BLEND
-   ========================================================================== */
-.home-screen.cover-view {
-  position: relative;
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  background-color: var(--bg-cover);
-  background-image: var(--cover-texture);
-  padding:
-    calc(env(safe-area-inset-top, 0px) + 28px)
-    calc(env(safe-area-inset-right, 0px) + 36px)
-    calc(env(safe-area-inset-bottom, 0px) + 28px)
-    calc(env(safe-area-inset-left, 0px) + 36px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  user-select: none;
-  touch-action: manipulation;
-}
-
-.home-screen.cover-view .cover-artwork-frame {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  max-width: min(86vw, 25rem);
-  max-height: 86dvh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  isolation: isolate;
-}
-
-.home-screen.cover-view .cover-artwork-img {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 100%;
-  opacity: 1;
-  filter: none;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%),
-    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%);
-  mask-composite: intersect;
-}
-
-/* ==========================================================================
-   IPHONE LOCK-SCREEN INSPIRED TITLE PAGE & INNER PAGES
-   ========================================================================== */
-.page {
-  position: relative;
-  flex: 1;
-  width: 100%;
-  min-height: 0;
-  padding:
-    calc(env(safe-area-inset-top, 0px) + 28px)
-    calc(env(safe-area-inset-right, 0px) + 40px)
-    0
-    calc(env(safe-area-inset-left, 0px) + 40px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.title-sheet {
-  width: 100%;
-  max-width: 36rem;
-  height: 100%;
-  margin: 0 auto;
-  padding: 16px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
   justify-content: space-between;
-  text-align: left;
-}
-
-.title-top-group {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.title-main {
-  width: 100%;
-  font-family: var(--font-lock-clock);
-  font-size: clamp(3.2rem, 11vw, 5.25rem);
-  font-weight: 200;
-  letter-spacing: -0.015em;
-  line-height: 0.94;
-  text-transform: uppercase;
-  color: var(--text-ink);
-  margin: 0 0 18px;
-  text-align: left;
-  font-variant-numeric: tabular-nums;
-}
-
-.title-subtitle {
-  width: 100%;
-  font-family: var(--font-body);
-  font-size: clamp(0.95rem, 2.4vw, 1.125rem);
-  font-weight: 400;
-  letter-spacing: 0.14em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin: 0;
-  text-align: left;
-}
-
-.title-bottom-group {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.title-by {
-  width: 100%;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  font-weight: 300;
-  letter-spacing: 0.01em;
-  line-height: 1.4;
-  color: var(--text-muted);
-  margin: 0 0 6px;
-  text-align: left;
-}
-
-.title-author {
-  width: 100%;
-  font-family: var(--font-lock-clock);
-  font-size: clamp(1.25rem, 3.6vw, 1.75rem);
-  font-weight: 300;
-  letter-spacing: 0.06em;
-  line-height: 1.08;
-  text-transform: uppercase;
-  color: var(--text-ink);
-  margin: 0;
-  text-align: left;
-}
-
-.notice-heading {
-  width: 100%;
-  font-family: var(--font-lock-clock);
-  font-size: clamp(2rem, 4.6vw, 2.85rem);
-  font-weight: 200;
-  letter-spacing: 0.03em;
-  line-height: 1.05;
-  text-transform: uppercase;
-  color: var(--text-ink);
-  margin: 0 0 20px;
-  text-align: left;
-}
-
-.dots {
-  display: flex;
-  justify-content: center;
   align-items: center;
-  gap: 10px;
-  padding:
-    14px
-    calc(env(safe-area-inset-right, 0px) + 20px)
-    calc(env(safe-area-inset-bottom, 0px) + 28px)
-    calc(env(safe-area-inset-left, 0px) + 20px);
-  flex-shrink: 0;
+  gap: 16px;
+  padding: 18px clamp(20px, 5vw, 64px);
+  background: rgba(20, 22, 25, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
 }
 
-.dots i {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: var(--dot);
-  transition:
-    width 0.34s var(--sheet-ease),
-    background-color 0.28s ease;
-  cursor: pointer;
-  touch-action: manipulation;
+.brand-mark {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
-.dots i.on {
-  width: 18px;
-  background: var(--dotOn);
-}
-
-/* ==========================================================================
-   52DVH READING BAND — FULL COLUMN WIDTH & SOLID VISIBLE TEXT
-   ========================================================================== */
-.inner-view {
-  position: relative;
-  flex: 1;
-  width: 100%;
-  height: 100%;
-  padding:
-    calc(env(safe-area-inset-top, 0px) + 28px)
-    calc(env(safe-area-inset-right, 0px) + 40px)
-    calc(env(safe-area-inset-bottom, 0px) + 28px)
-    calc(env(safe-area-inset-left, 0px) + 40px);
+.nav-links {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  cursor: pointer;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
 }
 
-.inner-shell {
+.nav-links a:hover,
+.nav-links a.active { color: var(--ink-primary); }
+
+/* Container */
+.container {
   width: 100%;
-  max-width: 36rem;
-  height: 100%;
+  max-width: 68ch;
   margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  padding: clamp(36px, 7vh, 84px) clamp(20px, 5vw, 40px) 96px;
 }
 
-.prose-tri-band {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
+.prose-column { max-width: 55ch; margin: 0 auto; }
+
+/* Threshold (/) */
+.archival-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 16px;
 }
 
-.prose-band-outer {
-  flex: 1 1 0;
-  min-height: 15dvh;
-}
-
-.prose-band-middle {
-  flex: 0 0 52dvh;
-  width: 100%;
-  max-width: 100%;
-  height: 52dvh;
-  margin: auto 0;
-  padding-top: 2px;
-  padding-right: 2px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  touch-action: pan-y;
-  -webkit-mask-image: none;
-  mask-image: none;
-  opacity: 1;
-}
-
-.prose-band-middle.has-scrolled-top,
-.prose-band-middle.has-more-bottom,
-.prose-band-middle.has-scrolled-top.has-more-bottom,
-.prose-band-middle.has-scrolled-top:not(.has-more-bottom),
-.prose-band-middle:not(.has-scrolled-top).has-more-bottom {
-  -webkit-mask-image: none;
-  mask-image: none;
-  opacity: 1;
-}
-
-.prose-band-middle::-webkit-scrollbar {
-  display: none;
-}
-
-.prose-band-middle .prose-sheet {
-  width: 100%;
-  max-width: 100%;
-  padding: 2px 0 18px;
-}
-
-.prose-band-middle .ix {
-  margin-top: 4px;
-}
-
-.prose-sheet {
-  width: 100%;
-  max-width: 100%;
-  font-family: var(--font-body);
-  font-size: 0.96875rem;
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 1.78;
-  color: var(--text-muted);
-  text-align: left;
-  font-variant-numeric: tabular-nums;
-}
-
-.prose-sheet strong {
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
   font-weight: 500;
-  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  line-height: 1.12;
+  margin: 0 0 10px;
 }
 
-.prose-sheet em {
+.hero-subtitle {
+  font-family: var(--font-serif);
   font-style: italic;
-  color: var(--text-muted);
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+  color: var(--ink-muted);
+  margin: 0 0 36px;
 }
 
-.prose-sheet p {
-  width: 100%;
-  text-align: left;
-  margin: 0 0 1.45rem;
-  color: var(--text-muted);
+.epigraph {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--ink-primary);
+  border-left: 2px solid var(--accent-gold);
+  padding-left: 20px;
+  margin: 0 0 40px;
 }
 
-.prose-sheet p:last-child {
-  margin-bottom: 0;
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
 }
 
-.prose-sheet.dedication-prose p {
+.btn-primary {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid var(--accent-gold);
+  color: var(--ink-primary);
+  font-size: 0.9rem;
+  letter-spacing: 0.06em;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--accent-oxblood);
+  border-color: var(--accent-oxblood);
+}
+
+.link-subtle {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  border-bottom: 1px solid transparent;
+}
+
+.link-subtle:hover {
+  color: var(--ink-primary);
+  border-bottom-color: var(--rule);
+}
+
+/* Pre-Chapter & Prose */
+.section-heading {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 24px;
+}
+
+.body-serif {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
   line-height: 1.85;
+  color: var(--ink-primary);
 }
 
-.prose-sheet.dedication-prose .dedication-sign {
-  margin-top: 1.65rem;
+.body-serif p { margin: 0 0 1.35em; }
+
+.invocation-centered {
+  min-height: 56dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: var(--font-serif);
   font-style: italic;
+  font-size: 1.24rem;
+  line-height: 1.9;
 }
 
-.prose-sheet.no-dropcap p:first-of-type::first-letter {
-  font-family: inherit;
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-  float: none;
-  padding-top: 0;
-  padding-right: 0;
-  color: inherit;
+.signature-line {
+  margin-top: 12px;
+  font-style: italic;
+  color: var(--ink-muted);
 }
 
-.prose-sheet:not(.no-dropcap):not(.chapter-prose) p:first-of-type::first-letter {
-  font-family: var(--font-lock-clock);
-  font-size: 3.35rem;
-  font-weight: 200;
-  line-height: 0.84;
-  float: left;
-  padding-top: 4px;
-  padding-right: 12px;
-  color: var(--text-muted);
+.ledger-stamp {
+  margin-top: 44px;
+  padding-top: 16px;
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
 }
 
-/* ==========================================================================
-   CHAPTER PROSE (TWO-FINGER PINCH-ZOOMABLE) & LOCK-SCREEN DROP CAP
-   ========================================================================== */
-.prose-band-middle.is-chapter-band {
-  overflow: auto;
-  touch-action: pan-x pan-y;
+.continue-link {
+  display: inline-block;
+  margin-top: 32px;
+  font-size: 0.92rem;
+  letter-spacing: 0.05em;
+  color: var(--accent-gold);
 }
 
-.prose-sheet.chapter-prose,
-.chapter-prose {
-  --chapter-zoom: 1;
-  width: 100%;
-  max-width: 100%;
-  margin: 0;
-  font-family: var(--font-body);
-  font-size: calc(1rem * var(--chapter-zoom));
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 1.82;
-  color: var(--text-muted);
-  text-align: left;
-  font-variant-numeric: tabular-nums;
+/* Contents */
+.book-group { margin-bottom: 36px; }
+.book-label {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-gold);
+  margin-bottom: 12px;
 }
 
-.chapter-prose p {
-  width: 100%;
-  text-align: left;
-  margin: 0 0 calc(1.45rem * var(--chapter-zoom));
-  color: var(--text-muted);
-}
-
-.chapter-prose p:last-child {
-  margin-bottom: 0;
-}
-
-.chapter-prose p:first-of-type::first-letter {
-  font-family: var(--font-lock-clock);
-  float: left;
-  font-size: calc(3.6rem * var(--chapter-zoom));
-  font-weight: 200;
-  line-height: 0.82;
-  padding-right: calc(0.55rem * var(--chapter-zoom));
-  padding-top: 3px;
-  color: var(--text-muted);
-}
-
-/* ==========================================================================
-   CHAPTER LIST (MATCHED TO SITE BODY FONT & WEIGHT)
-   ========================================================================== */
-.ix {
-  width: 100%;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  border-top: 0.5px solid var(--border);
-  font-family: var(--font-body);
-  font-variant-numeric: tabular-nums;
-}
-
-.ix li {
+.toc-item {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 18px;
-  min-height: 50px;
-  padding: 13px 12px;
-  border-bottom: 0.5px solid var(--border-subtle);
-  font-family: var(--font-body);
-  font-size: 0.96875rem;
-  font-weight: 300;
-  letter-spacing: -0.01em;
-  line-height: 1.78;
-  color: var(--text-muted);
+  align-items: baseline;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
   cursor: pointer;
-  touch-action: manipulation;
-  border-radius: 6px;
-  transition:
-    background-color 0.16s ease,
-    color 0.16s ease,
-    transform 0.18s var(--sheet-ease);
 }
 
-@media (hover: hover) {
-  .ix li:hover {
-    background: var(--sheet-hover);
-    color: var(--text-ink);
-  }
+.toc-item:hover .toc-title { color: var(--accent-gold); }
+.toc-setting { font-size: 0.85rem; color: var(--ink-muted); font-style: italic; }
+
+/* Archive Artifacts */
+.archive-block {
+  background: var(--bg-surface);
+  border: 1px solid var(--rule);
+  padding: 24px;
+  margin-bottom: 28px;
 }
 
-.ix li:active {
-  background: var(--sheet-active);
-  color: var(--text-ink);
-  transform: scale(0.992);
+.index-card {
+  position: relative;
+  background: #EAE2D3;
+  color: #231D19;
+  padding: 24px 26px;
+  border: 1px solid rgba(35, 29, 25, 0.25);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.65;
 }
 
-.ix li .chapter-signet {
+.index-card::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
   width: 8px;
   height: 8px;
-  border-radius: 999px;
-  border: 1.25px solid var(--text-muted);
-  background-color: transparent;
-  opacity: 0.88;
-  display: inline-block;
-  flex-shrink: 0;
-  transition:
-    background-color 0.22s var(--sheet-ease),
-    border-color 0.22s var(--sheet-ease),
-    transform 0.22s var(--sheet-ease),
-    opacity 0.22s var(--sheet-ease);
+  border-radius: 50%;
+  background: rgba(35, 29, 25, 0.28);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
 }
 
-.ix li.is-read .chapter-signet {
-  border-color: var(--text-ink);
-  background-color: var(--text-ink);
-  opacity: 1;
-  transform: scale(1.06);
+.card-row {
+  display: grid;
+  grid-template-columns: 12ch 1fr;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px dashed rgba(35, 29, 25, 0.22);
 }
 
-/* ==========================================================================
-   DESKTOP WIDER MARGINS & PROPORTIONS
-   ========================================================================== */
-@media (min-width: 760px) {
-  .home-screen.cover-view {
-    padding:
-      calc(env(safe-area-inset-top, 0px) + 32px)
-      calc(env(safe-area-inset-right, 0px) + 96px)
-      calc(env(safe-area-inset-bottom, 0px) + 32px)
-      calc(env(safe-area-inset-left, 0px) + 96px);
-    align-items: center;
-    justify-content: center;
-  }
+.card-margin-note {
+  margin-top: 14px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--accent-oxblood);
+}
 
-  .home-screen.cover-view .cover-artwork-frame {
-    max-width: min(68vw, 29rem);
-    max-height: 86dvh;
-  }
+/* In-Chapter Scene Break */
+.chapter-meta-label {
+  font-size: 0.78rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 8px;
+}
 
-  .page,
-  .inner-view {
-    padding-left: calc(env(safe-area-inset-left, 0px) + 96px);
-    padding-right: calc(env(safe-area-inset-right, 0px) + 96px);
-  }
+.chapter-dateline {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--ink-muted);
+  margin: 0 0 28px;
+}
 
-  .title-sheet,
-  .inner-shell {
-    max-width: 36rem;
-  }
+hr.scene-break {
+  border: 0;
+  margin: 28px 0;
+  text-align: center;
+}
 
-  .title-main {
-    font-size: clamp(3.75rem, 6.2vw, 5.25rem);
-  }
-
-  .title-subtitle {
-    font-size: 1.125rem;
-  }
-
-  .title-by {
-    font-size: 1.0625rem;
-  }
-
-  .title-author {
-    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  }
-
-  .notice-heading {
-    font-size: clamp(2.1rem, 3.4vw, 2.85rem);
-  }
-
-  .prose-sheet {
-    font-size: 0.98rem;
-    line-height: 1.8;
-  }
-
-  .prose-sheet:not(.no-dropcap):not(.chapter-prose) p:first-of-type::first-letter {
-    font-size: 3.45rem;
-  }
-
-  .ix li {
-    font-size: 0.98rem;
-    line-height: 1.8;
-    min-height: 48px;
-    padding: 12px 12px;
-  }
+hr.scene-break::before {
+  content: "·  ·  ·";
+  letter-spacing: 0.35em;
+  color: var(--accent-gold);
+  font-size: 1rem;
 }
 </style>
 </head>
 <body>
 
-<div class="stage" id="stage">
-  <div class="sheet-stack" id="sheetStack">
-    <section class="face face-current settled" id="faceCurrent" aria-live="polite">
-      <div class="home-screen cover-view" id="homeTrigger" role="button" tabindex="0" aria-label="Enter Or So She Thought">
-        <div class="cover-artwork-frame">
-          <img class="cover-artwork-img" id="coverArtworkImg" src="Apparently (1).png" alt="Or So She Thought — So Apparently... by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
-        </div>
-      </div>
-    </section>
-    <div class="dim-scrim" id="dimScrim" aria-hidden="true"></div>
-    <section class="face face-incoming face-hidden" id="faceIncoming" aria-hidden="true"></section>
+<nav class="site-nav" aria-label="Primary">
+  <a class="brand-mark" href="#/">Norwyn Archive</a>
+  <div class="nav-links">
+    <a href="#read" id="navRead">Read</a>
+    <a href="#/contents" id="navContents">Contents</a>
+    <a href="#/archive" id="navArchive">Archive</a>
+    <a href="#/colophon" id="navColophon">Colophon</a>
   </div>
-</div>
+</nav>
+
+<main class="container" id="app" aria-live="polite"></main>
 
 <script>
-var faceCurrent = document.getElementById('faceCurrent');
-var faceIncoming = document.getElementById('faceIncoming');
-var dimScrim = document.getElementById('dimScrim');
-var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+const BOOKMARK_KEY = 'norwyn_archive_last_chapter_v1';
 
-var isTurning = false;
-var turnTimer = null;
-var snapBackTimer = null;
-var lastPrimaryTapTime = 0;
-
-var chapterZoomScale = 1;
-var MIN_CHAPTER_ZOOM = 0.85;
-var MAX_CHAPTER_ZOOM = 2.2;
-var pinchState = null;
-
-var activeEra = 'elisabeta';
-var THIRTY_SECONDS_MS = 30 * 1000;
-var chapterReadTimer = null;
-var READ_STORAGE_KEY = 'or_so_she_thought_read_chapters_v1';
-var memoryReadFallback = [];
-
-var SLIDE_COUNT = 4;
-var CHAPTER_LIST_SLIDE_INDEX = 3;
-var DEFAULT_SHEET_MS = 440;
-
-var matchedCoverHex = null;
-
-function clampByte(n){
-  return Math.max(0, Math.min(255, Math.round(n)));
-}
-
-function rgbToHex(r, g, b){
-  return '#' + [r, g, b].map(function(v){
-    var h = clampByte(v).toString(16);
-    return h.length === 1 ? '0' + h : h;
-  }).join('').toUpperCase();
-}
-
-function shiftHexTone(r, g, b, delta){
-  return rgbToHex(r + delta, g + delta, b + delta);
-}
-
-function applyCoverTone(hex, r, g, b){
-  matchedCoverHex = hex;
-  document.documentElement.style.setProperty('--bg-cover', hex);
-  if(typeof r === 'number' && typeof g === 'number' && typeof b === 'number'){
-    var topHex = shiftHexTone(r, g, b, 9);
-    var botHex = shiftHexTone(r, g, b, -12);
-    document.documentElement.style.setProperty(
-      '--cover-texture',
-      'linear-gradient(180deg, ' + topHex + ' 0%, ' + hex + ' 55%, ' + botHex + ' 100%)'
-    );
-  } else {
-    document.documentElement.style.setProperty('--cover-texture', 'none');
-  }
-  if(currentView && currentView.type === 'cover'){
-    syncViewChrome(currentView);
-  }
-}
-
-function sampleCoverImageTone(imgEl){
-  if(!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
-  try {
-    var canvas = document.createElement('canvas');
-    var w = Math.min(64, imgEl.naturalWidth);
-    var h = Math.min(64, imgEl.naturalHeight);
-    canvas.width = w;
-    canvas.height = h;
-    var ctx = canvas.getContext('2d');
-    if(!ctx) return;
-    ctx.drawImage(imgEl, 0, 0, w, h);
-    var data = ctx.getImageData(0, 0, w, h).data;
-    var sumR = 0, sumG = 0, sumB = 0, count = 0;
-
-    for(var y = 0; y < h; y++){
-      for(var x = 0; x < w; x++){
-        var onBorder = (x < 3 || x >= w - 3 || y < 3 || y >= h - 3);
-        if(!onBorder) continue;
-        var idx = (y * w + x) * 4;
-        var a = data[idx + 3];
-        if(a < 20) continue;
-        sumR += data[idx];
-        sumG += data[idx + 1];
-        sumB += data[idx + 2];
-        count++;
-      }
-    }
-
-    if(count > 0){
-      var avgR = sumR / count;
-      var avgG = sumG / count;
-      var avgB = sumB / count;
-      applyCoverTone(rgbToHex(avgR, avgG, avgB), avgR, avgG, avgB);
-    }
-  } catch(e){}
-}
-
-function bindCoverToneSampler(root){
-  var scope = root || faceCurrent;
-  var img = scope ? scope.querySelector('.cover-artwork-img') : null;
-  if(!img) return;
-  if(img.complete && img.naturalWidth > 0){
-    sampleCoverImageTone(img);
-  } else {
-    img.addEventListener('load', function(){
-      sampleCoverImageTone(img);
-    }, { once: true });
-  }
-}
-
-var TITLE_PAGE = {
-  title: 'SO APPARENTLY...',
-  subtitle: 'A PERSONAL ACCOUNT',
-  byLabel: 'By',
-  author: 'ELIZABETA ECATERINA'
-};
-
-var COPYRIGHT_NOTICE = {
-  heading: '',
-  paragraphs: [
-    '<strong>Fictional author:</strong> Elizabeta Ecaterina',
-    '<strong>Created and written by:</strong> Queen Usman',
-    'Copyright © 2026 Queen Usman',
-    'All rights reserved.',
-    'No part of this publication may be reproduced, distributed, transmitted, republished, stored in a retrieval system, or adapted in any form or by any means, whether electronic, mechanical, photocopying, recording or otherwise, without prior written permission from the copyright owner, except for brief quotations used in reviews, criticism or other uses permitted by applicable copyright law.',
-    'This is a work of fiction. Elizabeta Ecaterina is a fictional character. Norwyn, its history, institutions, places, characters and events are fictional creations. Any resemblance to actual persons, living or dead, or to actual events is coincidental.',
-    'First digital publication, 2026.',
-    'Published independently by Queen Usman.'
-  ]
-};
-
-var DEDICATION_PAGE = {
-  heading: '',
-  stanzas: [
-    [
-      'For Lucian Fletcher.'
-    ],
-    [
-      'You said once that I never just say it. You had been listening for a month.'
-    ],
-    [
-      'I\'m saying it here, the only way I know how, which is sideways, with the door left open.'
-    ],
-    [
-      'There is a pencil in my pocket, worn down to a stub. It\'s the good one. I have never told anyone how I came by it and I never will, because it is the one thing I own that was given to me without a single question attached.'
-    ],
-    [
-      'I think about your hands more than I should. The knuckles, the plaster across two of them that you wouldn\'t explain, the way they went careful around anything that mattered. I have watched hands do a great many things in my life, and none of them ever made me forget to breathe over a footnote.'
-    ],
-    [
-      'A chair mended so cleanly that only the colour showed. A stove lit while I looked the other way. A frame built to the height of my elbow, for someone shorter than you, by someone who never asked me to notice. I noticed. I have noticed everything since. You taught me to look at the back of a thing, where the holding is done, and now I can\'t stop, and I find it everywhere, and every time it is you.'
-    ],
-    [
-      'You asked what I would do with a day entirely my own. I gave you a well-shaped answer and you were kind enough not to catch me out. Here is the true one. I would spend it badly, laughing at a lump of wool, with you beside me pretending to be wounded by it. I wouldn\'t call it anything.'
-    ],
-    [
-      'I told you I didn\'t know, and you said that was good, because it was true. So let this be true too. I didn\'t know what it was. I know now.'
-    ],
-    [
-      'The wall hasn\'t leaned. Neither have I, not anymore. I stand the way I was taught to carry weight, low, against the hip, and the hip does the work.'
-    ],
-    [
-      'For the one who lit the stove and never turned round.'
-    ]
+const ARCHIVE_DATA = {
+  fileCode: 'ROYAL HOUSEHOLD FILE NO. 34-B (WITHDRAWN)',
+  title: 'OR SO SHE THOUGHT',
+  subtitle: 'A Personal Account by Elisabeta of Norwyn',
+  epigraph: '“Measure the wood while it is still in the yard, count the stitches on the underside of the seam, and never mistake a quiet door for an open one.”',
+  provenanceNote: 'Recovered from household papers bundled without index tags; arranged in sequence where ledger dates allowed.',
+  dedication: [
+    'For Lucian Fletcher.',
+    'You said once that I never just say it. You had been listening for a month.',
+    'I’m saying it here, the only way I know how, which is sideways, with the door left open.',
+    'For the one who lit the stove and never turned round.'
   ],
-  signature: 'Elisabeta...'
-};
-
-var MATTER_PARAGRAPHS = [
-  'I cannot leave a room without going back for something. Gloves, usually. A pen, a book, once an entire sentence I had meant to say to someone and realised on the stairs I had left behind with them. It is the most reliable thing I know about myself, so it seems the right place to start.',
-  'The next most reliable thing is that I always knew what I was going to be. Not the way other girls know they will be a doctor or a sailor, with the freedom to change their minds. Other girls were allowed to be wrong about a person, and wrong again the following spring, and to call that growing up. They could fall for the wrong man, regret it, and be forgiven by lunchtime. Nobody expected them to get it right the first time, or to get it right on behalf of a kingdom.',
-  'Mine arrived as a fact, around the age when I was still learning that fire was hot, and it was delivered kindly, usually over cake. <em>You will be Queen one day, Elisabeta.</em> Norwyn had arranged itself around that sentence long before I could spell my name, and because everyone I loved said it so easily, I took it in as naturally as my name. It was simply what the day was like. I never thought to ask what else had been decided, because everything I had asked about so far had turned out to be in good hands.',
-  'I was happy. I was loved by people who were good at it. I was protected, fed, taught, forgiven. Anyone looking for a girl with grounds for complaint would have walked straight past me, and I would have walked straight past myself.',
-  'That was the trouble. It is hard to say something is missing when you are standing in a room full of everything. I tried it privately a few times, and even in my own head it sounded like asking for a second dessert. So I stopped trying, and I became very good at the life I had been handed. I arrived on time. I remembered names. I learned to hold my face in a way people called composed, and I took the word as a compliment, though I think now it was only an accurate description of someone who had stopped saying things.',
-  'Nobody told me to keep quiet. I simply noticed early that agreeing was easier and that everyone seemed so pleased when I did. Every yes was small and reasonable, and each one was mine, which is what made it so hard to object to later. After a while there was nothing in particular I was holding back, because I was no longer sure what it would have been. Or I was sure, and it had nowhere to go, which in company comes to the same thing.',
-  'The worst of it was that I could not tell, for years, which of my wishes were my own. I had been so well taught to want what was good for the kingdom that wanting anything else felt like a mistake in my arithmetic. When I did want something, I checked it against what I was supposed to want, and the one that lost was always the one I had found on my own.',
-  'I am twenty-eight, and only recently have I understood how much of what I believed about my life I never checked. Not the large things. The small, solid ones I stood on every day without looking down: what people meant, what they left unsaid, what I wanted as opposed to what I had agreed to want.',
-  'Nothing terrible happened to change that. I would almost prefer it had. A terrible thing at least has the decency to announce itself.',
-  'What happened was quieter, and I have never said it aloud. It had a person in it, as the quiet things usually do. I had simply been brought up to understand that, for me, it could not be allowed to. I was grateful for it. I am still grateful, which is part of what makes it so difficult to say.',
-  'Apparently there was rather a lot I had left behind, and at least one sentence I never went back for.'
-];
-
-var currentView = { type: 'cover' };
-
-function applyChapterZoom(scale, container){
-  var clamped = Math.max(MIN_CHAPTER_ZOOM, Math.min(MAX_CHAPTER_ZOOM, scale));
-  chapterZoomScale = clamped;
-  var root = container || faceCurrent;
-  var proseEl = root ? root.querySelector('.chapter-prose') : null;
-  if(proseEl){
-    proseEl.style.setProperty('--chapter-zoom', clamped.toFixed(3));
-  }
-}
-
-function getTouchDistance(t1, t2){
-  var dx = t1.clientX - t2.clientX;
-  var dy = t1.clientY - t2.clientY;
-  return Math.sqrt(dx * dx + dy * dy);
-}
-
-function syncViewChrome(view){
-  var coverTone = matchedCoverHex || getComputedStyle(document.documentElement).getPropertyValue('--bg-cover').trim() || '#C7B8A8';
-  var bgHex = (view && view.type === 'cover') ? coverTone : '#DFD1C2';
-  if(themeColorMeta){
-    themeColorMeta.setAttribute('content', bgHex);
-  }
-  document.documentElement.style.backgroundColor = bgHex;
-  document.body.style.backgroundColor = bgHex;
-}
-
-function esc(s){
-  return String(s).replace(/[&<>"]/g, function(c){
-    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];
-  });
-}
-
-function formatProseHtml(text){
-  return esc(text)
-    .replace(/&lt;strong&gt;/g, '<strong>')
-    .replace(/&lt;\/strong&gt;/g, '</strong>')
-    .replace(/&lt;em&gt;/g, '<em>')
-    .replace(/&lt;\/em&gt;/g, '</em>');
-}
-
-var ERA_CHAPTERS = {
-  elisabeta: [
+  dedicationSign: 'Elisabeta...',
+  ledgerStamp: 'Transcribed from three blue-ruled Norwyn Archive ledgers · First six leaves of Vol. III excised prior to recovery · Unedited text.',
+  invocation: [
+    'I cannot leave a room without going back for something. Gloves, usually. A pen, a book, once an entire sentence I had meant to say to someone and realised on the stairs I had left behind with them.',
+    'Apparently there was rather a lot I had left behind, and at least one sentence I never went back for.'
+  ],
+  invocationSign: '— Elisabeta',
+  chapters: [
     {
-      number: 'A Rather Personal Matter',
-      paragraphs: MATTER_PARAGRAPHS
-    },
-    {
+      index: 0,
+      book: 'Book I · The Structure',
       number: 'Chapter One',
-      paragraphs: [
+      title: 'The Architecture of Thought',
+      setting: 'The Palace, Autumn',
+      blocks: [
         'Along the western seawall of Norwyn, dusk arrived before the lanterns were lit—gray salt mist gathering against pale limestone while the harbor bells stayed silent.',
         'Princess Elisabeta stood where the wind off the sound met the courtyard wall, noticing how every gesture she made had already been rehearsed for her long before she stepped into the room.',
-        'Below the stone parapet, the tide turned slowly against the pilings, carrying the damp scent of kelp and old timber toward the upper garden.'
+        '---',
+        'Inside the small study, the ledger lay open beside an unlit lamp, waiting for a figure that had not yet been reconciled.'
       ]
     },
     {
+      index: 1,
+      book: 'Book I · The Structure',
       number: 'Chapter Two',
-      paragraphs: [
+      title: 'What Was Decided Over Cake',
+      setting: 'The Upper Gallery, Morning',
+      blocks: [
         'In Norwyn, expectation rarely raised its voice; it simply waited until you agreed with it.',
-        'Elisabeta knew the exact pause required before answering a minister’s question, and the exact stillness expected when a decision had already been made in her name.',
-        'Even in quiet conversations, each phrase felt measured for how it would read in the morning dispatch rather than how it sounded across the table.'
+        'Elisabeta knew the exact pause required before answering a minister’s question, and the exact stillness expected when a decision had already been made in her name.'
       ]
-    },
-    {
-      number: 'Chapter Three',
-      paragraphs: [
-        'Beneath the cedar drawer in her upper study lay pages written without seal or date—sentences she had drafted to test whether her own thoughts sounded real outside her head.',
-        'Some lines broke off mid-thought where footsteps passed along the gallery outside, leaving unanswered questions resting beside half-finished sketches.'
-      ]
-    },
-    {
-      number: 'Chapter Four',
-      paragraphs: [
-        'Around the long oak table, voices spoke of continuity and poise as if the two were inseparable.',
-        'Elisabeta watched Queen Ecaterina and Alexandru weigh every implication, feeling the quiet boundary shifting between obedience and clarity.',
-        'No one raised a hand or raised a tone, yet every silence carried its own weight across the polished wood.'
-      ]
-    },
-    {
-      number: 'Chapter Five',
-      paragraphs: [
-        'When the room finally emptied and only the harbor tide answered below the terrace, Elisabeta realized a choice did not need a spectacle to be irreversible.',
-        'She closed the tall casement against the evening chill and kept her own counsel for the first time without looking back.'
-      ]
-    },
-    { number: 'Chapter Six', paragraphs: ['Chapter Six text goes here.'] },
-    { number: 'Chapter Seven', paragraphs: ['Chapter Seven text goes here.'] },
-    { number: 'Chapter Eight', paragraphs: ['Chapter Eight text goes here.'] },
-    { number: 'Chapter Nine', paragraphs: ['Chapter Nine text goes here.'] },
-    { number: 'Chapter Ten', paragraphs: ['Chapter Ten text goes here.'] },
-    { number: 'Chapter Eleven', paragraphs: ['Chapter Eleven text goes here.'] },
-    { number: 'Chapter Twelve', paragraphs: ['Chapter Twelve text goes here.'] },
-    { number: 'Chapter Thirteen', paragraphs: ['Chapter Thirteen text goes here.'] },
-    { number: 'Chapter Fourteen', paragraphs: ['Chapter Fourteen text goes here.'] },
-    { number: 'Chapter Fifteen', paragraphs: ['Chapter Fifteen text goes here.'] },
-    { number: 'Chapter Sixteen', paragraphs: ['Chapter Sixteen text goes here.'] },
-    { number: 'Chapter Seventeen', paragraphs: ['Chapter Seventeen text goes here.'] },
-    { number: 'Chapter Eighteen', paragraphs: ['Chapter Eighteen text goes here.'] },
-    { number: 'Chapter Nineteen', paragraphs: ['Chapter Nineteen text goes here.'] },
-    { number: 'Chapter Twenty', paragraphs: ['Chapter Twenty text goes here.'] },
-    { number: 'Chapter Twenty-One', paragraphs: ['Chapter Twenty-One text goes here.'] },
-    { number: 'Chapter Twenty-Two', paragraphs: ['Chapter Twenty-Two text goes here.'] },
-    { number: 'Chapter Twenty-Three', paragraphs: ['Chapter Twenty-Three text goes here.'] },
-    { number: 'Chapter Twenty-Four', paragraphs: ['Chapter Twenty-Four text goes here.'] },
-    { number: 'Chapter Twenty-Five', paragraphs: ['Chapter Twenty-Five text goes here.'] },
-    { number: 'Chapter Twenty-Six', paragraphs: ['Chapter Twenty-Six text goes here.'] },
-    { number: 'Chapter Twenty-Seven', paragraphs: ['Chapter Twenty-Seven text goes here.'] },
-    { number: 'Chapter Twenty-Eight', paragraphs: ['Chapter Twenty-Eight text goes here.'] },
-    { number: 'Chapter Twenty-Nine', paragraphs: ['Chapter Twenty-Nine text goes here.'] },
-    { number: 'Chapter Thirty', paragraphs: ['Chapter Thirty text goes here.'] }
-  ]
+    }
+  ],
+  chronology: [
+    { year: 'Year 1', event: 'Birth recorded in the household register; first mention of succession.' },
+    { year: 'Childhood', event: 'Lessons in composition, composure, and household duty.' },
+    { year: 'The Schoolhouse', event: 'Quiet years of observation and unasked questions.' }
+  ],
+  formCard: {
+    code: 'FORM 14-C · SUPPLIER ELIGIBILITY REVIEW',
+    fields: [
+      ['REGISTRY NO.', 'NW-14C-089'],
+      ['TRADE CLASS', 'TIMBER & JOINERY'],
+      ['STATUS', 'UNDER REVIEW'],
+      ['SIGNATORY', 'CLERK OF WORKS']
+    ],
+    marginNote: 'Closes the thirtieth day.'
+  },
+  missingLeavesNote: 'Six leaves excised prior to acquisition from Volume III. No marginalia survives on the stubs.'
 };
 
-function getReadChapters(){
+function getLastChapterIndex() {
   try {
-    var raw = localStorage.getItem(READ_STORAGE_KEY);
-    if(raw){
-      var parsed = JSON.parse(raw);
-      if(Array.isArray(parsed)){
-        memoryReadFallback = parsed.slice();
-        return parsed;
-      }
-    }
-  } catch(e){}
-  return memoryReadFallback.slice();
+    const val = localStorage.getItem(BOOKMARK_KEY);
+    const parsed = val !== null ? parseInt(val, 10) : 0;
+    return isNaN(parsed) ? 0 : Math.max(0, Math.min(ARCHIVE_DATA.chapters.length - 1, parsed));
+  } catch (e) {
+    return 0;
+  }
 }
 
-function setReadChapters(list){
-  memoryReadFallback = list.slice();
+function setLastChapterIndex(idx) {
   try {
-    localStorage.setItem(READ_STORAGE_KEY, JSON.stringify(list));
-  } catch(e){}
+    localStorage.setItem(BOOKMARK_KEY, String(idx));
+  } catch (e) {}
 }
 
-function isChapterRead(chapterId){
-  return getReadChapters().indexOf(chapterId) !== -1;
-}
-
-function syncSignetDomForChapter(chapterId){
-  var li = faceCurrent.querySelector('.ix li[data-chapter-id="' + chapterId.replace(/"/g, '&quot;') + '"]');
-  if(li){
-    li.classList.add('is-read');
-    var signet = li.querySelector('.chapter-signet');
-    if(signet) signet.setAttribute('aria-label', 'Read');
-  }
-}
-
-function markChapterAsRead(chapterId){
-  var list = getReadChapters();
-  if(list.indexOf(chapterId) === -1){
-    list.push(chapterId);
-    setReadChapters(list);
-  }
-  syncSignetDomForChapter(chapterId);
-}
-
-function startThirtySecondReadTimer(chapterId){
-  clearTimeout(chapterReadTimer);
-  chapterReadTimer = null;
-  if(!chapterId || isChapterRead(chapterId)) return;
-  chapterReadTimer = setTimeout(function(){
-    markChapterAsRead(chapterId);
-  }, THIRTY_SECONDS_MS);
-}
-
-function updateMiddleBandFade(middleEl){
-  if(!middleEl) return;
-  middleEl.style.opacity = '1';
-  middleEl.style.webkitMaskImage = 'none';
-  middleEl.style.maskImage = 'none';
-}
-
-function bindMiddleBandScroll(container){
-  var middleEl = (container || faceCurrent).querySelector('.prose-band-middle');
-  if(!middleEl) return;
-  middleEl.scrollTop = 0;
-  updateMiddleBandFade(middleEl);
-  middleEl.addEventListener('scroll', function(){
-    updateMiddleBandFade(middleEl);
-  }, {passive: true});
-}
-
-function getActiveMiddleBand(){
-  return faceCurrent.querySelector('.prose-band-middle');
-}
-
-function isScrollableView(view){
-  if(!view) return false;
-  if(view.type === 'chapter') return true;
-  if(view.type === 'slide'){
-    return view.index === 1 || view.index === 2 || view.index === CHAPTER_LIST_SLIDE_INDEX;
-  }
-  return false;
-}
-
-function buildProseTriBandHtml(paragraphs, opts){
-  var options = opts || {};
-  var classes = ['prose-sheet'];
-  if(options.noDropcap) classes.push('no-dropcap');
-  if(options.isChapter) classes.push('chapter-prose');
-  var middleClass = options.isChapter ? 'prose-band-middle is-chapter-band' : 'prose-band-middle';
-  var headingHtml = options.heading
-    ? '<h2 class="notice-heading">' + esc(options.heading) + '</h2>'
-    : '';
-  var bodyHtml = (paragraphs || []).map(function(p){
-    return '<p>' + formatProseHtml(p) + '</p>';
+function renderChapterProse(blocks) {
+  return blocks.map(block => {
+    if (block.trim() === '---') {
+      return '<hr class="scene-break" aria-hidden="true">';
+    }
+    return `<p>${block}</p>`;
   }).join('');
-  return (
-    '<div class="prose-tri-band">' +
-      '<div class="prose-band-outer" aria-hidden="true"></div>' +
-      '<div class="' + middleClass + '">' +
-        headingHtml +
-        '<div class="' + classes.join(' ') + '">' + bodyHtml + '</div>' +
-      '</div>' +
-      '<div class="prose-band-outer" aria-hidden="true"></div>' +
-    '</div>'
-  );
 }
 
-function buildDedicationTriBandHtml(dedication){
-  var headingHtml = dedication.heading
-    ? '<h2 class="notice-heading">' + esc(dedication.heading) + '</h2>'
-    : '';
-  var stanzasHtml = (dedication.stanzas || []).map(function(lines){
-    return '<p>' + lines.map(function(line){
-      return formatProseHtml(line);
-    }).join('<br>') + '</p>';
-  }).join('');
-  var signatureHtml = dedication.signature
-    ? '<p class="dedication-sign">' + esc(dedication.signature) + '</p>'
-    : '';
-  return (
-    '<div class="prose-tri-band">' +
-      '<div class="prose-band-outer" aria-hidden="true"></div>' +
-      '<div class="prose-band-middle">' +
-        headingHtml +
-        '<div class="prose-sheet no-dropcap dedication-prose">' +
-          stanzasHtml +
-          signatureHtml +
-        '</div>' +
-      '</div>' +
-      '<div class="prose-band-outer" aria-hidden="true"></div>' +
-    '</div>'
-  );
-}
+function renderRoute() {
+  const hash = window.location.hash || '#/';
+  const app = document.getElementById('app');
 
-function buildListTriBandHtml(innerListHtml){
-  return (
-    '<div class="prose-tri-band">' +
-      '<div class="prose-band-outer" aria-hidden="true"></div>' +
-      '<div class="prose-band-middle">' +
-        innerListHtml +
-      '</div>' +
-      '<div class="prose-band-outer" aria-hidden="true"></div>' +
-    '</div>'
-  );
-}
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
 
-function renderDotsHtml(activeIndex, total){
-  var items = [];
-  for(var i = 0; i < total; i++){
-    items.push('<i' + (i === activeIndex ? ' class="on"' : '') + ' data-dot="' + i + '" aria-label="Page ' + (i + 1) + '"></i>');
-  }
-  return '<div class="dots" aria-label="Page indicators">' + items.join('') + '</div>';
-}
-
-function renderViewHtml(view){
-  if(view.type === 'cover'){
-    return (
-      '<div class="home-screen cover-view" id="homeTrigger" role="button" tabindex="0" aria-label="Enter Or So She Thought">' +
-        '<div class="cover-artwork-frame">' +
-          '<img class="cover-artwork-img" src="Apparently (1).png" alt="Or So She Thought — So Apparently... by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">' +
-        '</div>' +
-      '</div>'
-    );
-  }
-
-  if(view.type === 'slide'){
-    var idx = view.index || 0;
-
-    if(idx === 0){
-      return (
-        '<div class="page">' +
-          '<div class="inner-shell">' +
-            '<div class="prose-tri-band">' +
-              '<div class="prose-band-outer" aria-hidden="true"></div>' +
-              '<div class="prose-band-middle">' +
-                '<div class="title-sheet">' +
-                  '<div class="title-top-group">' +
-                    '<h1 class="title-main">' + esc(TITLE_PAGE.title) + '</h1>' +
-                    '<p class="title-subtitle">' + esc(TITLE_PAGE.subtitle) + '</p>' +
-                  '</div>' +
-                  '<div class="title-bottom-group">' +
-                    '<p class="title-by">' + esc(TITLE_PAGE.byLabel) + '</p>' +
-                    '<p class="title-author">' + esc(TITLE_PAGE.author) + '</p>' +
-                  '</div>' +
-                '</div>' +
-              '</div>' +
-              '<div class="prose-band-outer" aria-hidden="true"></div>' +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        renderDotsHtml(0, SLIDE_COUNT)
-      );
-    }
-
-    if(idx === 1){
-      return (
-        '<div class="page">' +
-          '<div class="inner-shell">' +
-            buildProseTriBandHtml(COPYRIGHT_NOTICE.paragraphs, {
-              heading: COPYRIGHT_NOTICE.heading,
-              noDropcap: true
-            }) +
-          '</div>' +
-        '</div>' +
-        renderDotsHtml(1, SLIDE_COUNT)
-      );
-    }
-
-    if(idx === 2){
-      return (
-        '<div class="page">' +
-          '<div class="inner-shell">' +
-            buildDedicationTriBandHtml(DEDICATION_PAGE) +
-          '</div>' +
-        '</div>' +
-        renderDotsHtml(2, SLIDE_COUNT)
-      );
-    }
-
-    var eraChapters = ERA_CHAPTERS[activeEra] || ERA_CHAPTERS.elisabeta;
-    var chaptersListHtml =
-      '<ul class="ix">' + eraChapters.map(function(ch, cIdx){
-        var chapterId = activeEra + ':' + ch.number;
-        var isRead = isChapterRead(chapterId);
-        return (
-          '<li class="' + (isRead ? 'is-read' : '') + '" data-chapter-index="' + cIdx + '" data-chapter-id="' + esc(chapterId) + '">' +
-            '<span>' + esc(ch.number) + '</span>' +
-            '<span class="chapter-signet" role="img" aria-label="' + (isRead ? 'Read' : 'Unread') + '"></span>' +
-          '</li>'
-        );
-      }).join('') + '</ul>';
-
-    return (
-      '<div class="page">' +
-        '<div class="inner-shell">' +
-          buildListTriBandHtml(chaptersListHtml) +
-        '</div>' +
-      '</div>' +
-      renderDotsHtml(3, SLIDE_COUNT)
-    );
-  }
-
-  if(view.type === 'chapter'){
-    var era = view.era || activeEra;
-    var list = ERA_CHAPTERS[era] || ERA_CHAPTERS.elisabeta;
-    var clamped = Math.max(0, Math.min(list.length - 1, view.index || 0));
-    var ch = list[clamped];
-    return (
-      '<div class="inner-view" id="chapterSurface"><div class="inner-shell">' +
-        buildProseTriBandHtml(ch.paragraphs, { isChapter: true }) +
-      '</div></div>'
-    );
-  }
-
-  return '';
-}
-
-function onViewEntered(view){
-  clearTimeout(chapterReadTimer);
-  chapterReadTimer = null;
-  pinchState = null;
-  syncViewChrome(view);
-  bindMiddleBandScroll(faceCurrent);
-
-  if(view.type === 'cover'){
-    bindCoverToneSampler(faceCurrent);
-  }
-
-  if(view.type === 'chapter'){
-    applyChapterZoom(1, faceCurrent);
-    var era = view.era || activeEra;
-    var list = ERA_CHAPTERS[era] || ERA_CHAPTERS.elisabeta;
-    var clamped = Math.max(0, Math.min(list.length - 1, view.index || 0));
-    var ch = list[clamped];
-    startThirtySecondReadTimer(era + ':' + ch.number);
-  } else {
-    chapterZoomScale = 1;
-  }
-}
-
-function getNextView(view){
-  if(view.type === 'cover'){
-    return { type: 'slide', index: 0 };
-  }
-  if(view.type === 'slide'){
-    if(view.index < SLIDE_COUNT - 1) return { type: 'slide', index: view.index + 1 };
-  }
-  return null;
-}
-
-function getPrevView(view){
-  if(view.type === 'slide'){
-    if(view.index > 0) return { type: 'slide', index: view.index - 1 };
-    return { type: 'cover' };
-  }
-  return null;
-}
-
-function resetFaceStyles(el){
-  el.classList.remove('animating');
-  el.style.transitionDuration = '';
-  el.style.transform = '';
-  el.style.opacity = '';
-  el.style.zIndex = '';
-}
-
-function cleanPreviewFace(){
-  clearTimeout(snapBackTimer);
-  snapBackTimer = null;
-  dimScrim.style.transitionDuration = '0ms';
-  dimScrim.style.opacity = '0';
-  resetFaceStyles(faceIncoming);
-  faceIncoming.classList.add('face-hidden');
-  faceIncoming.innerHTML = '';
-}
-
-function sheetNavigate(targetView, direction, opts){
-  if(!targetView || isTurning) return;
-  var options = opts || {};
-  isTurning = true;
-  activeGesture = null;
-  pinchState = null;
-  clearTimeout(turnTimer);
-  clearTimeout(snapBackTimer);
-  snapBackTimer = null;
-  clearTimeout(chapterReadTimer);
-  chapterReadTimer = null;
-
-  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var durationMs = reduced ? 180 : Math.max(220, Math.min(DEFAULT_SHEET_MS, options.durationMs || DEFAULT_SHEET_MS));
-
-  if(!options.fromInteractiveDrag){
-    faceIncoming.innerHTML = renderViewHtml(targetView);
-    resetFaceStyles(faceIncoming);
-    faceIncoming.classList.remove('face-hidden', 'settled');
-    resetFaceStyles(faceCurrent);
-    faceCurrent.classList.remove('settled');
-    bindMiddleBandScroll(faceIncoming);
-
-    var startIncoming = 'translate3d(0, 0, 0)';
-    if(!reduced){
-      if(direction === 'forward') startIncoming = 'translate3d(92%, 0, 0)';
-      else if(direction === 'backward') startIncoming = 'translate3d(-92%, 0, 0)';
-      else if(direction === 'up') startIncoming = 'translate3d(0, 92%, 0)';
-      else if(direction === 'down') startIncoming = 'translate3d(0, -92%, 0)';
-    }
-
-    faceCurrent.style.zIndex = '1';
-    dimScrim.style.zIndex = '2';
-    dimScrim.style.transitionDuration = '0ms';
-    dimScrim.style.opacity = '0';
-    faceIncoming.style.zIndex = '3';
-    faceIncoming.style.transform = startIncoming;
-    faceIncoming.style.opacity = '0.25';
-    faceCurrent.style.transform = 'translate3d(0, 0, 0)';
-    faceCurrent.style.opacity = '1';
-
-    void faceIncoming.offsetWidth;
-  } else {
-    faceCurrent.classList.remove('settled', 'animating');
-    faceIncoming.classList.remove('settled', 'animating');
-    void faceIncoming.offsetWidth;
-  }
-
-  var endOutgoing = 'translate3d(0, 0, 0)';
-  var outOpacity = '1';
-
-  if(!reduced){
-    if(direction === 'forward'){
-      endOutgoing = 'translate3d(-16%, 0, 0)';
-      outOpacity = '0.78';
-    } else if(direction === 'backward'){
-      endOutgoing = 'translate3d(16%, 0, 0)';
-      outOpacity = '0.78';
-    } else if(direction === 'up'){
-      endOutgoing = 'translate3d(0, -8%, 0)';
-      outOpacity = '0.78';
-    } else if(direction === 'down'){
-      endOutgoing = 'translate3d(0, 8%, 0)';
-      outOpacity = '0.78';
-    }
-  } else {
-    outOpacity = '0.35';
-  }
-
-  requestAnimationFrame(function(){
-    dimScrim.style.transitionDuration = durationMs + 'ms';
-    faceCurrent.style.transitionDuration = durationMs + 'ms';
-    faceIncoming.style.transitionDuration = durationMs + 'ms';
-    faceCurrent.classList.add('animating');
-    faceIncoming.classList.add('animating');
-
-    dimScrim.style.opacity = '1';
-    faceIncoming.style.transform = 'translate3d(0, 0, 0)';
-    faceIncoming.style.opacity = '1';
-    faceCurrent.style.transform = endOutgoing;
-    faceCurrent.style.opacity = outOpacity;
-  });
-
-  turnTimer = setTimeout(function(){
-    currentView = targetView;
-
-    var oldCurrent = faceCurrent;
-    var promoted = faceIncoming;
-
-    resetFaceStyles(promoted);
-    promoted.classList.remove('face-hidden');
-    promoted.classList.add('settled');
-    promoted.setAttribute('aria-live', 'polite');
-    promoted.removeAttribute('aria-hidden');
-
-    resetFaceStyles(oldCurrent);
-    oldCurrent.classList.remove('settled');
-    oldCurrent.classList.add('face-hidden');
-    oldCurrent.removeAttribute('aria-live');
-    oldCurrent.setAttribute('aria-hidden', 'true');
-    oldCurrent.innerHTML = '';
-
-    faceCurrent = promoted;
-    faceIncoming = oldCurrent;
-
-    dimScrim.style.transitionDuration = '0ms';
-    dimScrim.style.opacity = '0';
-
-    isTurning = false;
-    onViewEntered(currentView);
-  }, durationMs + 16);
-}
-
-function initReader(){
-  onViewEntered(currentView);
-}
-
-function handleTap(target, clientX){
-  if(isTurning || pinchState || !target) return false;
-  var elTarget = target.nodeType === 1 ? target : target.parentElement;
-  if(!elTarget) return false;
-
-  if(currentView.type === 'cover'){
-    sheetNavigate({ type: 'slide', index: 0 }, 'forward');
-    return true;
-  }
-
-  if(currentView.type === 'chapter'){
-    sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
-    return true;
-  }
-
-  if(currentView.type === 'slide' && currentView.index === CHAPTER_LIST_SLIDE_INDEX){
-    var listItem = elTarget.closest('.ix li');
-    if(listItem){
-      var chapterIdxAttr = listItem.getAttribute('data-chapter-index');
-      if(chapterIdxAttr !== null){
-        sheetNavigate(
-          { type: 'chapter', era: activeEra, index: parseInt(chapterIdxAttr, 10) || 0 },
-          'up'
-        );
-        return true;
-      }
-    }
-
-    if(typeof clientX === 'number' && clientX < window.innerWidth * 0.5){
-      var prevListView = getPrevView(currentView);
-      if(prevListView) sheetNavigate(prevListView, 'backward');
-      return true;
-    }
-    return false;
-  }
-
-  var dotEl = elTarget.closest('[data-dot]');
-  if(dotEl && currentView.type === 'slide'){
-    var targetIdx = parseInt(dotEl.getAttribute('data-dot'), 10);
-    if(!isNaN(targetIdx) && targetIdx !== currentView.index){
-      sheetNavigate(
-        { type: 'slide', index: targetIdx },
-        targetIdx > currentView.index ? 'forward' : 'backward'
-      );
-    }
-    return true;
-  }
-
-  if(currentView.type === 'slide' && typeof clientX === 'number'){
-    if(clientX < window.innerWidth * 0.5){
-      var prevV = getPrevView(currentView);
-      if(prevV) sheetNavigate(prevV, 'backward');
-      return true;
-    }
-    var nextV = getNextView(currentView);
-    if(nextV) sheetNavigate(nextV, 'forward');
-    return true;
-  }
-
-  return false;
-}
-
-var activeGesture = null;
-
-function beginGesture(clientX, clientY, target){
-  if(isTurning || pinchState) return;
-  if(snapBackTimer){
-    clearTimeout(snapBackTimer);
-    snapBackTimer = null;
-    resetFaceStyles(faceCurrent);
-    faceCurrent.classList.add('settled');
-    cleanPreviewFace();
-  }
-  var now = performance.now();
-  activeGesture = {
-    startX: clientX,
-    startY: clientY,
-    lastX: clientX,
-    lastY: clientY,
-    lastTime: now,
-    vx: 0,
-    target: target,
-    axisLock: null,
-    didVerticalScroll: false,
-    previewTarget: null,
-    previewDir: null
-  };
-}
-
-function trackGestureMove(clientX, clientY){
-  if(!activeGesture || isTurning || pinchState) return;
-  var g = activeGesture;
-  var now = performance.now();
-  var dt = Math.max(8, now - g.lastTime);
-  var instVx = (clientX - g.lastX) / dt;
-  g.vx = g.vx * 0.65 + instVx * 0.35;
-
-  var dx = clientX - g.startX;
-  var dy = clientY - g.startY;
-  var deltaFromLastY = clientY - g.lastY;
-  g.lastX = clientX;
-  g.lastY = clientY;
-  g.lastTime = now;
-
-  if(!g.axisLock && (Math.abs(dx) > 8 || Math.abs(dy) > 8)){
-    if(Math.abs(dx) > Math.abs(dy) * 1.25){
-      g.axisLock = 'x';
-    } else if(Math.abs(dy) >= Math.abs(dx)){
-      g.axisLock = 'y';
-    }
-  }
-
-  if(g.axisLock === 'y' && isScrollableView(currentView) && Math.abs(deltaFromLastY) > 0){
-    var middleEl = getActiveMiddleBand();
-    if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
-      middleEl.scrollTop -= deltaFromLastY;
-      updateMiddleBandFade(middleEl);
-      g.didVerticalScroll = true;
-    }
+  if (hash === '#read') {
+    const idx = getLastChapterIndex();
+    window.location.replace(`#/read/${idx}`);
     return;
   }
 
-  if(g.axisLock === 'x' && currentView.type === 'slide' && Math.abs(dx) > 10){
-    var w = Math.max(320, window.innerWidth);
-    var dir = dx < 0 ? 'forward' : 'backward';
-    var targetV = dir === 'forward' ? getNextView(currentView) : getPrevView(currentView);
+  if (hash === '#/' || hash === '#') {
+    app.innerHTML = `
+      <section class="prose-column">
+        <div class="archival-tag">${ARCHIVE_DATA.fileCode}</div>
+        <h1 class="hero-title">${ARCHIVE_DATA.title}</h1>
+        <p class="hero-subtitle">${ARCHIVE_DATA.subtitle}</p>
+        <blockquote class="epigraph">${ARCHIVE_DATA.epigraph}</blockquote>
+        <div class="action-row">
+          <a class="btn-primary" href="#/provenance">Open the Manuscript →</a>
+          <a class="link-subtle" href="#/archive">Inspect the Archive</a>
+        </div>
+      </section>
+    `;
+    return;
+  }
 
-    faceCurrent.classList.remove('settled', 'animating');
+  if (hash === '#/provenance') {
+    app.innerHTML = `
+      <section class="prose-column">
+        <h1 class="section-heading">Provenance &amp; Dedication</h1>
+        <div class="body-serif">
+          <p>${ARCHIVE_DATA.provenanceNote}</p>
+          ${ARCHIVE_DATA.dedication.map(line => `<p>${line}</p>`).join('')}
+          <p class="signature-line">${ARCHIVE_DATA.dedicationSign}</p>
+        </div>
+        <div class="ledger-stamp">${ARCHIVE_DATA.ledgerStamp}</div>
+        <a class="continue-link" href="#/invocation">Continue →</a>
+      </section>
+    `;
+    return;
+  }
 
-    if(!targetV){
-      cleanPreviewFace();
-      g.previewTarget = null;
-      g.previewDir = null;
-      var rubber = Math.sign(dx) * Math.min(48, Math.pow(Math.abs(dx), 0.72));
-      faceCurrent.style.transform = 'translate3d(' + rubber.toFixed(1) + 'px, 0, 0)';
-      return;
-    }
+  if (hash === '#/invocation') {
+    app.innerHTML = `
+      <section class="prose-column invocation-centered">
+        <div>
+          ${ARCHIVE_DATA.invocation.map(p => `<p>${p}</p>`).join('')}
+          <p class="signature-line">${ARCHIVE_DATA.invocationSign}</p>
+        </div>
+        <a class="continue-link" href="#/read/0">Begin Book I: The Structure →</a>
+      </section>
+    `;
+    return;
+  }
 
-    if(!g.previewTarget || g.previewDir !== dir){
-      g.previewTarget = targetV;
-      g.previewDir = dir;
-      faceIncoming.innerHTML = renderViewHtml(targetV);
-      resetFaceStyles(faceIncoming);
-      faceIncoming.classList.remove('face-hidden', 'settled');
-      bindMiddleBandScroll(faceIncoming);
-    }
+  if (hash === '#/contents') {
+    document.getElementById('navContents').classList.add('active');
+    const grouped = ARCHIVE_DATA.chapters.reduce((acc, ch) => {
+      acc[ch.book] = acc[ch.book] || [];
+      acc[ch.book].push(ch);
+      return acc;
+    }, {});
 
-    var progress = Math.min(1, Math.abs(dx) / w);
-    var incomingX = dir === 'forward' ? (w * 0.92 + dx * 0.92) : (-w * 0.92 + dx * 0.92);
-    var outgoingX = dx * 0.16;
+    const groupsHtml = Object.keys(grouped).map(book => `
+      <div class="book-group">
+        <div class="book-label">${book}</div>
+        ${grouped[book].map(ch => `
+          <a class="toc-item" href="#/read/${ch.index}">
+            <span class="toc-title">${ch.number}: ${ch.title}</span>
+            <span class="toc-setting">${ch.setting}</span>
+          </a>
+        `).join('')}
+      </div>
+    `).join('');
 
-    faceCurrent.style.zIndex = '1';
-    dimScrim.style.zIndex = '2';
-    dimScrim.style.transitionDuration = '0ms';
-    dimScrim.style.opacity = (progress * 0.85).toFixed(3);
-    faceIncoming.style.zIndex = '3';
-    faceIncoming.style.transform = 'translate3d(' + incomingX.toFixed(1) + 'px, 0, 0)';
-    faceIncoming.style.opacity = Math.min(1, 0.25 + progress * 0.75).toFixed(3);
-    faceCurrent.style.transform = 'translate3d(' + outgoingX.toFixed(1) + 'px, 0, 0)';
-    faceCurrent.style.opacity = (1 - progress * 0.22).toFixed(3);
+    app.innerHTML = `
+      <section class="prose-column">
+        <h1 class="section-heading">Contents</h1>
+        ${groupsHtml}
+      </section>
+    `;
+    return;
+  }
+
+  if (hash === '#/archive') {
+    document.getElementById('navArchive').classList.add('active');
+    app.innerHTML = `
+      <section>
+        <h1 class="section-heading">The Archive</h1>
+
+        <div class="archive-block">
+          <div class="book-label">The Chronology</div>
+          ${ARCHIVE_DATA.chronology.map(item => `
+            <p><strong>${item.year}</strong> — ${item.event}</p>
+          `).join('')}
+        </div>
+
+        <div class="archive-block">
+          <div class="book-label">Plate I · Index Card</div>
+          <div class="index-card">
+            <div><strong>${ARCHIVE_DATA.formCard.code}</strong></div>
+            ${ARCHIVE_DATA.formCard.fields.map(([k, v]) => `
+              <div class="card-row"><span>${k}</span><span>${v}</span></div>
+            `).join('')}
+            <div class="card-margin-note">${ARCHIVE_DATA.formCard.marginNote}</div>
+          </div>
+        </div>
+
+        <div class="archive-block">
+          <div class="book-label">Redacted / Missing Leaves Notice</div>
+          <p style="margin:0;color:var(--ink-muted);">${ARCHIVE_DATA.missingLeavesNote}</p>
+        </div>
+      </section>
+    `;
+    return;
+  }
+
+  if (hash === '#/colophon') {
+    document.getElementById('navColophon').classList.add('active');
+    app.innerHTML = `
+      <section class="prose-column">
+        <h1 class="section-heading">Colophon</h1>
+        <p>Created and written by Queen Usman. Fictional character and world of Norwyn © 2026 Queen Usman.</p>
+        <p>Typography set in Cinzel, Cormorant Garamond, and Inter.</p>
+        <p>For correspondence regarding the edition, <a class="link-subtle" href="mailto:hello@example.com">send a note to the editor</a>.</p>
+      </section>
+    `;
+    return;
+  }
+
+  if (hash.startsWith('#/read/')) {
+    document.getElementById('navRead').classList.add('active');
+    const idx = parseInt(hash.replace('#/read/', ''), 10) || 0;
+    const ch = ARCHIVE_DATA.chapters[idx] || ARCHIVE_DATA.chapters[0];
+    setLastChapterIndex(ch.index);
+
+    app.innerHTML = `
+      <article class="prose-column">
+        <div class="chapter-meta-label">${ch.book}</div>
+        <h1 class="section-heading" style="margin-bottom:6px;">${ch.number}: ${ch.title}</h1>
+        <p class="chapter-dateline">${ch.setting}</p>
+        <div class="body-serif">
+          ${renderChapterProse(ch.blocks)}
+        </div>
+      </article>
+    `;
   }
 }
 
-function snapBackInteractiveDrag(){
-  if(isTurning) return;
-  clearTimeout(snapBackTimer);
-  var hasPreview = !faceIncoming.classList.contains('face-hidden');
-  var w = window.innerWidth;
-
-  if(faceCurrent.style.transform || hasPreview){
-    dimScrim.style.transitionDuration = '240ms';
-    dimScrim.style.opacity = '0';
-    faceCurrent.style.transitionDuration = '240ms';
-    faceCurrent.classList.add('animating');
-    faceCurrent.style.transform = 'translate3d(0, 0, 0)';
-    faceCurrent.style.opacity = '1';
-
-    if(hasPreview){
-      var wasForward = faceIncoming.style.transform.indexOf('-') !== 0;
-      faceIncoming.style.transitionDuration = '240ms';
-      faceIncoming.classList.add('animating');
-      faceIncoming.style.transform = 'translate3d(' + (wasForward ? w : -w) + 'px, 0, 0)';
-      faceIncoming.style.opacity = '0.25';
-    }
-
-    snapBackTimer = setTimeout(function(){
-      snapBackTimer = null;
-      if(!isTurning){
-        resetFaceStyles(faceCurrent);
-        faceCurrent.classList.add('settled');
-        cleanPreviewFace();
-      }
-    }, 250);
-  }
-}
-
-function endGesture(endX, endY, fromTouch){
-  if(!activeGesture) return false;
-  var g = activeGesture;
-  activeGesture = null;
-
-  var rawDx = endX - g.startX;
-  var rawDy = endY - g.startY;
-  var absDx = Math.abs(rawDx);
-  var absDy = Math.abs(rawDy);
-  var speedPxPerMs = Math.abs(g.vx);
-
-  if(g.didVerticalScroll){
-    if(fromTouch) lastPrimaryTapTime = Date.now();
-    snapBackInteractiveDrag();
-    return true;
-  }
-
-  if(absDx < 12 && absDy < 12 && !g.previewTarget){
-    snapBackInteractiveDrag();
-    if(fromTouch){
-      lastPrimaryTapTime = Date.now();
-    }
-    return handleTap(g.target, endX);
-  }
-
-  if(currentView.type === 'chapter'){
-    if(absDx > 40 && absDx > absDy * 1.4){
-      var exitDir = rawDx < 0 ? 'forward' : 'backward';
-      var exitMs = Math.max(260, Math.min(440, Math.round(440 - speedPxPerMs * 110)));
-      if(fromTouch) lastPrimaryTapTime = Date.now();
-      sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, exitDir, { durationMs: exitMs });
-      return true;
-    }
-    return false;
-  }
-
-  if(currentView.type === 'cover' && (absDx > 34 || absDy > 34)){
-    var coverDir = 'forward';
-    if(absDy > absDx){
-      coverDir = rawDy < 0 ? 'up' : 'down';
-    } else {
-      coverDir = rawDx < 0 ? 'forward' : 'backward';
-    }
-    var coverMs = Math.max(260, Math.min(440, Math.round(440 - speedPxPerMs * 100)));
-    if(fromTouch) lastPrimaryTapTime = Date.now();
-    sheetNavigate({ type: 'slide', index: 0 }, coverDir, { durationMs: coverMs });
-    return true;
-  }
-
-  if(currentView.type === 'slide'){
-    var isFastFlick = speedPxPerMs > 0.42 && absDx > 24 && absDx > absDy * 1.3;
-    var passedDistance = absDx > 44 && absDx > absDy * 1.3;
-
-    if(isFastFlick || passedDistance){
-      var dir = rawDx < 0 ? 'forward' : 'backward';
-      var targetV = g.previewTarget || (dir === 'forward' ? getNextView(currentView) : getPrevView(currentView));
-      if(targetV){
-        var remainingRatio = Math.max(0.25, 1 - (absDx / Math.max(320, window.innerWidth)));
-        var velocityAdjustedMs = Math.max(240, Math.min(440, Math.round(remainingRatio * 440 - speedPxPerMs * 95)));
-        if(fromTouch) lastPrimaryTapTime = Date.now();
-        sheetNavigate(targetV, dir, {
-          fromInteractiveDrag: !!g.previewTarget && g.previewDir === dir,
-          durationMs: velocityAdjustedMs
-        });
-        return true;
-      }
-    }
-  }
-
-  snapBackInteractiveDrag();
-  return false;
-}
-
-/* Two-finger pinch-to-zoom for open chapter prose */
-document.addEventListener('touchstart', function(e){
-  if(currentView.type === 'chapter' && e.touches.length === 2){
-    activeGesture = null;
-    pinchState = {
-      startDist: Math.max(10, getTouchDistance(e.touches[0], e.touches[1])),
-      startScale: chapterZoomScale
-    };
-    lastPrimaryTapTime = Date.now();
-  }
-}, {passive: true});
-
-document.addEventListener('touchmove', function(e){
-  if(pinchState && currentView.type === 'chapter' && e.touches.length === 2){
-    e.preventDefault();
-    var dist = getTouchDistance(e.touches[0], e.touches[1]);
-    var nextScale = pinchState.startScale * (dist / pinchState.startDist);
-    applyChapterZoom(nextScale, faceCurrent);
-  }
-}, {passive: false});
-
-document.addEventListener('touchend', function(e){
-  if(pinchState && e.touches.length < 2){
-    pinchState = null;
-    lastPrimaryTapTime = Date.now();
-  }
-}, {passive: true});
-
-document.addEventListener('touchcancel', function(){
-  if(pinchState){
-    pinchState = null;
-    lastPrimaryTapTime = Date.now();
-  }
-}, {passive: true});
-
-if(window.PointerEvent){
-  document.addEventListener('pointerdown', function(e){
-    if(pinchState) return;
-    if(e.pointerType === 'mouse' && e.button !== 0) return;
-    beginGesture(e.clientX, e.clientY, e.target);
-  }, {passive: true});
-
-  document.addEventListener('pointermove', function(e){
-    if(!activeGesture || pinchState) return;
-    trackGestureMove(e.clientX, e.clientY);
-  }, {passive: true});
-
-  document.addEventListener('pointerup', function(e){
-    if(pinchState){
-      activeGesture = null;
-      return;
-    }
-    if(e.pointerType === 'mouse' && e.button !== 0) return;
-    var isTouchLike = e.pointerType === 'touch' || e.pointerType === 'pen';
-    endGesture(e.clientX, e.clientY, isTouchLike);
-  }, {passive: true});
-
-  document.addEventListener('pointercancel', function(){
-    activeGesture = null;
-    snapBackInteractiveDrag();
-  }, {passive: true});
-} else {
-  document.addEventListener('touchstart', function(e){
-    if(e.touches.length === 1 && !pinchState){
-      beginGesture(e.touches[0].clientX, e.touches[0].clientY, e.target);
-    }
-  }, {passive: true});
-
-  document.addEventListener('touchmove', function(e){
-    if(e.touches.length === 1 && !pinchState){
-      trackGestureMove(e.touches[0].clientX, e.touches[0].clientY);
-    }
-  }, {passive: true});
-
-  document.addEventListener('touchend', function(e){
-    if(e.changedTouches.length && !pinchState){
-      endGesture(e.changedTouches[0].clientX, e.changedTouches[0].clientY, true);
-    }
-  }, {passive: true});
-}
-
-document.addEventListener('wheel', function(e){
-  if(isTurning) return;
-  if(currentView.type === 'chapter' && (e.ctrlKey || e.metaKey)){
-    e.preventDefault();
-    var factor = e.deltaY < 0 ? 1.08 : 0.92;
-    applyChapterZoom(chapterZoomScale * factor, faceCurrent);
-    return;
-  }
-  if(isScrollableView(currentView)){
-    var middleEl = getActiveMiddleBand();
-    if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
-      middleEl.scrollTop += e.deltaY;
-      updateMiddleBandFade(middleEl);
-    }
-  }
-}, {passive: false});
-
-document.addEventListener('click', function(e){
-  if(Date.now() - lastPrimaryTapTime < 700 || pinchState) return;
-  handleTap(e.target, e.clientX);
-});
-
-document.addEventListener('keydown', function(e){
-  if(isTurning) return;
-  var middleEl = getActiveMiddleBand();
-  var step = Math.max(72, Math.round(window.innerHeight * 0.16));
-
-  if(e.key === 'ArrowDown' || e.key === 'PageDown' || (e.key === ' ' && !e.shiftKey)){
-    if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
-      e.preventDefault();
-      var delta = e.key === 'PageDown' ? Math.round(middleEl.clientHeight * 0.82) : step;
-      middleEl.scrollBy({ top: delta, behavior: 'smooth' });
-      updateMiddleBandFade(middleEl);
-    }
-    return;
-  }
-
-  if(e.key === 'ArrowUp' || e.key === 'PageUp' || (e.key === ' ' && !e.shiftKey ? false : e.shiftKey)){
-    if(middleEl && middleEl.scrollHeight > middleEl.clientHeight + 2){
-      e.preventDefault();
-      var deltaUp = e.key === 'PageUp' ? Math.round(middleEl.clientHeight * 0.82) : step;
-      middleEl.scrollBy({ top: -deltaUp, behavior: 'smooth' });
-      updateMiddleBandFade(middleEl);
-    }
-    return;
-  }
-
-  if(currentView.type === 'chapter'){
-    if(e.key === 'ArrowLeft'){
-      sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'backward');
-    } else if(e.key === 'ArrowRight'){
-      sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'forward');
-    } else if(e.key === 'Escape'){
-      sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, 'down');
-    }
-    return;
-  }
-
-  if(currentView.type === 'cover'){
-    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'ArrowDown' || e.key === 'Enter'){
-      var keyDir = e.key === 'ArrowLeft' ? 'backward' : e.key === 'ArrowUp' ? 'up' : e.key === 'ArrowDown' ? 'down' : 'forward';
-      sheetNavigate({ type: 'slide', index: 0 }, keyDir);
-    }
-    return;
-  }
-
-  if(currentView.type === 'slide'){
-    if(e.key === 'ArrowRight' && currentView.index < SLIDE_COUNT - 1){
-      var nextV = getNextView(currentView);
-      if(nextV) sheetNavigate(nextV, 'forward');
-    } else if(e.key === 'ArrowLeft'){
-      var prevV = getPrevView(currentView);
-      if(prevV) sheetNavigate(prevV, 'backward');
-    }
-  }
-});
-
-initReader();
+window.addEventListener('hashchange', renderRoute);
+window.addEventListener('DOMContentLoaded', renderRoute);
 </script>
 </body>
 </html>
