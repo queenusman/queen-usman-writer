@@ -26,7 +26,8 @@
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --bg: var(--bg-screen);
-  --backdrop-dim: rgba(58, 46, 36, 0.28);
+  --backdrop-dim: rgba(35, 29, 25, 0.22);
+  --sheet-shadow: -14px 0 36px rgba(35, 29, 25, 0.14);
   --sheet-hover: rgba(35, 29, 25, 0.045);
   --sheet-active: rgba(35, 29, 25, 0.09);
   --border: rgba(35, 29, 25, 0.18);
@@ -37,8 +38,8 @@
   --dot: rgba(35, 29, 25, 0.22);
   --dotOn: var(--text-ink);
 
-  --sheet-ease: cubic-bezier(0.22, 0.8, 0.36, 1);
-  --sheet-duration: 0.44s;
+  --ios-ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --ios-duration: 0.4s;
 
   --page-texture:
     radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 248, 240, 0.42) 0%, rgba(223, 209, 194, 0) 76%),
@@ -91,7 +92,7 @@ a {
 }
 
 /* ==========================================================================
-   SHEET STAGE, SOFT DIMMED BACKDROP & SLIDE/FADE TRANSITION
+   IOS SHEET STAGE, CLEAN BACKDROP SCRIM & SMOOTH PUSH TRANSITION
    ========================================================================== */
 .stage {
   position: relative;
@@ -116,7 +117,7 @@ a {
   opacity: 0;
   pointer-events: none;
   will-change: opacity;
-  transition: opacity var(--sheet-duration) var(--sheet-ease);
+  transition: opacity var(--ios-duration) var(--ios-ease);
 }
 
 .face {
@@ -126,13 +127,13 @@ a {
   height: 100%;
   background-color: var(--bg-screen);
   background-image: var(--page-texture);
-  box-shadow: inset 0 0 70px rgba(35, 29, 25, 0.14);
+  box-shadow: inset 0 0 70px rgba(35, 29, 25, 0.14), var(--sheet-shadow);
   overflow: hidden;
   display: flex;
   flex-direction: column;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  will-change: transform, opacity;
+  will-change: transform;
   transform: translate3d(0, 0, 0);
   opacity: 1;
 }
@@ -140,7 +141,7 @@ a {
 .face:has(.home-screen) {
   background-color: var(--bg-cover);
   background-image: var(--cover-texture);
-  box-shadow: inset 0 0 75px rgba(35, 29, 25, 0.16);
+  box-shadow: inset 0 0 75px rgba(35, 29, 25, 0.16), var(--sheet-shadow);
 }
 
 .face-hidden {
@@ -156,15 +157,13 @@ a {
 }
 
 .face.animating {
-  transition:
-    transform var(--sheet-duration) var(--sheet-ease),
-    opacity var(--sheet-duration) var(--sheet-ease);
+  transition: transform var(--ios-duration) var(--ios-ease);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .face.animating,
   .dim-scrim {
-    transition: opacity 0.18s ease !important;
+    transition: transform 0.16s ease-out, opacity 0.16s ease-out !important;
   }
 }
 
@@ -361,6 +360,19 @@ a {
   text-align: left;
 }
 
+.colophon-subheading {
+  width: 100%;
+  font-family: var(--font-lock-clock);
+  font-size: 1.25rem;
+  font-weight: 300;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--text-ink);
+  margin: 18px 0 6px;
+  text-align: left;
+}
+
 .ledger-footer-stamp {
   margin-top: 24px;
   padding-top: 12px;
@@ -390,7 +402,7 @@ a {
   border-radius: 999px;
   background: var(--dot);
   transition:
-    width 0.34s var(--sheet-ease),
+    width 0.34s var(--ios-ease),
     background-color 0.28s ease;
   cursor: pointer;
   touch-action: manipulation;
@@ -517,6 +529,11 @@ a {
   color: var(--text-muted);
 }
 
+.prose-sheet p.provenance-note,
+.prose-sheet p.provenance-note em {
+  color: var(--text-ink);
+}
+
 .prose-sheet p:last-child {
   margin-bottom: 0;
 }
@@ -561,39 +578,6 @@ a {
 .prose-band-middle.is-chapter-band {
   overflow: auto;
   touch-action: pan-x pan-y;
-}
-
-.chapter-header-block {
-  margin-bottom: 18px;
-  padding-bottom: 12px;
-  border-bottom: 0.5px solid var(--border-subtle);
-}
-
-.chapter-book-label {
-  font-size: 0.72rem;
-  font-weight: 400;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin: 0 0 4px;
-}
-
-.chapter-heading-title {
-  font-family: var(--font-lock-clock);
-  font-size: 1.65rem;
-  font-weight: 300;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-ink);
-  margin: 0 0 2px;
-  line-height: 1.1;
-}
-
-.chapter-dateline {
-  font-size: 0.85rem;
-  font-style: italic;
-  color: var(--text-muted);
-  margin: 0;
 }
 
 .prose-sheet.chapter-prose,
@@ -694,7 +678,7 @@ hr.scene-break::before {
   transition:
     background-color 0.16s ease,
     color 0.16s ease,
-    transform 0.18s var(--sheet-ease);
+    transform 0.18s var(--ios-ease);
 }
 
 .ix li .toc-entry-meta {
@@ -720,7 +704,7 @@ hr.scene-break::before {
 .ix li:active {
   background: var(--sheet-active);
   color: var(--text-ink);
-  transform: scale(0.992);
+  transform: scale(0.988);
 }
 
 .ix li .chapter-signet {
@@ -733,10 +717,10 @@ hr.scene-break::before {
   display: inline-block;
   flex-shrink: 0;
   transition:
-    background-color 0.22s var(--sheet-ease),
-    border-color 0.22s var(--sheet-ease),
-    transform 0.22s var(--sheet-ease),
-    opacity 0.22s var(--sheet-ease);
+    background-color 0.22s var(--ios-ease),
+    border-color 0.22s var(--ios-ease),
+    transform 0.22s var(--ios-ease),
+    opacity 0.22s var(--ios-ease);
 }
 
 .ix li.is-read .chapter-signet {
@@ -861,7 +845,7 @@ var memoryReadFallback = [];
 */
 var SLIDE_COUNT = 5;
 var CHAPTER_LIST_SLIDE_INDEX = 3;
-var DEFAULT_SHEET_MS = 440;
+var DEFAULT_SHEET_MS = 400;
 
 var matchedCoverHex = null;
 
@@ -949,10 +933,10 @@ function bindCoverToneSampler(root){
 }
 
 var TITLE_PAGE = {
-  archivalHeader: 'ROYAL HOUSEHOLD FILE NO. 34-B (WITHDRAWN)',
+  archivalHeader: 'ROYAL HOUSEHOLD FILE NO. 34-B (NON-CIRCULATING)',
   title: 'SO APPARENTLY...',
   subtitle: 'A PERSONAL ACCOUNT',
-  epigraph: '“Measure the wood while it is still in the yard, count the stitches on the underside of the seam, and never mistake a quiet door for an open one.”',
+  epigraph: '“Things that are well supported last longer.”',
   byLabel: 'By',
   author: 'ELIZABETA ECATERINA'
 };
@@ -992,12 +976,31 @@ var MATTER_PARAGRAPHS = [
 
 var COLOPHON_PAGE = {
   heading: 'Colophon',
-  paragraphs: [
-    '<strong>Created and written by:</strong> Queen Usman',
-    '<strong>Fictional author:</strong> Elizabeta Ecaterina',
-    'Copyright © 2026 Queen Usman. All rights reserved. Elizabeta Ecaterina, Norwyn, its history, institutions, places, characters, and events are fictional creations.',
-    'Typography set in Barlow Condensed, Cinzel, Cormorant Garamond, and Inter.',
-    'For notes or inquiries regarding the edition, <a href="mailto:hello@example.com">send a note to the editor</a>.'
+  leadParagraphs: [
+    '<strong>Or So She Thought</strong>',
+    'Written and published by Queen Usman.'
+  ],
+  sections: [
+    {
+      subheading: 'Production',
+      paragraphs: [
+        'This book is designed and hosted as a standalone reading archive.',
+        'Typography is set in Cormorant Garamond for narrative text and ui-monospace for archival documents.'
+      ]
+    },
+    {
+      subheading: 'Copyright',
+      paragraphs: [
+        'Copyright © 2026 Queen Usman. All rights reserved.',
+        'This is a work of speculative literary fiction. Any resemblance to actual persons, living or dead, or actual events is purely coincidental.'
+      ]
+    },
+    {
+      subheading: 'Correspondence',
+      paragraphs: [
+        'Reader notes and inquiries may be sent to <a href="mailto:usmanshazaan@gmail.com">usmanshazaan@gmail.com</a>.'
+      ]
+    }
   ]
 };
 
@@ -1222,16 +1225,6 @@ function buildProseTriBandHtml(paragraphs, opts){
     ? '<h2 class="notice-heading">' + esc(options.heading) + '</h2>'
     : '';
 
-  var chapterHeaderHtml = options.chapterMeta
-    ? (
-      '<div class="chapter-header-block">' +
-        (options.chapterMeta.book ? '<div class="chapter-book-label">' + esc(options.chapterMeta.book) + '</div>' : '') +
-        '<h2 class="chapter-heading-title">' + esc(options.chapterMeta.number + (options.chapterMeta.title && options.chapterMeta.title !== 'Untitled' ? ': ' + options.chapterMeta.title : '')) + '</h2>' +
-        (options.chapterMeta.setting ? '<p class="chapter-dateline">' + esc(options.chapterMeta.setting) + '</p>' : '') +
-      '</div>'
-    )
-    : '';
-
   var bodyHtml = (paragraphs || []).map(function(p){
     if(String(p).trim() === '---'){
       return '<hr class="scene-break" aria-hidden="true">';
@@ -1252,12 +1245,41 @@ function buildProseTriBandHtml(paragraphs, opts){
       '<div class="prose-band-outer" aria-hidden="true"></div>' +
       '<div class="' + middleClass + '">' +
         headingHtml +
-        chapterHeaderHtml +
         '<div class="' + classes.join(' ') + '">' +
           bodyHtml +
           signatureHtml +
         '</div>' +
         footerStampHtml +
+      '</div>' +
+      '<div class="prose-band-outer" aria-hidden="true"></div>' +
+    '</div>'
+  );
+}
+
+function buildColophonTriBandHtml(data){
+  var leadHtml = (data.leadParagraphs || []).map(function(p){
+    return '<p>' + formatProseHtml(p) + '</p>';
+  }).join('');
+
+  var sectionsHtml = (data.sections || []).map(function(sec){
+    var paras = (sec.paragraphs || []).map(function(p){
+      return '<p>' + formatProseHtml(p) + '</p>';
+    }).join('');
+    return (
+      '<h3 class="colophon-subheading">' + esc(sec.subheading) + '</h3>' +
+      paras
+    );
+  }).join('');
+
+  return (
+    '<div class="prose-tri-band">' +
+      '<div class="prose-band-outer" aria-hidden="true"></div>' +
+      '<div class="prose-band-middle">' +
+        (data.heading ? '<h2 class="notice-heading">' + esc(data.heading) + '</h2>' : '') +
+        '<div class="prose-sheet no-dropcap">' +
+          leadHtml +
+          sectionsHtml +
+        '</div>' +
       '</div>' +
       '<div class="prose-band-outer" aria-hidden="true"></div>' +
     '</div>'
@@ -1285,7 +1307,7 @@ function buildProvenanceDedicationTriBandHtml(data){
       '<div class="prose-band-middle">' +
         (data.heading ? '<h2 class="notice-heading">' + esc(data.heading) + '</h2>' : '') +
         '<div class="prose-sheet no-dropcap dedication-prose">' +
-          (data.provenanceNote ? '<p><em>' + formatProseHtml(data.provenanceNote) + '</em></p>' : '') +
+          (data.provenanceNote ? '<p class="provenance-note"><em>' + formatProseHtml(data.provenanceNote) + '</em></p>' : '') +
           stanzasHtml +
           signatureHtml +
         '</div>' +
@@ -1436,10 +1458,7 @@ function renderViewHtml(view){
       return (
         '<div class="page">' +
           '<div class="inner-shell">' +
-            buildProseTriBandHtml(COLOPHON_PAGE.paragraphs, {
-              heading: COLOPHON_PAGE.heading,
-              noDropcap: true
-            }) +
+            buildColophonTriBandHtml(COLOPHON_PAGE) +
           '</div>' +
         '</div>' +
         renderDotsHtml(4, SLIDE_COUNT)
@@ -1455,13 +1474,7 @@ function renderViewHtml(view){
     return (
       '<div class="inner-view" id="chapterSurface"><div class="inner-shell">' +
         buildProseTriBandHtml(ch.paragraphs, {
-          isChapter: true,
-          chapterMeta: {
-            book: ch.book,
-            number: ch.number,
-            title: ch.title,
-            setting: ch.setting
-          }
+          isChapter: true
         }) +
       '</div></div>'
     );
@@ -1515,7 +1528,7 @@ function resetFaceStyles(el){
   el.classList.remove('animating');
   el.style.transitionDuration = '';
   el.style.transform = '';
-  el.style.opacity = '';
+  el.style.opacity = '1';
   el.style.zIndex = '';
 }
 
@@ -1527,6 +1540,37 @@ function cleanPreviewFace(){
   resetFaceStyles(faceIncoming);
   faceIncoming.classList.add('face-hidden');
   faceIncoming.innerHTML = '';
+}
+
+function finalizeSheetTurn(targetView){
+  clearTimeout(turnTimer);
+  turnTimer = null;
+  currentView = targetView;
+
+  var oldCurrent = faceCurrent;
+  var promoted = faceIncoming;
+
+  resetFaceStyles(promoted);
+  promoted.classList.remove('face-hidden');
+  promoted.classList.add('settled');
+  promoted.setAttribute('aria-live', 'polite');
+  promoted.removeAttribute('aria-hidden');
+
+  resetFaceStyles(oldCurrent);
+  oldCurrent.classList.remove('settled');
+  oldCurrent.classList.add('face-hidden');
+  oldCurrent.removeAttribute('aria-live');
+  oldCurrent.setAttribute('aria-hidden', 'true');
+  oldCurrent.innerHTML = '';
+
+  faceCurrent = promoted;
+  faceIncoming = oldCurrent;
+
+  dimScrim.style.transitionDuration = '0ms';
+  dimScrim.style.opacity = '0';
+
+  isTurning = false;
+  onViewEntered(currentView);
 }
 
 function sheetNavigate(targetView, direction, opts){
@@ -1542,7 +1586,7 @@ function sheetNavigate(targetView, direction, opts){
   chapterReadTimer = null;
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var durationMs = reduced ? 180 : Math.max(220, Math.min(DEFAULT_SHEET_MS, options.durationMs || DEFAULT_SHEET_MS));
+  var durationMs = reduced ? 160 : Math.max(240, Math.min(DEFAULT_SHEET_MS, options.durationMs || DEFAULT_SHEET_MS));
 
   if(!options.fromInteractiveDrag){
     faceIncoming.innerHTML = renderViewHtml(targetView);
@@ -1554,10 +1598,10 @@ function sheetNavigate(targetView, direction, opts){
 
     var startIncoming = 'translate3d(0, 0, 0)';
     if(!reduced){
-      if(direction === 'forward') startIncoming = 'translate3d(92%, 0, 0)';
-      else if(direction === 'backward') startIncoming = 'translate3d(-92%, 0, 0)';
-      else if(direction === 'up') startIncoming = 'translate3d(0, 92%, 0)';
-      else if(direction === 'down') startIncoming = 'translate3d(0, -92%, 0)';
+      if(direction === 'forward') startIncoming = 'translate3d(100%, 0, 0)';
+      else if(direction === 'backward') startIncoming = 'translate3d(-100%, 0, 0)';
+      else if(direction === 'up') startIncoming = 'translate3d(0, 100%, 0)';
+      else if(direction === 'down') startIncoming = 'translate3d(0, -100%, 0)';
     }
 
     faceCurrent.style.zIndex = '1';
@@ -1566,7 +1610,7 @@ function sheetNavigate(targetView, direction, opts){
     dimScrim.style.opacity = '0';
     faceIncoming.style.zIndex = '3';
     faceIncoming.style.transform = startIncoming;
-    faceIncoming.style.opacity = '0.25';
+    faceIncoming.style.opacity = '1';
     faceCurrent.style.transform = 'translate3d(0, 0, 0)';
     faceCurrent.style.opacity = '1';
 
@@ -1574,28 +1618,17 @@ function sheetNavigate(targetView, direction, opts){
   } else {
     faceCurrent.classList.remove('settled', 'animating');
     faceIncoming.classList.remove('settled', 'animating');
+    faceIncoming.style.opacity = '1';
+    faceCurrent.style.opacity = '1';
     void faceIncoming.offsetWidth;
   }
 
   var endOutgoing = 'translate3d(0, 0, 0)';
-  var outOpacity = '1';
-
   if(!reduced){
-    if(direction === 'forward'){
-      endOutgoing = 'translate3d(-16%, 0, 0)';
-      outOpacity = '0.78';
-    } else if(direction === 'backward'){
-      endOutgoing = 'translate3d(16%, 0, 0)';
-      outOpacity = '0.78';
-    } else if(direction === 'up'){
-      endOutgoing = 'translate3d(0, -8%, 0)';
-      outOpacity = '0.78';
-    } else if(direction === 'down'){
-      endOutgoing = 'translate3d(0, 8%, 0)';
-      outOpacity = '0.78';
-    }
-  } else {
-    outOpacity = '0.35';
+    if(direction === 'forward') endOutgoing = 'translate3d(-14%, 0, 0)';
+    else if(direction === 'backward') endOutgoing = 'translate3d(14%, 0, 0)';
+    else if(direction === 'up') endOutgoing = 'translate3d(0, -8%, 0)';
+    else if(direction === 'down') endOutgoing = 'translate3d(0, 8%, 0)';
   }
 
   requestAnimationFrame(function(){
@@ -1607,39 +1640,12 @@ function sheetNavigate(targetView, direction, opts){
 
     dimScrim.style.opacity = '1';
     faceIncoming.style.transform = 'translate3d(0, 0, 0)';
-    faceIncoming.style.opacity = '1';
     faceCurrent.style.transform = endOutgoing;
-    faceCurrent.style.opacity = outOpacity;
   });
 
   turnTimer = setTimeout(function(){
-    currentView = targetView;
-
-    var oldCurrent = faceCurrent;
-    var promoted = faceIncoming;
-
-    resetFaceStyles(promoted);
-    promoted.classList.remove('face-hidden');
-    promoted.classList.add('settled');
-    promoted.setAttribute('aria-live', 'polite');
-    promoted.removeAttribute('aria-hidden');
-
-    resetFaceStyles(oldCurrent);
-    oldCurrent.classList.remove('settled');
-    oldCurrent.classList.add('face-hidden');
-    oldCurrent.removeAttribute('aria-live');
-    oldCurrent.setAttribute('aria-hidden', 'true');
-    oldCurrent.innerHTML = '';
-
-    faceCurrent = promoted;
-    faceIncoming = oldCurrent;
-
-    dimScrim.style.transitionDuration = '0ms';
-    dimScrim.style.opacity = '0';
-
-    isTurning = false;
-    onViewEntered(currentView);
-  }, durationMs + 16);
+    finalizeSheetTurn(targetView);
+  }, durationMs + 12);
 }
 
 function initReader(){
@@ -1781,7 +1787,7 @@ function trackGestureMove(clientX, clientY){
       cleanPreviewFace();
       g.previewTarget = null;
       g.previewDir = null;
-      var rubber = Math.sign(dx) * Math.min(48, Math.pow(Math.abs(dx), 0.72));
+      var rubber = Math.sign(dx) * Math.min(44, Math.pow(Math.abs(dx), 0.7));
       faceCurrent.style.transform = 'translate3d(' + rubber.toFixed(1) + 'px, 0, 0)';
       return;
     }
@@ -1796,18 +1802,18 @@ function trackGestureMove(clientX, clientY){
     }
 
     var progress = Math.min(1, Math.abs(dx) / w);
-    var incomingX = dir === 'forward' ? (w * 0.92 + dx * 0.92) : (-w * 0.92 + dx * 0.92);
-    var outgoingX = dx * 0.16;
+    var incomingX = dir === 'forward' ? Math.max(0, w + dx) : Math.min(0, -w + dx);
+    var outgoingX = dx * 0.14;
 
     faceCurrent.style.zIndex = '1';
     dimScrim.style.zIndex = '2';
     dimScrim.style.transitionDuration = '0ms';
-    dimScrim.style.opacity = (progress * 0.85).toFixed(3);
+    dimScrim.style.opacity = progress.toFixed(3);
     faceIncoming.style.zIndex = '3';
     faceIncoming.style.transform = 'translate3d(' + incomingX.toFixed(1) + 'px, 0, 0)';
-    faceIncoming.style.opacity = Math.min(1, 0.25 + progress * 0.75).toFixed(3);
+    faceIncoming.style.opacity = '1';
     faceCurrent.style.transform = 'translate3d(' + outgoingX.toFixed(1) + 'px, 0, 0)';
-    faceCurrent.style.opacity = (1 - progress * 0.22).toFixed(3);
+    faceCurrent.style.opacity = '1';
   }
 }
 
@@ -1826,11 +1832,11 @@ function snapBackInteractiveDrag(){
     faceCurrent.style.opacity = '1';
 
     if(hasPreview){
-      var wasForward = faceIncoming.style.transform.indexOf('-') !== 0;
+      var isOffRight = parseFloat((faceIncoming.style.transform || '').replace(/[^\d.-]/g, '')) >= 0;
       faceIncoming.style.transitionDuration = '240ms';
       faceIncoming.classList.add('animating');
-      faceIncoming.style.transform = 'translate3d(' + (wasForward ? w : -w) + 'px, 0, 0)';
-      faceIncoming.style.opacity = '0.25';
+      faceIncoming.style.transform = 'translate3d(' + (isOffRight ? w : -w) + 'px, 0, 0)';
+      faceIncoming.style.opacity = '1';
     }
 
     snapBackTimer = setTimeout(function(){
@@ -1872,7 +1878,7 @@ function endGesture(endX, endY, fromTouch){
   if(currentView.type === 'chapter'){
     if(absDx > 40 && absDx > absDy * 1.4){
       var exitDir = rawDx < 0 ? 'forward' : 'backward';
-      var exitMs = Math.max(260, Math.min(440, Math.round(440 - speedPxPerMs * 110)));
+      var exitMs = Math.max(240, Math.min(DEFAULT_SHEET_MS, Math.round(DEFAULT_SHEET_MS - speedPxPerMs * 100)));
       if(fromTouch) lastPrimaryTapTime = Date.now();
       sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, exitDir, { durationMs: exitMs });
       return true;
@@ -1887,7 +1893,7 @@ function endGesture(endX, endY, fromTouch){
     } else {
       coverDir = rawDx < 0 ? 'forward' : 'backward';
     }
-    var coverMs = Math.max(260, Math.min(440, Math.round(440 - speedPxPerMs * 100)));
+    var coverMs = Math.max(240, Math.min(DEFAULT_SHEET_MS, Math.round(DEFAULT_SHEET_MS - speedPxPerMs * 95)));
     if(fromTouch) lastPrimaryTapTime = Date.now();
     sheetNavigate({ type: 'slide', index: 0 }, coverDir, { durationMs: coverMs });
     return true;
@@ -1901,8 +1907,8 @@ function endGesture(endX, endY, fromTouch){
       var dir = rawDx < 0 ? 'forward' : 'backward';
       var targetV = g.previewTarget || (dir === 'forward' ? getNextView(currentView) : getPrevView(currentView));
       if(targetV){
-        var remainingRatio = Math.max(0.25, 1 - (absDx / Math.max(320, window.innerWidth)));
-        var velocityAdjustedMs = Math.max(240, Math.min(440, Math.round(remainingRatio * 440 - speedPxPerMs * 95)));
+        var remainingRatio = Math.max(0.3, 1 - (absDx / Math.max(320, window.innerWidth)));
+        var velocityAdjustedMs = Math.max(240, Math.min(DEFAULT_SHEET_MS, Math.round(remainingRatio * DEFAULT_SHEET_MS - speedPxPerMs * 85)));
         if(fromTouch) lastPrimaryTapTime = Date.now();
         sheetNavigate(targetV, dir, {
           fromInteractiveDrag: !!g.previewTarget && g.previewDir === dir,
