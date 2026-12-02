@@ -3,41 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141619">
-<title>Or So She Thought — The Norwyn Archive</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#C7B8A8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Or So She Thought">
+<meta name="description" content="Or So She Thought — So Apparently..., A Personal Account by Elizabeta Ecaterina. Set in the Kingdom of Norwyn, created and written by Queen Usman.">
+<link rel="preload" as="image" href="Apparently (1).png" fetchpriority="high">
+<link rel="apple-touch-icon" href="Apparently (1).png">
+<title>Or So She Thought — Queen Usman</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@200;300;400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg-sanctuary: #141619;
-  --bg-surface: #1B1E23;
-  --ink-primary: #E2DAC8;
-  --ink-muted: #A79E90;
-  --accent-oxblood: #631D24;
-  --accent-gold: #9C7E4C;
-  --rule: rgba(226, 218, 200, 0.14);
+  --bg-screen: #DFD1C2;
+  --bg-cover: #C7B8A8;
+  --text-ink: #231D19;
+  --text-muted: #6D6256;
 
-  --font-display: 'Cinzel', Georgia, serif;
+  --font-lock-clock: 'Barlow Condensed', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --border: rgba(35, 29, 25, 0.18);
+  --border-subtle: rgba(35, 29, 25, 0.09);
+  --callout: rgba(109, 98, 86, 0.22);
+  --sheet-ease: cubic-bezier(0.22, 0.8, 0.36, 1);
+
+  --page-texture:
+    radial-gradient(ellipse 90% 45% at 50% 0%, rgba(255, 248, 240, 0.42) 0%, rgba(223, 209, 194, 0) 76%),
+    linear-gradient(180deg, #E5D8CA 0%, var(--bg-screen) 55%, #D5C5B4 100%);
+
+  --cover-texture:
+    linear-gradient(180deg, #D1C3B4 0%, var(--bg-cover) 55%, #B9A998 100%);
+
+  box-sizing: border-box;
+  color-scheme: light;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
 
 html, body {
   margin: 0;
   padding: 0;
   min-height: 100dvh;
-  background: var(--bg-sanctuary);
-  color: var(--ink-primary);
+  background-color: var(--bg-screen);
+  background-image: var(--page-texture);
+  color: var(--text-ink);
+  box-shadow: inset 0 0 70px rgba(35, 29, 25, 0.14);
   font-family: var(--font-body);
-  line-height: 1.75;
+  line-height: 1.78;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
-a { color: inherit; text-decoration: none; }
+body.is-cover-route {
+  background-color: var(--bg-cover);
+  background-image: var(--cover-texture);
+  box-shadow: inset 0 0 75px rgba(35, 29, 25, 0.16);
+}
 
-/* Minimal Top Bar */
+::selection {
+  background: var(--callout);
+  color: var(--text-ink);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Top Sanctuary Bar */
 .site-nav {
   position: sticky;
   top: 0;
@@ -46,177 +86,260 @@ a { color: inherit; text-decoration: none; }
   justify-content: space-between;
   align-items: center;
   gap: 16px;
-  padding: 18px clamp(20px, 5vw, 64px);
-  background: rgba(20, 22, 25, 0.9);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--rule);
+  padding:
+    calc(env(safe-area-inset-top, 0px) + 16px)
+    clamp(20px, 5vw, 96px)
+    16px;
+  background: rgba(223, 209, 194, 0.84);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 0.5px solid var(--border-subtle);
+}
+
+body.is-cover-route .site-nav {
+  background: rgba(199, 184, 168, 0.84);
 }
 
 .brand-mark {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: 0.2em;
+  font-family: var(--font-lock-clock);
+  font-size: 0.95rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--text-muted);
 }
 
 .nav-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  font-size: 0.85rem;
-  letter-spacing: 0.08em;
+  gap: 18px;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--text-muted);
 }
 
 .nav-links a:hover,
-.nav-links a.active { color: var(--ink-primary); }
-
-/* Container */
-.container {
-  width: 100%;
-  max-width: 68ch;
-  margin: 0 auto;
-  padding: clamp(36px, 7vh, 84px) clamp(20px, 5vw, 40px) 96px;
+.nav-links a.active {
+  color: var(--text-ink);
+  font-weight: 500;
 }
 
-.prose-column { max-width: 55ch; margin: 0 auto; }
+/* Main Frame */
+.container {
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+  padding:
+    clamp(28px, 6vh, 64px)
+    calc(env(safe-area-inset-right, 0px) + clamp(24px, 5vw, 96px))
+    calc(env(safe-area-inset-bottom, 0px) + 84px)
+    calc(env(safe-area-inset-left, 0px) + clamp(24px, 5vw, 96px));
+}
 
-/* Threshold (/) */
+.prose-column {
+  width: 100%;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+
+/* Threshold Cover + Artwork */
+.cover-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.cover-artwork-frame {
+  width: 100%;
+  max-width: min(86vw, 24rem);
+  max-height: 46dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+.cover-artwork-img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 46dvh;
+  opacity: 1;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.78) 10%, #000000 20%, #000000 80%, rgba(0, 0, 0, 0.78) 90%, transparent 100%);
+  mask-composite: intersect;
+}
+
 .archival-tag {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--accent-gold);
-  margin-bottom: 16px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
 }
 
 .hero-title {
-  font-family: var(--font-display);
-  font-size: clamp(2.2rem, 6vw, 3.6rem);
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  line-height: 1.12;
-  margin: 0 0 10px;
+  font-family: var(--font-lock-clock);
+  font-size: clamp(3.1rem, 10.5vw, 5.1rem);
+  font-weight: 200;
+  letter-spacing: -0.015em;
+  line-height: 0.94;
+  text-transform: uppercase;
+  color: var(--text-ink);
+  margin: 0 0 12px;
+  font-variant-numeric: tabular-nums;
 }
 
 .hero-subtitle {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
-  color: var(--ink-muted);
-  margin: 0 0 36px;
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 2.2vw, 1.08rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1.45;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 24px;
 }
 
 .epigraph {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.15rem;
-  line-height: 1.7;
-  color: var(--ink-primary);
-  border-left: 2px solid var(--accent-gold);
-  padding-left: 20px;
-  margin: 0 0 40px;
+  font-family: var(--font-body);
+  font-size: 0.96875rem;
+  font-weight: 300;
+  line-height: 1.78;
+  color: var(--text-ink);
+  border-left: 1.5px solid var(--text-ink);
+  padding-left: 18px;
+  margin: 0 0 28px;
 }
 
 .action-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
+  gap: 20px;
 }
 
 .btn-primary {
   display: inline-block;
-  padding: 12px 22px;
-  border: 1px solid var(--accent-gold);
-  color: var(--ink-primary);
-  font-size: 0.9rem;
-  letter-spacing: 0.06em;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  padding: 11px 20px;
+  border: 0.75px solid var(--text-ink);
+  border-radius: 999px;
+  color: var(--text-ink);
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  transition: background-color 0.2s var(--sheet-ease), color 0.2s var(--sheet-ease);
 }
 
 .btn-primary:hover {
-  background: var(--accent-oxblood);
-  border-color: var(--accent-oxblood);
+  background: var(--text-ink);
+  color: var(--bg-cover);
 }
 
 .link-subtle {
-  font-size: 0.9rem;
-  color: var(--ink-muted);
-  border-bottom: 1px solid transparent;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  border-bottom: 0.5px solid transparent;
 }
 
 .link-subtle:hover {
-  color: var(--ink-primary);
-  border-bottom-color: var(--rule);
+  color: var(--text-ink);
+  border-bottom-color: var(--border);
 }
 
-/* Pre-Chapter & Prose */
+/* Headings & Prose */
 .section-heading {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-family: var(--font-lock-clock);
+  font-size: clamp(2.1rem, 4.8vw, 2.9rem);
+  font-weight: 200;
+  letter-spacing: 0.03em;
+  line-height: 1.04;
   text-transform: uppercase;
-  margin: 0 0 24px;
+  color: var(--text-ink);
+  margin: 0 0 22px;
 }
 
-.body-serif {
-  font-family: var(--font-serif);
-  font-size: 1.18rem;
-  line-height: 1.85;
-  color: var(--ink-primary);
+.prose-body {
+  font-family: var(--font-body);
+  font-size: 0.96875rem;
+  font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.82;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
 }
 
-.body-serif p { margin: 0 0 1.35em; }
+.prose-body p {
+  margin: 0 0 1.45rem;
+  color: var(--text-muted);
+}
+
+.prose-body em {
+  font-style: italic;
+  color: var(--text-muted);
+}
+
+.prose-body strong {
+  font-weight: 500;
+  color: var(--text-ink);
+}
 
 .invocation-centered {
-  min-height: 56dvh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 1.24rem;
-  line-height: 1.9;
+  padding-top: 8px;
 }
 
-.signature-line {
-  margin-top: 12px;
+.invocation-centered .signature-line,
+.prose-body .signature-line {
+  margin-top: 1.6rem;
   font-style: italic;
-  color: var(--ink-muted);
+  color: var(--text-ink);
 }
 
 .ledger-stamp {
-  margin-top: 44px;
+  margin-top: 38px;
   padding-top: 16px;
-  border-top: 1px solid var(--rule);
+  border-top: 0.5px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  line-height: 1.6;
-  color: var(--ink-muted);
+  font-size: 0.72rem;
+  line-height: 1.65;
+  color: var(--text-muted);
 }
 
 .continue-link {
   display: inline-block;
-  margin-top: 32px;
-  font-size: 0.92rem;
-  letter-spacing: 0.05em;
-  color: var(--accent-gold);
+  margin-top: 28px;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  color: var(--text-ink);
+  border-bottom: 0.5px solid var(--border);
+  padding-bottom: 2px;
 }
 
 /* Contents */
-.book-group { margin-bottom: 36px; }
+.book-group {
+  margin-bottom: 32px;
+}
+
 .book-label {
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  letter-spacing: 0.16em;
+  font-family: var(--font-lock-clock);
+  font-size: 1.15rem;
+  font-weight: 300;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-gold);
-  margin-bottom: 12px;
+  color: var(--text-ink);
+  margin-bottom: 10px;
 }
 
 .toc-item {
@@ -224,76 +347,96 @@ a { color: inherit; text-decoration: none; }
   justify-content: space-between;
   align-items: baseline;
   gap: 16px;
-  padding: 12px 0;
-  border-bottom: 1px solid var(--rule);
-  cursor: pointer;
+  min-height: 50px;
+  padding: 13px 10px;
+  border-bottom: 0.5px solid var(--border-subtle);
+  border-radius: 6px;
+  font-size: 0.96875rem;
+  font-weight: 300;
+  color: var(--text-muted);
+  transition: background-color 0.16s ease, color 0.16s ease;
 }
 
-.toc-item:hover .toc-title { color: var(--accent-gold); }
-.toc-setting { font-size: 0.85rem; color: var(--ink-muted); font-style: italic; }
+.toc-item:first-of-type {
+  border-top: 0.5px solid var(--border);
+}
+
+.toc-item:hover {
+  background: rgba(35, 29, 25, 0.045);
+  color: var(--text-ink);
+}
+
+.toc-setting {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-style: italic;
+  flex-shrink: 0;
+}
 
 /* Archive Artifacts */
 .archive-block {
-  background: var(--bg-surface);
-  border: 1px solid var(--rule);
-  padding: 24px;
-  margin-bottom: 28px;
+  background: rgba(255, 248, 240, 0.34);
+  border: 0.5px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 24px;
 }
 
 .index-card {
   position: relative;
-  background: #EAE2D3;
-  color: #231D19;
-  padding: 24px 26px;
-  border: 1px solid rgba(35, 29, 25, 0.25);
+  background: #EFE7DA;
+  color: var(--text-ink);
+  padding: 24px 24px 20px;
+  border: 0.5px solid var(--border);
+  border-radius: 8px;
   font-family: var(--font-mono);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   line-height: 1.65;
 }
 
 .index-card::before {
   content: "";
   position: absolute;
-  top: 12px;
+  top: 10px;
   left: 50%;
   transform: translateX(-50%);
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: rgba(35, 29, 25, 0.28);
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  background: rgba(35, 29, 25, 0.25);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
 .card-row {
   display: grid;
-  grid-template-columns: 12ch 1fr;
+  grid-template-columns: 13ch 1fr;
   gap: 12px;
   padding: 6px 0;
-  border-bottom: 1px dashed rgba(35, 29, 25, 0.22);
+  border-bottom: 0.5px dashed rgba(35, 29, 25, 0.2);
 }
 
 .card-margin-note {
   margin-top: 14px;
-  font-family: var(--font-serif);
+  font-family: var(--font-body);
   font-style: italic;
-  font-size: 1rem;
-  color: var(--accent-oxblood);
+  font-size: 0.92rem;
+  color: var(--text-ink);
 }
 
 /* In-Chapter Scene Break */
 .chapter-meta-label {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
+  font-weight: 400;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-muted);
+  color: var(--text-muted);
   margin-bottom: 8px;
 }
 
 .chapter-dateline {
-  font-family: var(--font-serif);
   font-style: italic;
-  color: var(--ink-muted);
-  margin: 0 0 28px;
+  color: var(--text-muted);
+  margin: 0 0 26px;
 }
 
 hr.scene-break {
@@ -305,8 +448,8 @@ hr.scene-break {
 hr.scene-break::before {
   content: "·  ·  ·";
   letter-spacing: 0.35em;
-  color: var(--accent-gold);
-  font-size: 1rem;
+  color: var(--text-ink);
+  font-size: 0.95rem;
 }
 </style>
 </head>
@@ -326,6 +469,8 @@ hr.scene-break::before {
 
 <script>
 const BOOKMARK_KEY = 'norwyn_archive_last_chapter_v1';
+const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+let matchedCoverHex = null;
 
 const ARCHIVE_DATA = {
   fileCode: 'ROYAL HOUSEHOLD FILE NO. 34-B (WITHDRAWN)',
@@ -337,12 +482,27 @@ const ARCHIVE_DATA = {
     'For Lucian Fletcher.',
     'You said once that I never just say it. You had been listening for a month.',
     'I’m saying it here, the only way I know how, which is sideways, with the door left open.',
+    'There is a pencil in my pocket, worn down to a stub. It’s the good one. I have never told anyone how I came by it and I never will, because it is the one thing I own that was given to me without a single question attached.',
+    'I think about your hands more than I should. The knuckles, the plaster across two of them that you wouldn’t explain, the way they went careful around anything that mattered. I have watched hands do a great many things in my life, and none of them ever made me forget to breathe over a footnote.',
+    'A chair mended so cleanly that only the colour showed. A stove lit while I looked the other way. A frame built to the height of my elbow, for someone shorter than you, by someone who never asked me to notice. I noticed. I have noticed everything since. You taught me to look at the back of a thing, where the holding is done, and now I can’t stop, and I find it everywhere, and every time it is you.',
+    'You asked what I would do with a day entirely my own. I gave you a well-shaped answer and you were kind enough not to catch me out. Here is the true one. I would spend it badly, laughing at a lump of wool, with you beside me pretending to be wounded by it. I wouldn’t call it anything.',
+    'I told you I didn’t know, and you said that was good, because it was true. So let this be true too. I didn’t know what it was. I know now.',
+    'The wall hasn’t leaned. Neither have I, not anymore. I stand the way I was taught to carry weight, low, against the hip, and the hip does the work.',
     'For the one who lit the stove and never turned round.'
   ],
   dedicationSign: 'Elisabeta...',
   ledgerStamp: 'Transcribed from three blue-ruled Norwyn Archive ledgers · First six leaves of Vol. III excised prior to recovery · Unedited text.',
   invocation: [
-    'I cannot leave a room without going back for something. Gloves, usually. A pen, a book, once an entire sentence I had meant to say to someone and realised on the stairs I had left behind with them.',
+    'I cannot leave a room without going back for something. Gloves, usually. A pen, a book, once an entire sentence I had meant to say to someone and realised on the stairs I had left behind with them. It is the most reliable thing I know about myself, so it seems the right place to start.',
+    'The next most reliable thing is that I always knew what I was going to be. Not the way other girls know they will be a doctor or a sailor, with the freedom to change their minds. Other girls were allowed to be wrong about a person, and wrong again the following spring, and to call that growing up. They could fall for the wrong man, regret it, and be forgiven by lunchtime. Nobody expected them to get it right the first time, or to get it right on behalf of a kingdom.',
+    'Mine arrived as a fact, around the age when I was still learning that fire was hot, and it was delivered kindly, usually over cake. <em>You will be Queen one day, Elisabeta.</em> Norwyn had arranged itself around that sentence long before I could spell my name, and because everyone I loved said it so easily, I took it in as naturally as my name. It was simply what the day was like. I never thought to ask what else had been decided, because everything I had asked about so far had turned out to be in good hands.',
+    'I was happy. I was loved by people who were good at it. I was protected, fed, taught, forgiven. Anyone looking for a girl with grounds for complaint would have walked straight past me, and I would have walked straight past myself.',
+    'That was the trouble. It is hard to say something is missing when you are standing in a room full of everything. I tried it privately a few times, and even in my own head it sounded like asking for a second dessert. So I stopped trying, and I became very good at the life I had been handed. I arrived on time. I remembered names. I learned to hold my face in a way people called composed, and I took the word as a compliment, though I think now it was only an accurate description of someone who had stopped saying things.',
+    'Nobody told me to keep quiet. I simply noticed early that agreeing was easier and that everyone seemed so pleased when I did. Every yes was small and reasonable, and each one was mine, which is what made it so hard to object to later. After a while there was nothing in particular I was holding back, because I was no longer sure what it would have been. Or I was sure, and it had nowhere to go, which in company comes to the same thing.',
+    'The worst of it was that I could not tell, for years, which of my wishes were my own. I had been so well taught to want what was good for the kingdom that wanting anything else felt like a mistake in my arithmetic. When I did want something, I checked it against what I was supposed to want, and the one that lost was always the one I had found on my own.',
+    'I am twenty-eight, and only recently have I understood how much of what I believed about my life I never checked. Not the large things. The small, solid ones I stood on every day without looking down: what people meant, what they left unsaid, what I wanted as opposed to what I had agreed to want.',
+    'Nothing terrible happened to change that. I would almost prefer it had. A terrible thing at least has the decency to announce itself.',
+    'What happened was quieter, and I have never said it aloud. It had a person in it, as the quiet things usually do. I had simply been brought up to understand that, for me, it could not be allowed to. I was grateful for it. I am still grateful, which is part of what makes it so difficult to say.',
     'Apparently there was rather a lot I had left behind, and at least one sentence I never went back for.'
   ],
   invocationSign: '— Elisabeta',
@@ -390,6 +550,83 @@ const ARCHIVE_DATA = {
   missingLeavesNote: 'Six leaves excised prior to acquisition from Volume III. No marginalia survives on the stubs.'
 };
 
+function clampByte(n) {
+  return Math.max(0, Math.min(255, Math.round(n)));
+}
+
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map(v => {
+    const h = clampByte(v).toString(16);
+    return h.length === 1 ? '0' + h : h;
+  }).join('').toUpperCase();
+}
+
+function shiftHexTone(r, g, b, delta) {
+  return rgbToHex(r + delta, g + delta, b + delta);
+}
+
+function syncChrome(isCover) {
+  document.body.classList.toggle('is-cover-route', isCover);
+  const coverTone = matchedCoverHex || '#C7B8A8';
+  const activeHex = isCover ? coverTone : '#DFD1C2';
+  if (themeColorMeta) themeColorMeta.setAttribute('content', activeHex);
+}
+
+function sampleCoverImageTone(imgEl) {
+  if (!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
+  try {
+    const canvas = document.createElement('canvas');
+    const w = Math.min(64, imgEl.naturalWidth);
+    const h = Math.min(64, imgEl.naturalHeight);
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    ctx.drawImage(imgEl, 0, 0, w, h);
+    const data = ctx.getImageData(0, 0, w, h).data;
+    let sumR = 0, sumG = 0, sumB = 0, count = 0;
+
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const onBorder = (x < 3 || x >= w - 3 || y < 3 || y >= h - 3);
+        if (!onBorder) continue;
+        const idx = (y * w + x) * 4;
+        if (data[idx + 3] < 20) continue;
+        sumR += data[idx];
+        sumG += data[idx + 1];
+        sumB += data[idx + 2];
+        count++;
+      }
+    }
+
+    if (count > 0) {
+      const avgR = sumR / count;
+      const avgG = sumG / count;
+      const avgB = sumB / count;
+      const hex = rgbToHex(avgR, avgG, avgB);
+      matchedCoverHex = hex;
+      document.documentElement.style.setProperty('--bg-cover', hex);
+      document.documentElement.style.setProperty(
+        '--cover-texture',
+        `linear-gradient(180deg, ${shiftHexTone(avgR, avgG, avgB, 9)} 0%, ${hex} 55%, ${shiftHexTone(avgR, avgG, avgB, -12)} 100%)`
+      );
+      if (document.body.classList.contains('is-cover-route')) {
+        syncChrome(true);
+      }
+    }
+  } catch (e) {}
+}
+
+function bindCoverSampler() {
+  const img = document.getElementById('coverArtworkImg');
+  if (!img) return;
+  if (img.complete && img.naturalWidth > 0) {
+    sampleCoverImageTone(img);
+  } else {
+    img.addEventListener('load', () => sampleCoverImageTone(img), { once: true });
+  }
+}
+
 function getLastChapterIndex() {
   try {
     const val = localStorage.getItem(BOOKMARK_KEY);
@@ -427,19 +664,28 @@ function renderRoute() {
     return;
   }
 
-  if (hash === '#/' || hash === '#') {
+  const isCover = (hash === '#/' || hash === '#');
+  syncChrome(isCover);
+
+  if (isCover) {
     app.innerHTML = `
-      <section class="prose-column">
-        <div class="archival-tag">${ARCHIVE_DATA.fileCode}</div>
-        <h1 class="hero-title">${ARCHIVE_DATA.title}</h1>
-        <p class="hero-subtitle">${ARCHIVE_DATA.subtitle}</p>
-        <blockquote class="epigraph">${ARCHIVE_DATA.epigraph}</blockquote>
-        <div class="action-row">
-          <a class="btn-primary" href="#/provenance">Open the Manuscript →</a>
-          <a class="link-subtle" href="#/archive">Inspect the Archive</a>
+      <section class="prose-column cover-hero">
+        <div class="cover-artwork-frame">
+          <img class="cover-artwork-img" id="coverArtworkImg" src="Apparently (1).png" alt="Or So She Thought — So Apparently... by Queen Usman" loading="eager" decoding="sync" fetchpriority="high">
+        </div>
+        <div>
+          <div class="archival-tag">${ARCHIVE_DATA.fileCode}</div>
+          <h1 class="hero-title">${ARCHIVE_DATA.title}</h1>
+          <p class="hero-subtitle">${ARCHIVE_DATA.subtitle}</p>
+          <blockquote class="epigraph">${ARCHIVE_DATA.epigraph}</blockquote>
+          <div class="action-row">
+            <a class="btn-primary" href="#/provenance">Open the Manuscript →</a>
+            <a class="link-subtle" href="#/archive">Inspect the Archive</a>
+          </div>
         </div>
       </section>
     `;
+    bindCoverSampler();
     return;
   }
 
@@ -447,7 +693,7 @@ function renderRoute() {
     app.innerHTML = `
       <section class="prose-column">
         <h1 class="section-heading">Provenance &amp; Dedication</h1>
-        <div class="body-serif">
+        <div class="prose-body">
           <p>${ARCHIVE_DATA.provenanceNote}</p>
           ${ARCHIVE_DATA.dedication.map(line => `<p>${line}</p>`).join('')}
           <p class="signature-line">${ARCHIVE_DATA.dedicationSign}</p>
@@ -462,7 +708,7 @@ function renderRoute() {
   if (hash === '#/invocation') {
     app.innerHTML = `
       <section class="prose-column invocation-centered">
-        <div>
+        <div class="prose-body">
           ${ARCHIVE_DATA.invocation.map(p => `<p>${p}</p>`).join('')}
           <p class="signature-line">${ARCHIVE_DATA.invocationSign}</p>
         </div>
@@ -504,10 +750,10 @@ function renderRoute() {
   if (hash === '#/archive') {
     document.getElementById('navArchive').classList.add('active');
     app.innerHTML = `
-      <section>
+      <section class="prose-column">
         <h1 class="section-heading">The Archive</h1>
 
-        <div class="archive-block">
+        <div class="archive-block prose-body">
           <div class="book-label">The Chronology</div>
           ${ARCHIVE_DATA.chronology.map(item => `
             <p><strong>${item.year}</strong> — ${item.event}</p>
@@ -525,9 +771,9 @@ function renderRoute() {
           </div>
         </div>
 
-        <div class="archive-block">
+        <div class="archive-block prose-body">
           <div class="book-label">Redacted / Missing Leaves Notice</div>
-          <p style="margin:0;color:var(--ink-muted);">${ARCHIVE_DATA.missingLeavesNote}</p>
+          <p style="margin:0;">${ARCHIVE_DATA.missingLeavesNote}</p>
         </div>
       </section>
     `;
@@ -539,9 +785,11 @@ function renderRoute() {
     app.innerHTML = `
       <section class="prose-column">
         <h1 class="section-heading">Colophon</h1>
-        <p>Created and written by Queen Usman. Fictional character and world of Norwyn © 2026 Queen Usman.</p>
-        <p>Typography set in Cinzel, Cormorant Garamond, and Inter.</p>
-        <p>For correspondence regarding the edition, <a class="link-subtle" href="mailto:hello@example.com">send a note to the editor</a>.</p>
+        <div class="prose-body">
+          <p>Created and written by Queen Usman. Fictional character and world of Norwyn © 2026 Queen Usman.</p>
+          <p>Typography set in Barlow Condensed, Cinzel, Cormorant Garamond, and Inter.</p>
+          <p>For correspondence regarding the edition, <a class="link-subtle" href="mailto:hello@example.com">send a note to the editor</a>.</p>
+        </div>
       </section>
     `;
     return;
@@ -558,7 +806,7 @@ function renderRoute() {
         <div class="chapter-meta-label">${ch.book}</div>
         <h1 class="section-heading" style="margin-bottom:6px;">${ch.number}: ${ch.title}</h1>
         <p class="chapter-dateline">${ch.setting}</p>
-        <div class="body-serif">
+        <div class="prose-body">
           ${renderChapterProse(ch.blocks)}
         </div>
       </article>
