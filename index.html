@@ -850,89 +850,16 @@ var SLIDE_COUNT = 5;
 var CHAPTER_LIST_SLIDE_INDEX = 3;
 var DEFAULT_SHEET_MS = 400;
 
-var matchedCoverHex = null;
+var matchedCoverHex = '#C7B8A8';
 
-function clampByte(n){
-  return Math.max(0, Math.min(255, Math.round(n)));
-}
-
-function rgbToHex(r, g, b){
-  return '#' + [r, g, b].map(function(v){
-    var h = clampByte(v).toString(16);
-    return h.length === 1 ? '0' + h : h;
-  }).join('').toUpperCase();
-}
-
-function shiftHexTone(r, g, b, delta){
-  return rgbToHex(r + delta, g + delta, b + delta);
-}
-
-function applyCoverTone(hex, r, g, b){
-  matchedCoverHex = hex;
-  document.documentElement.style.setProperty('--bg-cover', hex);
-  if(typeof r === 'number' && typeof g === 'number' && typeof b === 'number'){
-    var topHex = shiftHexTone(r, g, b, 9);
-    var botHex = shiftHexTone(r, g, b, -12);
-    document.documentElement.style.setProperty(
-      '--cover-texture',
-      'linear-gradient(180deg, ' + topHex + ' 0%, ' + hex + ' 55%, ' + botHex + ' 100%)'
-    );
-  } else {
-    document.documentElement.style.setProperty('--cover-texture', 'none');
+function syncViewChrome(view){
+  var coverTone = matchedCoverHex || '#C7B8A8';
+  var bgHex = (view && view.type === 'cover') ? coverTone : '#DFD1C2';
+  if(themeColorMeta){
+    themeColorMeta.setAttribute('content', bgHex);
   }
-  if(currentView && currentView.type === 'cover'){
-    syncViewChrome(currentView);
-  }
-}
-
-function sampleCoverImageTone(imgEl){
-  if(!imgEl || !imgEl.naturalWidth || !imgEl.naturalHeight) return;
-  try {
-    var canvas = document.createElement('canvas');
-    var w = Math.min(64, imgEl.naturalWidth);
-    var h = Math.min(64, imgEl.naturalHeight);
-    canvas.width = w;
-    canvas.height = h;
-    var ctx = canvas.getContext('2d');
-    if(!ctx) return;
-    ctx.drawImage(imgEl, 0, 0, w, h);
-    var data = ctx.getImageData(0, 0, w, h).data;
-    var sumR = 0, sumG = 0, sumB = 0, count = 0;
-
-    for(var y = 0; y < h; y++){
-      for(var x = 0; x < w; x++){
-        var onBorder = (x < 3 || x >= w - 3 || y < 3 || y >= h - 3);
-        if(!onBorder) continue;
-        var idx = (y * w + x) * 4;
-        var a = data[idx + 3];
-        if(a < 20) continue;
-        sumR += data[idx];
-        sumG += data[idx + 1];
-        sumB += data[idx + 2];
-        count++;
-      }
-    }
-
-    if(count > 0){
-      var avgR = sumR / count;
-      var avgG = sumG / count;
-      var avgB = sumB / count;
-      applyCoverTone(rgbToHex(avgR, avgG, avgB), avgR, avgG, avgB);
-    }
-  } catch(e){}
-}
-
-function bindCoverToneSampler(root){
-  var scope = root || faceCurrent;
-  var img = scope ? scope.querySelector('.cover-artwork-img') : null;
-  if(!img) return;
-  if(img.complete && img.naturalWidth > 0){
-    sampleCoverImageTone(img);
-  } else {
-    img.addEventListener('load', function(){
-      sampleCoverImageTone(img);
-    }, { once: true });
-  }
+  document.documentElement.style.backgroundColor = bgHex;
+  document.body.style.backgroundColor = bgHex;
 }
 
 var TITLE_PAGE = {
@@ -1023,16 +950,6 @@ function getTouchDistance(t1, t2){
   var dx = t1.clientX - t2.clientX;
   var dy = t1.clientY - t2.clientY;
   return Math.sqrt(dx * dx + dy * dy);
-}
-
-function syncViewChrome(view){
-  var coverTone = matchedCoverHex || getComputedStyle(document.documentElement).getPropertyValue('--bg-cover').trim() || '#C7B8A8';
-  var bgHex = (view && view.type === 'cover') ? coverTone : '#DFD1C2';
-  if(themeColorMeta){
-    themeColorMeta.setAttribute('content', bgHex);
-  }
-  document.documentElement.style.backgroundColor = bgHex;
-  document.body.style.backgroundColor = bgHex;
 }
 
 function esc(s){
@@ -1513,10 +1430,6 @@ function onViewEntered(view){
   syncViewChrome(view);
   bindMiddleBandScroll(faceCurrent);
 
-  if(view.type === 'cover'){
-    bindCoverToneSampler(faceCurrent);
-  }
-
   if(view.type === 'chapter'){
     applyChapterZoom(1, faceCurrent);
     var era = view.era || activeEra;
@@ -1804,10 +1717,12 @@ function trackGestureMove(clientX, clientY){
     return;
   }
 
-  if(g.axisLock === 'x' && currentView.type === 'slide' && Math.abs(dx) > 10){
+  if(g.axisLock === 'x' && (currentView.type === 'slide' || currentView.type === 'chapter') && Math.abs(dx) > 10){
     var w = Math.max(320, window.innerWidth);
     var dir = dx < 0 ? 'forward' : 'backward';
-    var targetV = dir === 'forward' ? getNextView(currentView) : getPrevView(currentView);
+    var targetV = currentView.type === 'chapter'
+      ? { type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }
+      : (dir === 'forward' ? getNextView(currentView) : getPrevView(currentView));
 
     faceCurrent.classList.remove('settled', 'animating');
 
@@ -1904,13 +1819,23 @@ function endGesture(endX, endY, fromTouch){
   }
 
   if(currentView.type === 'chapter'){
-    if(absDx > 40 && absDx > absDy * 1.4){
+    var isChapterFlick = speedPxPerMs > 0.42 && absDx > 24 && absDx > absDy * 1.3;
+    var isChapterSwipe = absDx > 40 && absDx > absDy * 1.3;
+    if(isChapterFlick || isChapterSwipe){
       var exitDir = rawDx < 0 ? 'forward' : 'backward';
       var exitMs = Math.max(240, Math.min(DEFAULT_SHEET_MS, Math.round(DEFAULT_SHEET_MS - speedPxPerMs * 100)));
       if(fromTouch) lastPrimaryTapTime = Date.now();
-      sheetNavigate({ type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX }, exitDir, { durationMs: exitMs });
+      sheetNavigate(
+        g.previewTarget || { type: 'slide', index: CHAPTER_LIST_SLIDE_INDEX },
+        exitDir,
+        {
+          fromInteractiveDrag: !!g.previewTarget && g.previewDir === exitDir,
+          durationMs: exitMs
+        }
+      );
       return true;
     }
+    snapBackInteractiveDrag();
     return false;
   }
 
