@@ -91,148 +91,6 @@ a {
   text-underline-offset: 3px;
 }
 
-.mail-trigger {
-  color: var(--text-ink);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-/* ==========================================================================
-   CORRESPONDENCE MODAL SHEET
-   ========================================================================== */
-.mail-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  background: rgba(35, 29, 25, 0.36);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-}
-
-.mail-modal-backdrop.is-open {
-  display: flex;
-}
-
-.mail-modal-card {
-  width: 100%;
-  max-width: 24rem;
-  background-color: var(--bg-screen);
-  background-image: var(--page-texture);
-  border: 0.5px solid var(--border);
-  box-shadow: 0 20px 48px rgba(35, 29, 25, 0.24);
-  padding: 22px 20px 20px;
-  color: var(--text-ink);
-}
-
-.mail-modal-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.mail-modal-title {
-  font-family: var(--font-lock-clock);
-  font-size: 1.55rem;
-  font-weight: 300;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin: 0;
-  color: var(--text-ink);
-}
-
-.mail-close-btn {
-  background: transparent;
-  border: 0;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  cursor: pointer;
-  padding: 4px;
-}
-
-.mail-modal-sub {
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--text-muted);
-  margin: 0 0 14px;
-}
-
-.mail-field {
-  margin-bottom: 12px;
-}
-
-.mail-field label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  margin-bottom: 5px;
-}
-
-.mail-field input,
-.mail-field textarea {
-  width: 100%;
-  background: rgba(255, 250, 244, 0.52);
-  border: 0.5px solid var(--border);
-  padding: 9px 11px;
-  font-family: var(--font-body);
-  font-size: 0.9rem;
-  color: var(--text-ink);
-  outline: none;
-}
-
-.mail-field textarea {
-  min-height: 96px;
-  resize: vertical;
-  line-height: 1.55;
-}
-
-.mail-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.mail-submit-btn {
-  background: var(--text-ink);
-  color: var(--bg-screen);
-  border: 0;
-  padding: 9px 16px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  cursor: pointer;
-}
-
-.mail-alt-links {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-}
-
-.mail-status {
-  margin-top: 10px;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  line-height: 1.5;
-  color: var(--text-ink);
-  min-height: 1em;
-}
-
 /* ==========================================================================
    IOS SHEET STAGE, CLEAN BACKDROP SCRIM & SMOOTH PUSH TRANSITION
    ========================================================================== */
@@ -956,47 +814,14 @@ hr.scene-break::before {
   </div>
 </div>
 
-<div class="mail-modal-backdrop" id="mailModalBackdrop" aria-hidden="true">
-  <div class="mail-modal-card" role="dialog" aria-modal="true" aria-labelledby="mailModalTitle">
-    <div class="mail-modal-header">
-      <h2 class="mail-modal-title" id="mailModalTitle">Correspondence</h2>
-      <button type="button" class="mail-close-btn" id="mailCloseBtn" aria-label="Close">Close</button>
-    </div>
-    <p class="mail-modal-sub">Send a note directly to <strong>usmanshazaan@gmail.com</strong>.</p>
-    <form id="mailForm">
-      <div class="mail-field">
-        <label for="readerEmail">Your Email (Optional)</label>
-        <input type="email" id="readerEmail" name="email" placeholder="you@example.com">
-      </div>
-      <div class="mail-field">
-        <label for="readerMessage">Note</label>
-        <textarea id="readerMessage" name="message" required placeholder="Write your note or inquiry..."></textarea>
-      </div>
-      <div class="mail-actions">
-        <button type="submit" class="mail-submit-btn" id="mailSendBtn">Send Note</button>
-        <div class="mail-alt-links">
-          <a id="gmailComposeLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=usmanshazaan@gmail.com&su=So%20Apparently...%20%E2%80%94%20Reader%20Note" target="_blank" rel="noopener noreferrer">Gmail</a>
-          <a href="#" id="copyAddressBtn">Copy</a>
-        </div>
-      </div>
-      <div class="mail-status" id="mailStatus" role="status" aria-live="polite"></div>
-    </form>
-  </div>
-</div>
-
 <script>
 var faceCurrent = document.getElementById('faceCurrent');
 var faceIncoming = document.getElementById('faceIncoming');
 var dimScrim = document.getElementById('dimScrim');
 var themeColorMeta = document.querySelector('meta[name="theme-color"]');
 
-var mailModalBackdrop = document.getElementById('mailModalBackdrop');
-var mailCloseBtn = document.getElementById('mailCloseBtn');
-var mailForm = document.getElementById('mailForm');
-var mailSendBtn = document.getElementById('mailSendBtn');
-var mailStatus = document.getElementById('mailStatus');
-var copyAddressBtn = document.getElementById('copyAddressBtn');
 var OWNER_EMAIL = 'usmanshazaan@gmail.com';
+var GMAIL_COMPOSE_URL = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(OWNER_EMAIL) + '&su=' + encodeURIComponent('So Apparently... — Reader Note');
 
 var isTurning = false;
 var turnTimer = null;
@@ -1026,87 +851,6 @@ var CHAPTER_LIST_SLIDE_INDEX = 3;
 var DEFAULT_SHEET_MS = 400;
 
 var matchedCoverHex = null;
-
-function openMailModal(){
-  if(!mailModalBackdrop) return;
-  mailStatus.textContent = '';
-  mailModalBackdrop.classList.add('is-open');
-  mailModalBackdrop.setAttribute('aria-hidden', 'false');
-  var msgEl = document.getElementById('readerMessage');
-  if(msgEl) setTimeout(function(){ msgEl.focus(); }, 40);
-}
-
-function closeMailModal(){
-  if(!mailModalBackdrop) return;
-  mailModalBackdrop.classList.remove('is-open');
-  mailModalBackdrop.setAttribute('aria-hidden', 'true');
-}
-
-if(mailCloseBtn){
-  mailCloseBtn.addEventListener('click', closeMailModal);
-}
-
-if(mailModalBackdrop){
-  mailModalBackdrop.addEventListener('click', function(e){
-    if(e.target === mailModalBackdrop) closeMailModal();
-  });
-}
-
-if(copyAddressBtn){
-  copyAddressBtn.addEventListener('click', function(e){
-    e.preventDefault();
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(OWNER_EMAIL).then(function(){
-        mailStatus.textContent = 'Copied ' + OWNER_EMAIL + '.';
-      }, function(){
-        mailStatus.textContent = OWNER_EMAIL;
-      });
-    } else {
-      mailStatus.textContent = OWNER_EMAIL;
-    }
-  });
-}
-
-if(mailForm){
-  mailForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    var senderEmail = (document.getElementById('readerEmail').value || '').trim();
-    var noteText = (document.getElementById('readerMessage').value || '').trim();
-    if(!noteText){
-      mailStatus.textContent = 'Please write a note first.';
-      return;
-    }
-
-    mailSendBtn.disabled = true;
-    mailStatus.textContent = 'Sending...';
-
-    fetch('https://formsubmit.co/ajax/' + encodeURIComponent(OWNER_EMAIL), {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json'
-      },
-      body: JSON.stringify({
-        _subject: 'So Apparently... — Reader Note',
-        email: senderEmail || 'anonymous-reader@soapparently.local',
-        message: noteText
-      })
-    })
-    .then(function(res){
-      if(!res.ok) throw new Error('Network response not ok');
-      return res.json();
-    })
-    .then(function(){
-      mailSendBtn.disabled = false;
-      mailStatus.textContent = 'Sent to ' + OWNER_EMAIL + '.';
-      mailForm.reset();
-    })
-    .catch(function(){
-      mailSendBtn.disabled = false;
-      mailStatus.textContent = 'Direct send unavailable here—use Gmail or Copy above.';
-    });
-  });
-}
 
 function clampByte(n){
   return Math.max(0, Math.min(255, Math.round(n)));
@@ -1257,7 +1001,7 @@ var COLOPHON_PAGE = {
     {
       subheading: 'Correspondence',
       paragraphs: [
-        'Reader notes and inquiries may be sent to {{mailmodal:usmanshazaan@gmail.com}}.'
+        'Reader notes and inquiries may be sent to {{gmail:usmanshazaan@gmail.com}}.'
       ]
     }
   ]
@@ -1303,9 +1047,13 @@ function formatProseHtml(text){
     .replace(/&lt;\/strong&gt;/g, '</strong>')
     .replace(/&lt;em&gt;/g, '<em>')
     .replace(/&lt;\/em&gt;/g, '</em>')
+    .replace(/\{\{gmail:([^}]+)\}\}/g, function(_, addr){
+      var clean = String(addr || '').trim();
+      return '<a href="' + esc(GMAIL_COMPOSE_URL) + '" target="_blank" rel="noopener noreferrer">' + esc(clean) + '</a>';
+    })
     .replace(/\{\{mailmodal:([^}]+)\}\}/g, function(_, addr){
       var clean = String(addr || '').trim();
-      return '<span class="mail-trigger" data-open-mail="1" role="button" tabindex="0">' + esc(clean) + '</span>';
+      return '<a href="' + esc(GMAIL_COMPOSE_URL) + '" target="_blank" rel="noopener noreferrer">' + esc(clean) + '</a>';
     })
     .replace(/\{\{mailto:([^|}]+)(?:\|([^}]+))?\}\}/g, function(_, addr, subj){
       var cleanAddr = String(addr || '').trim();
@@ -1932,11 +1680,6 @@ function handleTap(target, clientX){
   var elTarget = target.nodeType === 1 ? target : target.parentElement;
   if(!elTarget) return false;
 
-  if(elTarget.closest('[data-open-mail]')){
-    openMailModal();
-    return true;
-  }
-
   if(elTarget.closest('a[href]')) return false;
 
   if(currentView.type === 'cover'){
@@ -2210,7 +1953,6 @@ function endGesture(endX, endY, fromTouch){
 
 /* Two-finger pinch-to-zoom for open chapter prose */
 document.addEventListener('touchstart', function(e){
-  if(mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')) return;
   if(currentView.type === 'chapter' && e.touches.length === 2){
     activeGesture = null;
     pinchState = {
@@ -2222,7 +1964,6 @@ document.addEventListener('touchstart', function(e){
 }, {passive: true});
 
 document.addEventListener('touchmove', function(e){
-  if(mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')) return;
   if(pinchState && currentView.type === 'chapter' && e.touches.length === 2){
     e.preventDefault();
     var dist = getTouchDistance(e.touches[0], e.touches[1]);
@@ -2247,20 +1988,17 @@ document.addEventListener('touchcancel', function(){
 
 if(window.PointerEvent){
   document.addEventListener('pointerdown', function(e){
-    if(mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')) return;
     if(pinchState) return;
     if(e.pointerType === 'mouse' && e.button !== 0) return;
     beginGesture(e.clientX, e.clientY, e.target);
   }, {passive: true});
 
   document.addEventListener('pointermove', function(e){
-    if(mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')) return;
     if(!activeGesture || pinchState) return;
     trackGestureMove(e.clientX, e.clientY);
   }, {passive: true});
 
   document.addEventListener('pointerup', function(e){
-    if(mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')) return;
     if(pinchState){
       activeGesture = null;
       return;
@@ -2276,21 +2014,18 @@ if(window.PointerEvent){
   }, {passive: true});
 } else {
   document.addEventListener('touchstart', function(e){
-    if(mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')) return;
     if(e.touches.length === 1 && !pinchState){
       beginGesture(e.touches[0].clientX, e.touches[0].clientY, e.target);
     }
   }, {passive: true});
 
   document.addEventListener('touchmove', function(e){
-    if(mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')) return;
     if(e.touches.length === 1 && !pinchState){
       trackGestureMove(e.touches[0].clientX, e.touches[0].clientY);
     }
   }, {passive: true});
 
   document.addEventListener('touchend', function(e){
-    if(mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')) return;
     if(e.changedTouches.length && !pinchState){
       endGesture(e.changedTouches[0].clientX, e.changedTouches[0].clientY, true);
     }
@@ -2298,7 +2033,6 @@ if(window.PointerEvent){
 }
 
 document.addEventListener('wheel', function(e){
-  if(mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')) return;
   if(isTurning) return;
   if(currentView.type === 'chapter' && (e.ctrlKey || e.metaKey)){
     e.preventDefault();
@@ -2316,17 +2050,11 @@ document.addEventListener('wheel', function(e){
 }, {passive: false});
 
 document.addEventListener('click', function(e){
-  if(mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')) return;
   if(Date.now() - lastPrimaryTapTime < 700 || pinchState) return;
   handleTap(e.target, e.clientX);
 });
 
 document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape' && mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')){
-    closeMailModal();
-    return;
-  }
-  if(mailModalBackdrop && mailModalBackdrop.classList.contains('is-open')) return;
   if(isTurning) return;
   var middleEl = getActiveMiddleBand();
   var step = Math.max(72, Math.round(window.innerHeight * 0.16));
